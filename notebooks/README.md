@@ -17,7 +17,9 @@ Our notebooks are organized into:
 | Concrete regression trees and forests | [Nonlinear alternatives](supervised/06-concrete-trees-and-forests.ipynb) |
 | Breast cancer AdaBoost | [Sequential weighted stumps](supervised/07-breast-cancer-adaboost.ipynb) |
 | Wine PCA | [Representation and reconstruction](unsupervised/01-wine-pca.ipynb) |
-| Mall K-means and DBSCAN | [Exploratory customer structure](unsupervised/02-mall-customer-clustering.ipynb) |
+| Module 9: Mall K-means | [Compact income/score partitions](unsupervised/09-mall-kmeans-clustering.ipynb) |
+| Module 10: Mall DBSCAN | [Density groups, noise, and coverage](unsupervised/10-mall-dbscan-clustering.ipynb) |
+| Combined Mall investigation | [Integrated exploratory structure](unsupervised/02-mall-customer-clustering.ipynb) |
 
 The supervised investigations report development evidence with final tests reserved. Diabetes KNN follows its [predeclared protocol](../docs/DIABETES_DEVELOPMENT.md); the new [tree/ensemble protocol](../docs/TREE_ENSEMBLE_PROTOCOL.md) likewise confines selection to training folds. The [unsupervised studies](../docs/REMAINING_DATASETS.md) explicitly describe all analysis records without claiming held-out generalization.
 
@@ -39,7 +41,9 @@ notebooks/
 └── unsupervised/
     ├── README.md
     ├── 01-wine-pca.ipynb
-    └── 02-mall-customer-clustering.ipynb
+    ├── 02-mall-customer-clustering.ipynb
+    ├── 09-mall-kmeans-clustering.ipynb
+    └── 10-mall-dbscan-clustering.ipynb
 ```
 
 ## Creating an investigation

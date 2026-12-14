@@ -9,8 +9,15 @@ Reusable algorithms belong under `src/dsm_project/algorithms/student/`. Notebook
 | Algorithm | Purpose | Investigation |
 |---|---|---|
 | PCA | Orthogonal variance directions and reconstruction | [Wine chemistry](01-wine-pca.ipynb) |
-| K-means | Partition by within-cluster squared distances | [Mall Customers](02-mall-customer-clustering.ipynb) |
-| DBSCAN | Density-connected groups and explicit noise | [Mall Customers](02-mall-customer-clustering.ipynb) |
+| K-means (Module 9) | Partition by within-cluster squared distances | [Mall income and spending score](09-mall-kmeans-clustering.ipynb) |
+| DBSCAN (Module 10) | Density-connected groups and explicit noise | [Mall density, noise, and coverage](10-mall-dbscan-clustering.ipynb) |
+
+Modules 9 and 10 are separate complete case studies with mathematics, our NumPy
+implementation API and verification, data audit, interpreted figures, all fixed
+candidates, sensitivity, failures, and reproduction. The earlier [combined Mall
+investigation](02-mall-customer-clustering.ipynb) remains an integrated view of
+both methods. See the [clustering module guide](../../docs/CLUSTERING_MODULES.md)
+for the evidence map and the distinction between their fitted geometries.
 
 Read the [dataset and analysis protocol](../../docs/REMAINING_DATASETS.md) and [model card](../../docs/STRUCTURE_MODEL_CARD.md). PCA uses all 178 Wine records and thirteen standardized chemical measurements. The cultivar labels never enter fitting or component-count selection. Mall analysis uses all 200 supplied records, with identifiers and gender excluded from numerical features.
 

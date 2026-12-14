@@ -1,0 +1,20 @@
+{
+  "protocol_version": "1.0",
+  "seed": 438,
+  "numerical_threads": 1,
+  "threshold": 0.5,
+  "bootstrap_resamples": 2000,
+  "family_winners": {"concrete": "concrete_random_forest", "breast_cancer": "breast_cancer_logistic", "diabetes": "diabetes_tree", "fashion_mnist": "fashion_neural_network"},
+  "expected_counts": {"concrete": [850, 180], "breast_cancer": [455, 114], "diabetes": [614, 154], "fashion_mnist": [60000, 10000]},
+  "file_sha256": {"data/local/Concrete_Data.xls": "710076c66b9ca3f8050e7942f3dcbdbE04013534daeb0077ffd3079a52d8e0c4", "data/local/diabetes/diabetes.csv": "b78029447fae2743b3218bb2b76ef0d04afe8d7e55ce2faf4d1ec82d8f8ae8ac"},
+  "methods": {
+    "concrete_linear": {"family": "concrete", "source": "docs/MODEL_CARD.md", "params": {"learning_rate": 0.05, "max_iterations": 20000, "tolerance": 1e-8}},
+    "breast_cancer_logistic": {"family": "breast_cancer", "source": "docs/BREAST_CANCER_MODEL_CARD.md", "params": {"learning_rate": 0.1, "max_iterations": 20000, "tolerance": 1e-7, "l2_strength": 0.01}},
+    "fashion_neural_network": {"family": "fashion_mnist", "source": "docs/FASHION_MNIST_MODEL_CARD.md", "params": {"hidden_layer_sizes": [64, 32], "learning_rate": 0.05, "max_epochs": 10, "batch_size": 128, "l2_strength": 0.0, "tolerance": 0.0, "random_state": 438}},
+    "diabetes_knn": {"family": "diabetes", "source": "docs/DIABETES_MODEL_CARD.md", "params": {"n_neighbors": 15, "metric": "euclidean", "weights": "distance"}},
+    "diabetes_tree": {"family": "diabetes", "source": "docs/tree_ensemble_classification_tree_cv_summary.csv", "params": {"max_depth": 5, "min_samples_leaf": 5, "random_state": 438}},
+    "concrete_tree": {"family": "concrete", "source": "docs/tree_ensemble_regression_tree_cv_summary.csv", "params": {"max_depth": 6, "min_samples_leaf": 1, "random_state": 438}},
+    "concrete_random_forest": {"family": "concrete", "source": "docs/tree_ensemble_random_forest_regression_cv_summary.csv", "params": {"n_estimators": 40, "max_depth": 8, "min_samples_leaf": 3, "max_features": "sqrt", "random_state": 438}},
+    "breast_cancer_adaboost": {"family": "breast_cancer", "source": "docs/tree_ensemble_adaboost_cv_summary.csv", "params": {"n_estimators": 25, "learning_rate": 0.5, "random_state": 438}}
+  }
+}

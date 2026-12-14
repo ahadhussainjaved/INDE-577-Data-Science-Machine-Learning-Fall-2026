@@ -36,9 +36,18 @@ exploratory study. No claim of clinical or structural-safety suitability.
 ## Current state
 
 - New isolated checkout created; previous 691-test algorithm stage preserved.
-- Environment and existing development data are being prepared.
-- Final evaluation protocol/code, product artifact/API/UI, and standalone
-  clustering notebooks are in development.
+- Locked 1.0.0 environment and existing development data are prepared.
+- Final evaluation protocol/configuration and wheel-safe packaged settings
+  are ready; 33 constructed evaluation tests passed. Core artifact/API/ops
+  compatibility checks passed together (68 tests, one existing warning).
+- Standalone clustering modules 09/10 are complete, with 83 focused checks
+  and fresh root/nested notebook execution. Existing combined study retained.
+- Pre-freeze independent review found an activation-gate consistency gap;
+  strict shared gate checks now protect activation, resolution and serving.
+  All 88 artifact/API/operations/evaluation compatibility checks passed;
+  repository-wide Ruff passed. No model settings changed.
+- Complete source/config/protocol freeze is ready to commit before any
+  official test-file download or supervised held-out scoring.
 - No new supervised held-out data have been opened or scored in this phase.
 - Never recompute the final evaluation from an ordinary notebook or CI test.
 

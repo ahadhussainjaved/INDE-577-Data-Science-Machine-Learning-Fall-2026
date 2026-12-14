@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Machine Learning Investigation Workbench</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#193236;background:#f2f6f3;color-scheme:light}
+    body{max-width:1040px;margin:40px auto;padding:0 24px}header{border-bottom:3px solid #25746d;padding-bottom:20px}
+    h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;max-width:800px}h2{font-size:1.25rem}
+    .eyebrow{color:#25746d;text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:.8rem}
+    .columns{display:grid;grid-template-columns:3fr 2fr;gap:24px;margin-top:24px}.card{background:white;border:1px solid #d3dfd7;border-radius:12px;padding:24px}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-weight:600;font-size:.9rem}
+    input{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:10px;border:1px solid #9bb3a9;border-radius:5px;font:inherit}
+    button{font:inherit;font-weight:700;border:0;border-radius:5px;padding:12px 18px;margin-top:20px;background:#246d64;color:white;cursor:pointer}
+    button:disabled{opacity:.55}small,.muted{color:#526964}p{line-height:1.6}.warning{background:#fff5d8;border-left:4px solid #b78a25;padding:12px 16px}
+    #result{font-size:2rem;font-weight:700;color:#246d64}#error{color:#a02e29;white-space:pre-wrap}#identity{overflow-wrap:anywhere;font-size:.8rem}
+    @media(max-width:760px){.columns{grid-template-columns:1fr}.fields{grid-template-columns:1fr}body{margin-top:20px}}
+  </style>
+</head>
+<body>
+  <header><div class="eyebrow">Educational demo · Version 1.0.0</div><h1>Machine Learning Investigation Workbench</h1>
+    <p>Explore how an owned NumPy random forest estimates concrete compressive strength from ingredients and curing age.</p></header>
+  <p class="warning">For learning and investigation only. An estimated strength is not structural certification, mix-design approval, or safety advice. This tool has no clinical use.</p>
+  <main class="columns">
+    <section class="card"><h2>Describe a concrete mixture</h2><p class="muted">Ingredients are measured per cubic metre. The preset is an illustrative mixture, not a recommended design.</p>
+      <form id="prediction-form"><div class="fields">
+        <label for="cement">Cement (kg/m³)<input id="cement" name="cement" type="number" min="0.01" step="any" value="350" required></label>
+        <label for="blast_furnace_slag">Blast furnace slag (kg/m³)<input id="blast_furnace_slag" name="blast_furnace_slag" type="number" min="0" step="any" value="0" required></label>
+        <label for="fly_ash">Fly ash (kg/m³)<input id="fly_ash" name="fly_ash" type="number" min="0" step="any" value="0" required></label>
+        <label for="water">Water (kg/m³)<input id="water" name="water" type="number" min="0.01" step="any" value="175" required></label>
+        <label for="superplasticizer">Superplasticizer (kg/m³)<input id="superplasticizer" name="superplasticizer" type="number" min="0" step="any" value="5" required></label>
+        <label for="coarse_aggregate">Coarse aggregate (kg/m³)<input id="coarse_aggregate" name="coarse_aggregate" type="number" min="0" step="any" value="1050" required></label>
+        <label for="fine_aggregate">Fine aggregate (kg/m³)<input id="fine_aggregate" name="fine_aggregate" type="number" min="0" step="any" value="800" required></label>
+        <label for="age">Curing age (days)<input id="age" name="age" type="number" min="1" max="365" step="any" value="28" required></label>
+      </div><button type="submit" id="predict">Estimate strength</button></form>
+    </section>
+    <aside class="card"><h2>Investigation result</h2><div id="result" role="status" aria-live="polite">—</div><p id="error" role="alert"></p>
+      <p class="muted">This is a point estimate in megapascals (MPa), without a prediction interval. New compositions and unusual ingredient amounts may be outside the training distribution.</p>
+      <h2>Model identity</h2><p id="identity">Loading verified artifact identity…</p>
+      <h2>How to interpret it</h2><p>Change one ingredient or the age, then compare the estimate. The model learned associations from a public concrete dataset; these comparisons do not establish cause and effect.</p>
+      <p class="muted">Ingredients must be nonnegative; cement and water must be positive. Age must be 1–365 days. Accepted inputs can still be physically unsuitable.</p>
+    </aside>
+  </main>
+  <script>
+    const identity=document.getElementById('identity'),result=document.getElementById('result'),error=document.getElementById('error');
+    fetch('/model').then(r=>{if(!r.ok)throw Error('Model identity unavailable');return r.json()}).then(m=>{identity.textContent=`${m.product_name} ${m.product_version}\nArtifact: ${m.artifact_id}\nQuality gate: ${m.quality_gate.status ?? (m.quality_gate.passed?'passed':'pending')}`;identity.style.whiteSpace='pre-wrap'}).catch(e=>{identity.textContent=e.message});
+    document.getElementById('prediction-form').addEventListener('submit',async event=>{
+      event.preventDefault();const button=document.getElementById('predict');button.disabled=true;error.textContent='';result.textContent='Estimating…';
+      const observation=Object.fromEntries([...new FormData(event.target)].map(([key,value])=>[key,Number(value)]));
+      try{const response=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({observations:[observation]})});const data=await response.json();
+        if(!response.ok){const detail=Array.isArray(data.detail)?data.detail.map(e=>`${e.location.join('.')}: ${e.message}`).join('\n'):data.detail;throw Error(`${detail}\nRequest: ${data.request_id??'unavailable'}`)}
+        result.textContent=`${data.predictions[0].toFixed(2)} ${data.unit}`;identity.textContent=`Version ${data.source_version}\nArtifact: ${data.artifact_id}\nRequest: ${data.request_id}`;
+      }catch(e){result.textContent='—';error.textContent=e.message||'Unable to connect to the workbench.'}finally{button.disabled=false}
+    });
+  </script>
+</body>
+</html>
