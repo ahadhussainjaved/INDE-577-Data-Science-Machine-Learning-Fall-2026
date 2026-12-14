@@ -72,8 +72,14 @@ exploratory study. No claim of clinical or structural-safety suitability.
   warnings; repository-wide Ruff passed. All 77 frozen paths and original
   final receipt/evidence checksums remain unchanged. Exact evidence bytes are
   preserved across Windows/Linux Git checkouts.
-- Remaining: fresh release-candidate verification, clean-clone CI, final tag
-  and release publication, uploaded-asset verification, original-folder sync.
+- Fresh candidate `4f2a95c` passed independent asset verification: seven public
+  files, clean source tree, all frozen source records, isolated wheel/API/UI
+  checks and an operations receipt bound to the exact candidate artifact.
+- PR #38 runs clean-clone and container CI. The first container attempt exposed
+  an older base-image installer without the pinned Python release. The image
+  now uses the same pinned uv version as CI and explicitly installs Python.
+- Remaining: passing clean-clone/container CI, final tag and release publication,
+  uploaded-asset verification, original-folder sync.
 - Never recompute the final evaluation from an ordinary notebook or CI test.
 
 ## Resuming after interruption
