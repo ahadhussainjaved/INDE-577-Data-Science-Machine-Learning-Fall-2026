@@ -2,7 +2,10 @@
 
 Unsupervised learning investigates structure in data without using target labels to fit the method.
 
-Reusable algorithms belong under `src/dsm_project/algorithms/student/`. Notebooks import those implementations and explain their mathematics, evaluation, and limitations.
+Reusable algorithms have [public family imports](../../docs/REPOSITORY_LAYOUT.md)
+under `dsm_project.decomposition` and `dsm_project.clustering`. Evaluated class
+definitions and existing imports remain under `algorithms/student/` for
+compatibility. Notebooks explain their mathematics, evaluation, and limitations.
 
 ## Required algorithms
 

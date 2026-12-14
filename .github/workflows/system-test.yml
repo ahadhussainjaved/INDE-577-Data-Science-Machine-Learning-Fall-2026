@@ -29,7 +29,7 @@ jobs:
         run: docker build --tag dsm-project:test .
 
       - name: Start service
-        run: docker run --detach --name dsm-project --publish 8000:8000 dsm-project:test
+        run: docker run --detach --read-only --tmpfs /tmp --name dsm-project --publish 127.0.0.1:8000:8000 dsm-project:test
 
       - name: Wait for health contract
         run: |
@@ -41,6 +41,9 @@ jobs:
           done
           docker logs dsm-project
           exit 1
+
+      - name: Verify product prediction and operational contracts over HTTP
+        run: python scripts/product_smoke_test.py
 
       - name: Preserve service logs
         if: always()

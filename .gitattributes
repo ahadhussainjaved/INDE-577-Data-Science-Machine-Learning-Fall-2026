@@ -2,3 +2,11 @@
 docs/diabetes_run_metadata.json linguist-generated=true
 docs/structure_run_metadata.json linguist-generated=true
 docs/tree_ensemble_*metadata.json linguist-generated=true
+docs/final_*.json linguist-generated=true
+docs/operations_incident.json linguist-generated=true
+
+# Preserve exact evidence bytes used by receipts across Windows/Linux clones.
+docs/final_* -text whitespace=cr-at-eol
+docs/operations_incident.json -text whitespace=cr-at-eol
+docs/browser_verification.json -text whitespace=cr-at-eol
+docs/structure_*.csv -text whitespace=cr-at-eol

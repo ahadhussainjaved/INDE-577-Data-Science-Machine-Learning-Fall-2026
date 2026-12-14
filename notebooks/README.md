@@ -20,8 +20,16 @@ Our notebooks are organized into:
 | Module 9: Mall K-means | [Compact income/score partitions](unsupervised/09-mall-kmeans-clustering.ipynb) |
 | Module 10: Mall DBSCAN | [Density groups, noise, and coverage](unsupervised/10-mall-dbscan-clustering.ipynb) |
 | Combined Mall investigation | [Integrated exploratory structure](unsupervised/02-mall-customer-clustering.ipynb) |
+| Frozen final evaluation and product | [Saved aggregate evidence](11-final-evaluation-and-product.ipynb) |
 
-The supervised investigations report development evidence with final tests reserved. Diabetes KNN follows its [predeclared protocol](../docs/DIABETES_DEVELOPMENT.md); the new [tree/ensemble protocol](../docs/TREE_ENSEMBLE_PROTOCOL.md) likewise confines selection to training folds. The [unsupervised studies](../docs/REMAINING_DATASETS.md) explicitly describe all analysis records without claiming held-out generalization.
+The supervised case studies retain the development boundaries under which their
+results were produced. Diabetes KNN follows its [predeclared protocol](../docs/DIABETES_DEVELOPMENT.md);
+the [tree/ensemble protocol](../docs/TREE_ENSEMBLE_PROTOCOL.md) likewise confines
+selection to training folds. The completed [final report](../docs/final_evaluation_report.md)
+and final notebook read the saved aggregate evidence from the one frozen run;
+ordinary notebook execution does not repeat held-out scoring. The
+[unsupervised studies](../docs/REMAINING_DATASETS.md) describe all analysis
+records without claiming held-out generalization.
 
 ## Folder structure
 
@@ -29,6 +37,7 @@ The supervised investigations report development evidence with final tests reser
 notebooks/
 ├── README.md
 ├── 00-guided-case-study-template.ipynb
+├── 11-final-evaluation-and-product.ipynb
 ├── supervised/
 │   ├── README.md
 │   ├── 01-concrete-linear-regression.ipynb
@@ -50,7 +59,9 @@ notebooks/
 
 Copy the guided template into the appropriate learning folder. Replace its prompts and example settings with our investigation's question, data, mathematics, implementation, verification, results, uncertainty, failures, and conclusions.
 
-Reusable algorithms belong under `src/`. Notebooks import our package implementations.
+Reusable algorithms belong under `src/`. Notebooks import our package
+implementations. The [public family packages and preserved implementation
+paths](../docs/REPOSITORY_LAYOUT.md) expose the same evaluated classes.
 
 Every required algorithm must be mapped to its implementation, notebook, and tests. A notebook may compare several methods when they answer one coherent question.
 
@@ -79,7 +90,8 @@ Do not add `--include-test` when downloading Fashion-MNIST for development. Offi
 
 ## Automated checks
 
-Our notebook tests discover investigations recursively, including nested learning folders.
+Our notebook tests discover completed investigations and the retained guided
+template recursively under `notebooks/`, including nested learning folders.
 
 After preparing the datasets, run:
 
@@ -90,4 +102,4 @@ After preparing the datasets, run:
 - [Project overview](../README.md)
 - [Assignment](../ASSIGNMENT.md)
 - [Notebook case-study standard](../docs/NOTEBOOK_CASE_STUDY_STANDARD.md)
-- [Reference examples](../examples/README.md)
+- [Repository layout and public algorithm imports](../docs/REPOSITORY_LAYOUT.md)

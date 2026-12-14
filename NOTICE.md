@@ -31,7 +31,9 @@ in the individual dataset records.
   in [its dataset card](docs/DIABETES_DATASET_CARD.md). OpenML labels its copy
   Public; formal terms for the exact mirror remain unverified. Raw CSV data,
   clinical model artifacts and individual clinical predictions are excluded
-  from the final release assets.
+  from the named release assets. Historical per-row clinical validation CSVs
+  were also removed from the final source tree; local reproduction can retain
+  such development diagnostics under ignored artifacts.
 - Mall Customers: the pinned source and upstream attribution are recorded in
   [the source record](docs/REMAINING_DATASETS.md). The
   [Kaggle attribution](https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python)

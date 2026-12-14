@@ -64,8 +64,16 @@ exploratory study. No claim of clinical or structural-safety suitability.
 - User additionally requested professor-layout public family folders, retention
   of notebooks/ and guided template, and removal of unused inherited examples.
   Export-only family facades preserve every evaluated source implementation.
-- Remaining: finish structural cleanup, browser/wheel verification, full tests
-  and CI, final release assets/publication and original-folder synchronization.
+- Structural cleanup and browser/HTTP checks are complete. Seven public family
+  packages preserve the original classes; twelve applied notebooks plus the
+  retained template have cleared outputs and the correct kernel. All 418 local
+  documentation links and heading anchors resolve.
+- The full current suite passed: 788 tests, four known dependency/platform
+  warnings; repository-wide Ruff passed. All 77 frozen paths and original
+  final receipt/evidence checksums remain unchanged. Exact evidence bytes are
+  preserved across Windows/Linux Git checkouts.
+- Remaining: fresh release-candidate verification, clean-clone CI, final tag
+  and release publication, uploaded-asset verification, original-folder sync.
 - Never recompute the final evaluation from an ordinary notebook or CI test.
 
 ## Resuming after interruption

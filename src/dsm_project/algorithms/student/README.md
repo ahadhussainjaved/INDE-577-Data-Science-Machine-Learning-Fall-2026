@@ -1,7 +1,14 @@
-# Student-owned implementations
+# Evaluated NumPy implementation core
 
-Write the project's course algorithms in this package. Use one module per
-coherent family, for example `logistic.py`, `neighbors.py`, or `trees.py`.
+This package contains our completed algorithm definitions, organized by
+coherent family. The public packages `dsm_project.linear_models`,
+`neural_networks`, `neighbors`, `trees`, `ensembles`, `decomposition`, and
+`clustering` re-export these exact classes. The
+[layout record](../../../../docs/REPOSITORY_LAYOUT.md) maps the interfaces.
+
+These original module paths remain necessary for the frozen final evaluation,
+existing notebooks and registry imports, and serialized estimator compatibility.
+The layout cleanup does not copy, move, or redefine the evaluated classes.
 
 Do not paste a complete implementation into a notebook and do not satisfy this
 boundary with a thin wrapper around scikit-learn. Trusted libraries belong in

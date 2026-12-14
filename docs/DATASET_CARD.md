@@ -57,7 +57,7 @@ The data/local/ folder is ignored by Git. The original files remain local.
 
 The dataset is publicly available under CC BY 4.0. No credentials are required.
 
-A small constructed test fixture will be added under data/fixtures/ so automated tests can run without the local dataset.
+Constructed records in tests/test_concrete_data.py and related pipeline tests verify schema and failure cases without the local dataset. Integration and notebook tests use the checksum-verified workbook; no empty fixture placeholder directory is required.
 
 ## Representativeness and limitations
 

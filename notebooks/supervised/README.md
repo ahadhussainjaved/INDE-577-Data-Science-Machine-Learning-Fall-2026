@@ -2,20 +2,28 @@
 
 Supervised learning uses labeled observations to learn a relationship between input features and a target. Regression predicts numerical quantities; classification predicts categories or class probabilities.
 
-Our investigations explain their questions, data, mathematics, implementations, evaluation, failures, and limitations. Reusable algorithms live under `src/dsm_project/algorithms/student/` and are imported by the notebooks.
+Our investigations explain their questions, data, mathematics, implementations,
+evaluation, failures, and limitations. Reusable algorithms are exposed through
+the [public family packages](../../docs/REPOSITORY_LAYOUT.md), with evaluated
+definitions and original imports preserved under `algorithms/student/`.
 
 ## Algorithm coverage
 
 | Required algorithm | Investigation | Status |
 |---|---|---|
-| Linear regression | [Concrete compressive strength](01-concrete-linear-regression.ipynb) | Development evaluation and notebook available; final testing pending |
-| Logistic regression | [Breast cancer classification](02-breast-cancer-logistic-regression.ipynb) | Development evaluation and notebook available; final testing pending |
-| Neural network | [Fashion-MNIST classification](03-fashion-mnist-neural-network.ipynb) | Development evaluation and notebook available; final testing pending |
-| K-nearest neighbors | [Pima diabetes classification](04-diabetes-knn.ipynb) | Development evaluation and notebook available; final testing pending |
-| Classification tree | [Diabetes rule partitions](05-diabetes-classification-tree.ipynb) | Development available; final testing pending |
-| Regression tree | [Concrete tree alternatives](06-concrete-trees-and-forests.ipynb) | Development available; final testing pending |
-| Random forest | [Concrete bootstrap averaging](06-concrete-trees-and-forests.ipynb) | Development available; final testing pending |
-| AdaBoost | [Breast cancer weighted stumps](07-breast-cancer-adaboost.ipynb) | Additional ensemble developed; final testing pending |
+| Linear regression | [Concrete compressive strength](01-concrete-linear-regression.ipynb) | Development case study and saved final evaluation |
+| Logistic regression | [Breast cancer classification](02-breast-cancer-logistic-regression.ipynb) | Development case study and saved final evaluation |
+| Neural network | [Fashion-MNIST classification](03-fashion-mnist-neural-network.ipynb) | Development case study and saved final evaluation |
+| K-nearest neighbors | [Pima diabetes classification](04-diabetes-knn.ipynb) | Development case study and saved final evaluation |
+| Classification tree | [Diabetes rule partitions](05-diabetes-classification-tree.ipynb) | Development case study and saved final evaluation |
+| Regression tree | [Concrete tree alternatives](06-concrete-trees-and-forests.ipynb) | Development case study and saved final evaluation |
+| Random forest | [Concrete bootstrap averaging](06-concrete-trees-and-forests.ipynb) | Development, final evaluation, and educational product |
+| AdaBoost | [Breast cancer weighted stumps](07-breast-cancer-adaboost.ipynb) | Additional ensemble and saved final evaluation |
+
+The [final notebook](../11-final-evaluation-and-product.ipynb) and
+[report](../../docs/final_evaluation_report.md) read the single frozen run's
+saved aggregate results. Earlier development notebooks retain their original
+evaluation scope and do not repeat final scoring.
 
 Support vector machines are optional additional scope and do not replace the ensemble requirement.
 
@@ -58,7 +66,11 @@ Support vector machines are optional additional scope and do not replace the ens
 - [Evaluation tests](../../tests/test_diabetes_experiments.py)
 - [Report-writer tests](../../tests/test_diabetes_reporting.py)
 
-Our selection uses five stratified folds within the training partition and fits the complete preprocessing pipeline separately in each fold. Validation supports the comparison and failure audit; reserved final-test features remain untransformed and unscored.
+Our development selection uses five stratified folds within the training
+partition and fits the complete preprocessing pipeline separately in each fold.
+Validation supports comparison and failure analysis. Final observations remained
+outside that development process; their later frozen evaluation is recorded
+separately in the saved final report.
 
 ## Evaluation conventions
 
@@ -96,3 +108,7 @@ Obtain the checksum-verified Pima diabetes CSV with:
 Formal license verification for this exact CSV mirror remains open. See its dataset card for provenance, historical population, and missing-measurement conventions.
 
 Our results support educational investigations. They do not establish clinical, structural-safety, or production suitability.
+
+## Final audit status
+
+The [final report](../../docs/final_evaluation_report.md) and [receipt](../../docs/final_evaluation_receipt.json) supersede the historical development cards for final status. These notebooks reproduce development analyses only; none reruns the closed final audit. The concrete workbench is the served demonstration; clinical investigations remain educational reports.

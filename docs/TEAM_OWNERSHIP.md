@@ -40,8 +40,9 @@ package implementations under `src/`. Repository discovery supports root and
 nested execution; tests protect both the package boundary and notebook kernel.
 
 The final product uses our concrete forest, selected from development evidence.
-Medical datasets remain educational reports. We preserve source examples as
-reference infrastructure and identify their trusted-library behavior explicitly.
+Medical datasets remain educational reports. We preserve the active example
+runtime used by setup and compatibility tests, and identify trusted-library
+behavior explicitly; unused example notebooks have been removed.
 Frozen settings are packaged resources as well as a checked configuration so
 installed wheels can construct the same pipeline outside the source directory.
 
