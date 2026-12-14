@@ -147,7 +147,44 @@ An entirely missing validation feature can use its previously learned training m
 
 Thirty-two automated tests use constructed data to verify zero handling, hand-calculated statistics, unchanged inputs, frozen training statistics, cloning, fitted-state checks, invalid inputs, and separate fitting within cross-validation folds.
 
-The reserved final-test features have not been transformed. Our KNN classifier has not been fitted.
+The reserved final-test features have not been transformed. Our KNN classifier has not yet been fitted on the diabetes training partition.
+
+## Verified KNN implementation
+
+Our `NumpyKNNClassifier` is implemented in
+`src/dsm_project/algorithms/student/neighbors.py` and registered as `knn`.
+
+| Parameter | Default | Supported settings |
+|---|---|---|
+| n_neighbors | 5 | Positive integer no larger than the training set |
+| metric | euclidean | euclidean or manhattan |
+| weights | uniform | uniform or distance |
+
+Fitting stores copies of preprocessed training features and integer labels.
+Probability columns follow the sorted labels in `classes_`. Predictions select
+the class with the largest normalized neighbor vote.
+
+Equal neighbor distances are resolved by training-row order. Exact class-vote
+ties select the smallest label. With distance weighting, selected exact matches
+share the votes while other selected neighbors receive zero votes. Otherwise,
+votes are proportional to inverse distance.
+
+The classifier uses deterministic rules and records its fitted settings.
+Changing constructor parameters requires fitting again.
+
+| Verification group | Tests |
+|---|---:|
+| KNN mathematics, numerical stability, input contracts, and fitted state | 62 |
+| Matched scikit-learn reference comparisons | 4 |
+| Shared algorithm tests, including registry and pipeline integration | 7 |
+
+All 73 focused tests pass. Reference comparisons use constructed data with
+matching neighbor counts, distance metrics, and voting rules. Deliberate ties
+are verified independently using hand-calculated examples.
+
+Our classifier has not yet been fitted on the diabetes training partition.
+Dataset-based model selection, comparative evaluation, and the notebook
+remain pending.
 
 ## Evaluation plan
 
@@ -183,6 +220,6 @@ The training, validation, and reserved final-test partitions are verified. Four 
 
 Training-only preprocessing is implemented and verified. All 32 preprocessing tests pass.
 
-Our KNN implementation, comparative evaluation, and notebook remain pending.
+Our NumPy KNN classifier is implemented, registered as `knn`, and verified on constructed data. Dataset-based model selection, comparative evaluation, and the notebook remain pending.
 
 The reserved final-test features have not been transformed or used for scoring. Formal license verification for the exact mirrored CSV remains open.

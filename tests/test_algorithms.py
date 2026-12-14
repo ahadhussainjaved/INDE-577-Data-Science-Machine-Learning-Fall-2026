@@ -19,6 +19,7 @@ from dsm_project.algorithms.student.linear_regression import (
 from dsm_project.algorithms.student.logistic_regression import (
     BatchLogisticClassifier,
 )
+from dsm_project.algorithms.student.neighbors import NumpyKNNClassifier
 from dsm_project.algorithms.student.neural_network import NumpyMLPClassifier
 
 
@@ -65,6 +66,7 @@ def test_student_registry_exposes_only_explicit_implementations() -> None:
     assert registered_student_algorithms() == (
         "batch_linear_regression",
         "concrete_linear_regression",
+        "knn",
         "logistic_regression",
         "neural_network",
     )
@@ -77,6 +79,19 @@ def test_student_registry_exposes_only_explicit_implementations() -> None:
 
     concrete = create_student_algorithm("concrete_linear_regression")
     assert isinstance(concrete, ConcreteLinearRegressor)
+
+    neighbors = create_student_algorithm(
+        "knn",
+        n_neighbors=3,
+        metric="manhattan",
+        weights="distance",
+    )
+    assert isinstance(neighbors, NumpyKNNClassifier)
+    assert neighbors.get_params() == {
+        "n_neighbors": 3,
+        "metric": "manhattan",
+        "weights": "distance",
+    }
 
     logistic = create_student_algorithm(
         "logistic_regression",
@@ -106,3 +121,24 @@ def test_batch_linear_regressor_composes_with_sklearn_pipeline() -> None:
 
     assert pipeline.predict(features).shape == targets.shape
     assert pipeline.get_params()["batchlinearregressor__learning_rate"] == 0.05
+
+
+def test_knn_classifier_composes_with_sklearn_pipeline() -> None:
+    """Registered KNN accepts scaled features and exposes pipeline parameters."""
+    pipeline = make_pipeline(
+        StandardScaler(),
+        create_student_algorithm(
+            "knn",
+            n_neighbors=1,
+            metric="manhattan",
+            weights="distance",
+        ),
+    ).fit([[0.0], [2.0], [10.0], [12.0]], [2, 2, 7, 7])
+
+    queries = [[1.0], [11.0]]
+    np.testing.assert_array_equal(pipeline.predict(queries), [2, 7])
+    np.testing.assert_allclose(
+        pipeline.predict_proba(queries),
+        [[1.0, 0.0], [0.0, 1.0]],
+    )
+    assert pipeline.get_params()["numpyknnclassifier__n_neighbors"] == 1
