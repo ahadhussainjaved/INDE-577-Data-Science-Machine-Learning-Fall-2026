@@ -2,6 +2,8 @@
 
 Version 1.0.0 publishes the educational Machine Learning Investigation Workbench and aggregate project evidence. Its concrete model passed the predeclared independent final gate. Clinical models, individual clinical predictions, raw customer/diabetes CSVs, raw images, and private final-run files are excluded.
 
+The published v1.0.0 evidence is an immutable historical snapshot with twelve applied notebooks plus the guided template. The current main catalogue has eleven applied notebooks plus the template: Wine PCA is numbered 08, and the redundant combined Mall notebook has been removed while the standalone K-means and DBSCAN studies remain. Verify historical v1.0.0 assets from a checkout of the v1.0.0 tag, whose verifier retains that snapshot's exact allowlist. This navigation cleanup does not rebuild, replace, or republish any release asset or model.
+
 From the trusted tagged checkout, prepare the locked environment and verified concrete data, then run:
 
 ```console

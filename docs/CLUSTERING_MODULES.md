@@ -1,9 +1,8 @@
 # Clustering modules 9 and 10
 
-K-means and DBSCAN each have a complete standalone case study. The earlier
-combined notebook remains intact as an integrated exploratory investigation;
-the separate modules make the mathematical and practical story for each
-required algorithm easy to find.
+K-means and DBSCAN each have a complete standalone case study. These replace
+the earlier combined notebook, so the catalogue has one clear module for each
+required algorithm. PCA is Module 8, K-means is Module 9, and DBSCAN is Module 10.
 
 | Module | Complete case study | Our package class | Primary fitted measurements |
 |---|---|---|---|

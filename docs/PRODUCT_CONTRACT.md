@@ -2,7 +2,7 @@
 
 ## Users and decisions
 
-Our users are learners and reviewers investigating how mathematical objectives become tested NumPy code, applied evidence and a traceable service. They can inspect twelve completed case studies and use the concrete form to compare educational point estimates for specified ingredient quantities and curing ages.
+Our users are learners and reviewers investigating how mathematical objectives become tested NumPy code, applied evidence and a traceable service. They can inspect ten numbered algorithm investigations and the final-evaluation report, and use the concrete form to compare educational point estimates for specified ingredient quantities and curing ages.
 
 The interface does not approve concrete designs, certify structures, diagnose patients, select treatments or target customers. Input acceptance does not establish that a mixture is physically suitable. Observed associations and changes in estimates do not establish causal effects.
 

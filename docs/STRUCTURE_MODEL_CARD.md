@@ -186,8 +186,9 @@ check all retained settings, raw-input isolation, exclusion of identifiers and
 demographics, baseline reconstruction, sensitivity retention, and all-noise
 metric handling.
 
-The [Wine notebook](../notebooks/unsupervised/01-wine-pca.ipynb) and
-[Mall notebook](../notebooks/unsupervised/02-mall-customer-clustering.ipynb) are
+The [Module 8 Wine notebook](../notebooks/unsupervised/08-wine-pca.ipynb),
+[Module 9 K-means notebook](../notebooks/unsupervised/09-mall-kmeans-clustering.ipynb) and
+[Module 10 DBSCAN notebook](../notebooks/unsupervised/10-mall-dbscan-clustering.ipynb) are
 self-contained case studies using package code. From the root:
 
 ```powershell

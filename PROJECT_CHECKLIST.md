@@ -50,8 +50,9 @@
 ## Algorithm-module audit
 
 All required methods are mapped in the root README and seven public family
-packages. Modules 9/10 are standalone notebooks; twelve applied investigations
-and the retained guided template remain. Unused inherited examples and config/
+packages. Modules 01–10 cover the algorithms, Module 11 is the final report,
+and the retained guided template is 00. The duplicate combined Mall notebook,
+unused inherited examples and config/
 fixture placeholders were removed after dependency checks. Evaluated code and
 all 77 frozen source records are unchanged.
 

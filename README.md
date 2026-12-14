@@ -1,6 +1,6 @@
 # Machine Learning Investigation Workbench
 
-We connect machine-learning mathematics, our NumPy implementations, reproducible investigations and a traceable educational prediction service. The workbench serves our concrete-strength random forest and provides twelve applied notebooks covering every required supervised and unsupervised algorithm.
+We connect machine-learning mathematics, our NumPy implementations, reproducible investigations and a traceable educational prediction service. The workbench serves our concrete-strength random forest and provides ten numbered algorithm investigations plus a final-evaluation notebook covering every required supervised and unsupervised algorithm.
 
 The final audit was run once after the settings and source were frozen. The concrete model passed its predeclared promotion gate. Medical and customer analyses remain educational reports; the service does not certify structural safety, diagnose patients or recommend customer targeting.
 
@@ -56,11 +56,11 @@ Every implementation lives under `src/`; notebooks import package code. Public f
 | 5. Classification and regression trees | [trees](src/dsm_project/trees/__init__.py) | [Diabetes tree](notebooks/supervised/05-diabetes-classification-tree.ipynb), [concrete tree](notebooks/supervised/06-concrete-trees-and-forests.ipynb) | [Correctness](tests/test_student_trees.py), [reference](tests/test_tree_reference.py) |
 | 6. Random forests | [ensembles](src/dsm_project/ensembles/__init__.py) | [Concrete forest](notebooks/supervised/06-concrete-trees-and-forests.ipynb) | [Correctness](tests/test_student_random_forest.py), [reference](tests/test_random_forest_reference.py) |
 | 7. Additional ensemble: AdaBoost | [ensembles](src/dsm_project/ensembles/__init__.py) | [Breast-cancer AdaBoost](notebooks/supervised/07-breast-cancer-adaboost.ipynb) | [Weighted updates and reference](tests/test_student_adaboost.py) |
-| 8. PCA | [decomposition](src/dsm_project/decomposition/__init__.py) | [Wine PCA](notebooks/unsupervised/01-wine-pca.ipynb) | [Correctness](tests/test_student_pca.py), [reference](tests/test_pca_reference.py) |
+| 8. PCA | [decomposition](src/dsm_project/decomposition/__init__.py) | [Module 8: Wine PCA](notebooks/unsupervised/08-wine-pca.ipynb) | [Correctness](tests/test_student_pca.py), [reference](tests/test_pca_reference.py) |
 | 9. K-means | [clustering](src/dsm_project/clustering/__init__.py) | [Module 9: Mall K-means](notebooks/unsupervised/09-mall-kmeans-clustering.ipynb) | [Correctness](tests/test_student_clustering.py), [reference](tests/test_clustering_reference.py) |
 | 10. DBSCAN | [clustering](src/dsm_project/clustering/__init__.py) | [Module 10: Mall DBSCAN](notebooks/unsupervised/10-mall-dbscan-clustering.ipynb) | [Correctness](tests/test_student_clustering.py), [reference](tests/test_clustering_reference.py) |
 
-The [combined Mall investigation](notebooks/unsupervised/02-mall-customer-clustering.ipynb) remains a substantive comparison record. The [final evaluation/product notebook](notebooks/11-final-evaluation-and-product.ipynb) reads saved evidence rather than reopening final data. SVM is optional scope and does not replace AdaBoost.
+The clustering investigations are separate Modules 9 and 10; there is no duplicate combined notebook. The [final evaluation/product notebook](notebooks/11-final-evaluation-and-product.ipynb) is Module 11 and reads saved evidence rather than reopening final data. SVM is optional scope and does not replace AdaBoost.
 
 Browse the [notebook catalogue](notebooks/README.md), [supervised](notebooks/supervised/README.md) and [unsupervised](notebooks/unsupervised/README.md) sections. The guided template is retained separately at the owner's request and is not a completed submission case study.
 

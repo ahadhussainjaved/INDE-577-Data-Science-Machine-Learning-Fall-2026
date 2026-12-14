@@ -16,11 +16,10 @@ Our notebooks are organized into:
 | Diabetes classification tree | [Rule partitions](supervised/05-diabetes-classification-tree.ipynb) |
 | Concrete regression trees and forests | [Nonlinear alternatives](supervised/06-concrete-trees-and-forests.ipynb) |
 | Breast cancer AdaBoost | [Sequential weighted stumps](supervised/07-breast-cancer-adaboost.ipynb) |
-| Wine PCA | [Representation and reconstruction](unsupervised/01-wine-pca.ipynb) |
+| Module 8: Wine PCA | [Representation and reconstruction](unsupervised/08-wine-pca.ipynb) |
 | Module 9: Mall K-means | [Compact income/score partitions](unsupervised/09-mall-kmeans-clustering.ipynb) |
 | Module 10: Mall DBSCAN | [Density groups, noise, and coverage](unsupervised/10-mall-dbscan-clustering.ipynb) |
-| Combined Mall investigation | [Integrated exploratory structure](unsupervised/02-mall-customer-clustering.ipynb) |
-| Frozen final evaluation and product | [Saved aggregate evidence](11-final-evaluation-and-product.ipynb) |
+| Module 11: Frozen final evaluation and product | [Saved aggregate evidence](11-final-evaluation-and-product.ipynb) |
 
 The supervised case studies retain the development boundaries under which their
 results were produced. Diabetes KNN follows its [predeclared protocol](../docs/DIABETES_DEVELOPMENT.md);
@@ -49,13 +48,17 @@ notebooks/
 │   └── 07-breast-cancer-adaboost.ipynb
 └── unsupervised/
     ├── README.md
-    ├── 01-wine-pca.ipynb
-    ├── 02-mall-customer-clustering.ipynb
+    ├── 08-wine-pca.ipynb
     ├── 09-mall-kmeans-clustering.ipynb
     └── 10-mall-dbscan-clustering.ipynb
 ```
 
 ## Creating an investigation
+
+The completed catalogue follows one sequence: 01–07 supervised, 08–10
+unsupervised, and 11 final evaluation. The retained 00 template is separate
+from these eleven applied notebooks. K-means and DBSCAN each have their own
+notebook; their former combined notebook has been removed.
 
 Copy the guided template into the appropriate learning folder. Replace its prompts and example settings with our investigation's question, data, mathematics, implementation, verification, results, uncertainty, failures, and conclusions.
 
