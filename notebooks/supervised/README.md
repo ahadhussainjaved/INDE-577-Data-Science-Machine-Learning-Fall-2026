@@ -11,7 +11,7 @@ Our investigations explain their questions, data, mathematics, implementations, 
 | Linear regression | [Concrete compressive strength](01-concrete-linear-regression.ipynb) | Development evaluation and notebook available; final testing pending |
 | Logistic regression | [Breast cancer classification](02-breast-cancer-logistic-regression.ipynb) | Development evaluation and notebook available; final testing pending |
 | Neural network | [Fashion-MNIST classification](03-fashion-mnist-neural-network.ipynb) | Development evaluation and notebook available; final testing pending |
-| K-nearest neighbors | To be selected | Pending |
+| K-nearest neighbors | Pima diabetes classification; notebook pending | Classifier implemented and tested; development evaluation pending |
 | Classification tree | To be selected | Pending |
 | Regression tree | To be selected | Pending |
 | Random forest | To be selected | Pending |
