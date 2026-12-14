@@ -31,9 +31,18 @@ partition remains reserved. Existing investigations must keep working.
 
 ## Current checkpoint
 
-- Source audit and implementation work are in progress.
-- No new real-data model comparison or final-test scoring has occurred.
-- Tree/forest and unsupervised implementations are being developed separately.
+- Verified source audit and fixed protocols committed as `191e018`.
+- Weighted classification/regression CART, both random forest estimators,
+  binary AdaBoost, PCA, K-means and DBSCAN are implemented and registered.
+- Combined focused validation: **194 tests passed**, including 71 tree/forest,
+  73 PCA/clustering, 25 AdaBoost, 18 Mall dataset and 7 shared registry tests.
+  Ruff passed for the integrated algorithms.
+- Independent review fixes: DBSCAN uses stable true Euclidean distances at
+  extreme scales; AdaBoost rejects underflowed voting weights, normalizes
+  votes safely, and preserves distinct integer labels above 2**53.
+- Mall source CSV is pinned, checksum verified, and locally available.
+- Supervised and unsupervised experiment runners, results, case studies and
+  model cards are in progress. No final-test scoring has occurred.
 - AdaBoost uses binary discrete boosting with weighted CART stumps. Its
   exponential-loss objective, label mapping, tie policy, and stopping rules
   must be documented and verified against hand calculations and sklearn.
@@ -48,5 +57,8 @@ partition remains reserved. Existing investigations must keep working.
 
 ## Remaining evidence
 
-All items above remain pending until linked to committed files and actual
-passing checks. Update this checkpoint after each verified stage.
+Next: complete `experiments/tree_ensembles.py` and `experiments/structure.py`
+with their tests, run the frozen development protocols, then complete the new
+case studies and model cards. Parent integration also needs global coverage
+documentation, Mall CI download, full tests/builds, and PR/CI verification.
+The original D: folder remains on reviewed main until verified changes merge.
