@@ -34,7 +34,10 @@ Every fold clones and fits the entire preprocessing/estimator pipeline.
 | Binary AdaBoost | n_estimators=(25,50), learning_rate=(0.5,1.0), weighted Gini stumps | largest mean balanced accuracy |
 
 All estimators use random_state=438. Exact score ties retain the first listed
-candidate, making simpler/shorter settings preferred within each listed grid.
+candidate. This is deterministic grid order, not a universal simplicity
+preference: min_samples_leaf=1 is listed before 5. This wording was clarified
+during the final audit; the candidate grids, first-candidate policy, code and
+measured results were unchanged.
 Candidate grids are not changed in response to validation results. Reporting
 fold standard deviation does not make it an independent confidence interval.
 

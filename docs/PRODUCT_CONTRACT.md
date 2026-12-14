@@ -10,6 +10,8 @@ We currently investigate:
 - Breast-cancer sample classification.
 - Fashion-MNIST image classification.
 - Pima diabetes outcome classification.
+- Wine representation and reconstruction.
+- Exploratory Mall customer structure.
 
 Our results support educational comparisons. They do not authorize structural certification, clinical decisions, or operational product classification.
 
@@ -56,11 +58,15 @@ Our results support educational comparisons. They do not authorize structural ce
 - **Availability boundary:** Input records use the eight declared measurement columns in order; missing measurements are handled by the fitted pipeline. The target and generated identifiers are excluded from inputs.
 - **Records:** [Dataset card](DIABETES_DATASET_CARD.md), [model card](DIABETES_MODEL_CARD.md), and [development protocol and results](DIABETES_DEVELOPMENT.md).
 
-Sampling, dependence, and population coverage limit all four investigations.
+### Wine and Mall Customers
+
+Wine contains 178 records and thirteen chemical features, loaded from the installed scikit-learn package. PCA excludes cultivar labels from fitting and component-count choice. Mall contains 200 supplied customer records in a pinned, checksum-verified CSV. Numerical clustering excludes CustomerID and Gender; the score construction, sampling design and exact mirror's license remain unverified. See [source and exploratory boundaries](REMAINING_DATASETS.md).
+
+Sampling, dependence, and population coverage limit these investigations.
 
 ## Required algorithm coverage
 
-Every required algorithm must have a package implementation, tests, and notebook coverage. Pending entries are remaining work, not exclusions.
+Every required algorithm has a package implementation, tests and mapped notebook coverage. Development completion does not establish final-test or production readiness.
 
 | Required algorithm | Investigation | Status |
 |---|---|---|
@@ -68,13 +74,13 @@ Every required algorithm must have a package implementation, tests, and notebook
 | Logistic regression | Breast cancer samples | Development implementation, evaluation, and notebook available; final testing pending |
 | Neural network | Fashion-MNIST | Development implementation, evaluation, and notebook available; final testing pending |
 | K-nearest neighbors | Pima diabetes outcomes | Development implementation, evaluation, and notebook available; final testing pending |
-| Classification tree | To be selected | Pending |
-| Regression tree | To be selected | Pending |
-| Random forest | To be selected | Pending |
-| AdaBoost | To be selected | Selected as the additional ensemble; implementation pending |
-| PCA | To be selected | Pending |
-| K-means | To be selected | Pending |
-| DBSCAN | To be selected | Pending |
+| Classification tree | Pima diabetes outcomes | Development evidence; final testing pending |
+| Regression tree | Concrete strength | Development evidence; final testing pending |
+| Random forest | Concrete strength | Development evidence; final testing pending |
+| AdaBoost | Breast cancer samples | Additional ensemble; final testing pending |
+| PCA | Wine chemistry | Complete-table exploratory reconstruction |
+| K-means | Mall income and spending score | Complete-table exploratory sensitivity analysis |
+| DBSCAN | Mall age, income and spending score | Complete-table exploratory density analysis |
 
 Support vector machines are optional additional scope.
 
@@ -140,6 +146,12 @@ We compare the selected pipeline on validation with a training-prior baseline an
 
 We retain all candidate fold results and do not revise the grid using validation results. Reserved final-test features remain untransformed and unscored until the later project-wide freeze.
 
+### New tree, ensemble and exploratory procedures
+
+The [tree/ensemble protocol](TREE_ENSEMBLE_PROTOCOL.md) fixes three-fold training-only candidate selection, grouped for concrete. We retain losing candidates and compare selected models with dummy baselines and matched trusted references. The existing supervised partitions are unchanged. The [model card](TREE_ENSEMBLE_MODEL_CARD.md) records results and failures.
+
+Wine PCA and Mall clustering use their complete declared analysis tables descriptively. They report reconstruction or sensitivity and subsampling evidence, not independent predictive generalization. The [structure model card](STRUCTURE_MODEL_CARD.md) records undefined scores, noise and initialization differences. Gender, identifiers and outcome labels are excluded from unsupervised fitting. Different input geometries prevent a direct ranking of the primary K-means and DBSCAN silhouettes.
+
 ### Classification uncertainty
 
 Wilson intervals hold the classifier fixed and assume independent binomial observations.
@@ -167,10 +179,15 @@ Paths relative to the repository root:
 | Breast cancer classification | `notebooks/supervised/02-breast-cancer-logistic-regression.ipynb` |
 | Fashion-MNIST classification | `notebooks/supervised/03-fashion-mnist-neural-network.ipynb` |
 | Diabetes outcome classification | `notebooks/supervised/04-diabetes-knn.ipynb` |
+| Diabetes classification tree | `notebooks/supervised/05-diabetes-classification-tree.ipynb` |
+| Concrete regression trees and forests | `notebooks/supervised/06-concrete-trees-and-forests.ipynb` |
+| Breast cancer AdaBoost | `notebooks/supervised/07-breast-cancer-adaboost.ipynb` |
+| Wine PCA | `notebooks/unsupervised/01-wine-pca.ipynb` |
+| Mall K-means and DBSCAN | `notebooks/unsupervised/02-mall-customer-clustering.ipynb` |
 
-Download scripts verify concrete, Fashion-MNIST, and diabetes file identities. Raw files remain under the ignored `data/local/` directory. Breast cancer data load from the installed scikit-learn package.
+Download scripts verify concrete, Fashion-MNIST, diabetes and Mall file identities. Raw files remain under the ignored `data/local/` directory. Breast cancer and Wine load from the installed scikit-learn package.
 
-The existing Wine reference training command, API, browser client, and monitoring remain template infrastructure. None of our four investigations has been promoted into a released prediction service.
+The existing Wine reference training command, API, browser client, and monitoring remain template infrastructure. None of our applied investigations has been promoted into a released prediction service.
 
 Any promotion must separately document artifact identity, feature order, input validation, limitations, monitoring, and rollback.
 
