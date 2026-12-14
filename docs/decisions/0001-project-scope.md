@@ -11,7 +11,7 @@ The owner requested all required algorithms using Kashif's dataset choices, own 
 
 The coherent product is a learning/investigation workbench. Its case studies share tested data/software/evidence contracts. A bounded concrete-strength demonstration serves our forest selected from development results before final access. Medical datasets remain reports; customer clustering remains exploratory. The final audit refits frozen methods on development unions once, preserves failures and never reselects methods on the test result.
 
-Public family folders mirror the professor's suggested layout while notebooks/ keeps its name. Export-only facades preserve the exact evaluated implementation and old serialized class paths. Unused inherited example notebooks/config placeholder are removed; the guided template and active reference runtime remain explicitly labeled. Frozen historical cards remain unchanged and final evidence supplies current status.
+Public family folders mirror the professor's suggested layout while notebooks/ keeps its name. Export-only facades preserve the exact evaluated implementation and old serialized class paths. Unused inherited example notebooks/config placeholder are removed; the active reference runtime remains for compatibility tests and provenance. New investigations follow the [case-study standard](../NOTEBOOK_CASE_STUDY_STANDARD.md). Frozen historical cards remain unchanged and final evidence supplies current status.
 
 ## Alternatives and consequences
 

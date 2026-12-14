@@ -35,7 +35,6 @@ records without claiming held-out generalization.
 ```text
 notebooks/
 ├── README.md
-├── 00-guided-case-study-template.ipynb
 ├── 11-final-evaluation-and-product.ipynb
 ├── supervised/
 │   ├── README.md
@@ -55,12 +54,14 @@ notebooks/
 
 ## Creating an investigation
 
-The completed catalogue follows one sequence: 01–07 supervised, 08–10
-unsupervised, and 11 final evaluation. The retained 00 template is separate
-from these eleven applied notebooks. K-means and DBSCAN each have their own
+The eleven applied notebooks follow one sequence: 01–07 supervised, 08–10
+unsupervised, and 11 final evaluation. K-means and DBSCAN each have their own
 notebook; their former combined notebook has been removed.
 
-Copy the guided template into the appropriate learning folder. Replace its prompts and example settings with our investigation's question, data, mathematics, implementation, verification, results, uncertainty, failures, and conclusions.
+Follow the [case-study standard](../docs/NOTEBOOK_CASE_STUDY_STANDARD.md) for a
+new investigation's question, data, mathematics, implementation, verification,
+results, uncertainty, failures, and conclusions. Place the report in the
+appropriate learning folder.
 
 Reusable algorithms belong under `src/`. Notebooks import our package
 implementations. The [public family packages and preserved implementation
@@ -93,8 +94,8 @@ Do not add `--include-test` when downloading Fashion-MNIST for development. Offi
 
 ## Automated checks
 
-Our notebook tests discover completed investigations and the retained guided
-template recursively under `notebooks/`, including nested learning folders.
+Our notebook tests discover completed investigations recursively under
+`notebooks/`, including nested learning folders.
 
 After preparing the datasets, run:
 

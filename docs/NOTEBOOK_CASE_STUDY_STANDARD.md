@@ -4,7 +4,7 @@ Project notebooks are self-contained, executable technical case studies backed
 by the project package. They should combine the accessibility of a strong
 public data-science article with the evidence and restraint expected in a
 professional analysis. The student supplies the decisions and intellectual
-work; the template supplies a sequence of questions that prevents important
+work; this standard supplies a sequence of questions that prevents important
 professional steps from disappearing.
 
 A notebook uses data analysis and machine learning to answer a real-world or
@@ -21,9 +21,8 @@ using it. Introduce code by explaining what question it answers. Interpret the
 output immediately afterward. Make transitions explicit so the report reads as
 an argument rather than a sequence of cells.
 
-Prompts in the guided template are minimum obligations, not requested phrases.
-Replace them with domain-specific prose and analysis; do not submit the prompts
-themselves.
+Use the questions below to plan the argument. Answer them with domain-specific
+prose and analysis rather than copying the questions into the report.
 
 ## Required narrative arc
 

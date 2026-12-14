@@ -112,6 +112,13 @@ sequence and rejects the removed filenames and examples directory.
 
 ## Resuming after interruption
 
+The owner subsequently requested deletion of the retained 00 guided template.
+The current notebook catalogue therefore contains only the eleven completed
+reports, numbered 01–11. Template-only checks, current guidance links and the
+current packaging list follow that removal. Historical release descriptions
+above continue to describe their original snapshots. No evaluated source,
+model setting, final receipt or published release asset changes.
+
 Read this log and inspect Git status, recent commits, existing final receipts,
 the branch's PR state and release/tag state before acting. Continue the first
 unfinished stage; do not repeat a completed holdout audit or publish a duplicate

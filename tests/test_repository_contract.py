@@ -6,7 +6,6 @@ import nbformat
 
 ROOT = Path(__file__).parents[1]
 EXPECTED_NOTEBOOKS = (
-    "00-guided-case-study-template.ipynb",
     "supervised/01-concrete-linear-regression.ipynb",
     "supervised/02-breast-cancer-logistic-regression.ipynb",
     "supervised/03-fashion-mnist-neural-network.ipynb",
@@ -30,18 +29,18 @@ def test_notebook_catalogue_has_one_global_sequence_and_expected_sections() -> N
     }
     assert discovered == set(EXPECTED_NOTEBOOKS)
     numbers = [int(Path(path).name.split("-", 1)[0]) for path in discovered]
-    assert sorted(numbers) == list(range(12))
+    assert sorted(numbers) == list(range(1, 12))
     sections = {
         int(Path(path).name.split("-", 1)[0]): Path(path).parent.as_posix()
         for path in discovered
     }
     assert sections == {
-        0: ".",
         **dict.fromkeys(range(1, 8), "supervised"),
         **dict.fromkeys(range(8, 11), "unsupervised"),
         11: ".",
     }
     for obsolete in (
+        "00-guided-case-study-template.ipynb",
         "unsupervised/01-wine-pca.ipynb",
         "unsupervised/02-mall-customer-clustering.ipynb",
     ):
@@ -64,7 +63,6 @@ def test_required_student_guidance_and_product_boundaries_exist() -> None:
         "docs/PUBLIC_DATA_SOURCES.md",
         "docs/REPOSITORY_LAYOUT.md",
         "notebooks/README.md",
-        "notebooks/00-guided-case-study-template.ipynb",
         "Dockerfile",
         "compose.yaml",
         "src/dsm_project/algorithms/student/README.md",
@@ -85,12 +83,11 @@ def test_project_notebooks_request_the_named_project_kernel() -> None:
         assert notebook.metadata.kernelspec.name == "dsm-project"
 
 
-def test_student_notebooks_replace_template_prompts() -> None:
-    template = ROOT / "notebooks/00-guided-case-study-template.ipynb"
+def test_project_notebooks_have_no_unfinished_prompts() -> None:
     project_notebooks = sorted(
         path
         for path in (ROOT / "notebooks").rglob("*.ipynb")
-        if path != template and ".ipynb_checkpoints" not in path.parts
+        if ".ipynb_checkpoints" not in path.parts
     )
 
     for path in project_notebooks:

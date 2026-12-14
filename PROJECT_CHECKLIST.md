@@ -2,7 +2,7 @@
 
 ## Required replacements
 
-- [x] Replace the template title and description with the product identity.
+- [x] Use the product identity in the title and description.
 - [x] Identify intended users, supported decisions, and prohibited uses.
 - [x] Complete the dataset card and product contract.
 - [x] Replace the example dataset configuration with project data adapters.
@@ -32,8 +32,8 @@
 
 - [x] Every project notebook tells one coherent, self-contained story about an
       algorithm or justified mixture of algorithms on the chosen data.
-- [x] Every **STUDENT WORK** prompt from the guided template has been replaced
-      with domain-specific reasoning, code, evidence, and conclusions.
+- [x] Every applied notebook supplies domain-specific reasoning, code,
+      evidence, and conclusions.
 - [x] Student notebooks under `notebooks/` follow the case-study standard and
       call reusable project-package code on the configured dataset.
 - [x] Each method report includes purposeful exploration, mathematical
@@ -50,8 +50,9 @@
 ## Algorithm-module audit
 
 All required methods are mapped in the root README and seven public family
-packages. Modules 01–10 cover the algorithms, Module 11 is the final report,
-and the retained guided template is 00. The duplicate combined Mall notebook,
+packages. Modules 01–10 cover the algorithms and Module 11 is the final report.
+New investigations follow the [case-study standard](docs/NOTEBOOK_CASE_STUDY_STANDARD.md).
+The duplicate combined Mall notebook,
 unused inherited examples and config/
 fixture placeholders were removed after dependency checks. Evaluated code and
 all 77 frozen source records are unchanged.

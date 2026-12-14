@@ -198,16 +198,10 @@ def test_complete_release_verifies_without_real_data(constructed_release):
     assert release.verify_release_assets(output, root=root) == expected
     assert len(loads) == 1
     with ZipFile(output / release.asset_names()["evaluation_evidence"]) as archive:
-        notebook = json.loads(
-            archive.read("notebooks/00-guided-case-study-template.ipynb")
-        )
+        notebook_bytes = archive.read("notebooks/" + release.NOTEBOOKS[0])
+        notebook = json.loads(notebook_bytes)
         assert notebook["cells"][0]["outputs"] == []
-        assert (
-            "private row"
-            not in archive.read(
-                "notebooks/00-guided-case-study-template.ipynb"
-            ).decode()
-        )
+        assert "private row" not in notebook_bytes.decode()
 
 
 @pytest.mark.parametrize(
