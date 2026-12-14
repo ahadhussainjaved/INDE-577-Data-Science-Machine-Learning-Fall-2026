@@ -4,7 +4,7 @@ We connect machine-learning mathematics with reusable implementations, correctne
 
 Our project extends the supplied CMOR 438 / INDE 577 repository scaffold. We retain its package, reference examples, testing, CI, and service infrastructure while developing our own algorithm implementations and teaching notebooks.
 
-Our current investigations cover concrete-strength regression and breast-cancer sample classification. The remaining required algorithms are tracked explicitly below.
+Our current investigations cover concrete-strength regression, breast-cancer sample classification, and Fashion-MNIST image classification. The remaining required algorithms are tracked explicitly below.
 
 ## Project goals
 
@@ -26,6 +26,7 @@ Our investigations are educational. Their results do not establish suitability f
 |---|---|---|
 | Concrete compressive strength | How well can linear regression predict strength for previously unseen recorded mixture compositions at specified curing ages? | [Concrete regression](notebooks/supervised/01-concrete-linear-regression.ipynb) |
 | Breast cancer sample classification | How well can logistic regression distinguish malignant from benign recorded samples using numerical image features? | [Breast cancer classification](notebooks/supervised/02-breast-cancer-logistic-regression.ipynb) |
+| Fashion-MNIST image classification | How well can our neural network classify small grayscale product images? | [Fashion-MNIST classification](notebooks/supervised/03-fashion-mnist-neural-network.ipynb) |
 
 ## Algorithm coverage
 
@@ -37,7 +38,7 @@ Every required algorithm must have a reusable package implementation, meaningful
 |---|---|---|---|---|
 | Linear regression | [Our regressor](src/dsm_project/algorithms/student/linear_regression.py) | [Concrete investigation](notebooks/supervised/01-concrete-linear-regression.ipynb) | [Correctness](tests/test_student_linear_regression.py), [real-data comparison](tests/test_concrete_verification.py) | Development available; final evaluation pending |
 | Logistic regression | [Our classifier](src/dsm_project/algorithms/student/logistic_regression.py) | [Breast cancer investigation](notebooks/supervised/02-breast-cancer-logistic-regression.ipynb) | [Correctness](tests/test_student_logistic_regression.py), [matched reference](tests/test_logistic_reference.py) | Development available; final evaluation pending |
-| Neural network | Pending | Pending | Pending | Not yet implemented |
+| Neural network | [Our NumPy classifier](src/dsm_project/algorithms/student/neural_network.py) | [Fashion-MNIST investigation](notebooks/supervised/03-fashion-mnist-neural-network.ipynb) | [Mathematics](tests/test_neural_network_math.py), [Estimator](tests/test_student_neural_network.py), [Reference](tests/test_neural_network_reference.py) | Development available; final evaluation pending |
 | K-nearest neighbors | Pending | Pending | Pending | Not yet implemented |
 | Classification tree | Pending | Pending | Pending | Not yet implemented |
 | Regression tree | Pending | Pending | Pending | Not yet implemented |
@@ -124,6 +125,20 @@ The source uses malignant = 0 and benign = 1. Our adapter explicitly creates `is
 
 Identifiers and both target representations are excluded from model inputs.
 
+### Fashion-MNIST
+
+- **Official source:** https://github.com/zalandoresearch/fashion-mnist
+- **License:** MIT, as stated by the official repository.
+- **Documentation:** [Fashion-MNIST dataset card](docs/FASHION_MNIST_DATASET_CARD.md).
+
+Download verified training files from the repository root:
+
+`uv run python scripts/download_fashion_mnist.py`
+
+Files remain under the ignored `data/local/fashion_mnist/` directory.
+The downloader obtains training files by default. Official test files remain
+reserved and are not required for our development notebook.
+
 ### Data-handling conventions
 
 Keep downloaded raw data in the ignored `data/local/` directory. Do not commit credentials, private records, restricted data, or `.env` files.
@@ -141,7 +156,7 @@ See [data handling](data/README.md) and [security guidance](SECURITY.md). Datase
 
 Configuration loading supports execution from the repository root or the nested notebook folder.
 
-Download the concrete dataset before running its notebook. The breast cancer notebook uses its packaged dataset directly.
+Download concrete and Fashion-MNIST training data before running their notebooks. The breast cancer notebook uses its packaged dataset directly.
 
 Our notebook narrative follows this sequence:
 
@@ -262,6 +277,68 @@ Probability diagnostics contain sparse intermediate bins. High ROC AUC and perfe
 - [Development evaluation](src/dsm_project/experiments/breast_cancer.py)
 - [Evaluation tests](tests/test_breast_cancer_experiments.py)
 
+## Our Fashion-MNIST classification investigation
+
+### Method and evaluation boundary
+
+Our NumPy network uses architecture `784 ? 64 ? 32 ? 10`, ReLU hidden layers,
+softmax output, and mini-batch gradient descent.
+
+We flatten images in row-major order and divide pixel values by 255.
+
+The full development experiment uses 48,000 training and 12,000 validation
+images. Official test files remain unloaded.
+
+Both networks use learning rate 0.05, batch size 128, ten epochs, zero L2
+penalty, and seed 438. Initialization differs between implementations.
+
+### Development findings
+
+| Model | Accuracy | Balanced accuracy | Macro-F1 | Log loss |
+|---|---:|---:|---:|---:|
+| Training-prior baseline | 0.100000 | 0.100000 | 0.018182 | 2.302585 |
+| Our network | 0.868000 | 0.868000 | 0.865821 | 0.378040 |
+| Reference network | 0.866583 | 0.866583 | 0.866377 | 0.377202 |
+
+Our model correctly classified 10,416 of 12,000 validation images.
+The reference correctly classified 10,399, but had slightly better macro-F1
+and lower log loss. These results do not establish a reliable advantage
+for either implementation.
+
+The individual 95% Wilson accuracy interval was 0.8618?0.8739, subject to
+independent-binomial assumptions. It excludes training, selection, and
+distribution-shift uncertainty.
+
+### Important failures
+
+Shirt recall was approximately 56.4%, with frequent confusion involving
+pullovers, T-shirt/top images, and coats.
+
+Our model made 1,584 validation mistakes. Among those mistakes, 174 received
+predicted-category probability at least 0.9.
+
+High overall accuracy and high predicted probabilities do not eliminate
+important errors or establish performance on customer photographs.
+
+### Reproduction and records
+
+Obtain verified training files from the repository root:
+
+`uv run python scripts/download_fashion_mnist.py`
+
+Then open the notebook, select the project environment, restart its kernel,
+and run all cells.
+
+- [Notebook](notebooks/supervised/03-fashion-mnist-neural-network.ipynb)
+- [Dataset card](docs/FASHION_MNIST_DATASET_CARD.md)
+- [Model card](docs/FASHION_MNIST_MODEL_CARD.md)
+- [Subset and full-data experiments](docs/FASHION_MNIST_DEVELOPMENT.md)
+- [Evaluation implementation](src/dsm_project/experiments/fashion_mnist.py)
+- [Evaluation tests](tests/test_fashion_mnist_experiments.py)
+
+Our implementation, development evaluation, and teaching notebook are
+available. Final-test evaluation and any deployment decision remain pending.
+
 ## Package implementation conventions
 
 Our implementations use:
@@ -289,6 +366,7 @@ Prepare the data and run the complete checks:
 ```powershell
 uv run python scripts/setup_project.py
 uv run python scripts/download_concrete.py
+uv run python scripts/download_fashion_mnist.py
 uv run ruff check src tests scripts
 uv run pytest -q
 uv build
@@ -319,7 +397,7 @@ It:
 1. Reproduces the locked environment.
 2. Prepares the package and notebook kernel.
 3. Runs Ruff.
-4. Downloads and verifies concrete data.
+4. Downloads and verifies concrete and Fashion-MNIST training data.
 5. Builds the package.
 6. Executes tests and notebooks.
 7. Exercises the supplied reference smoke path.
@@ -371,7 +449,7 @@ docker compose up --build
 
 These commands exercise the supplied reference service. They do not train or deploy our concrete or breast cancer implementations.
 
-Neither investigation has been promoted into a released prediction service. Any promotion requires a separately documented artifact identity, validation contract, monitoring, and rollback procedure.
+None of our three investigations has been promoted into a released prediction service. Any promotion requires a separately documented artifact identity, validation contract, monitoring, and rollback procedure.
 
 ## Repository map
 
