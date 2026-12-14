@@ -133,10 +133,8 @@ evaluation source, release tag and lockfile fingerprint. It distinguishes
 the inherited exemplar/reference runtime from twelve project-local estimator
 classes. No separately published course dependency was invented.
 
-Current assistance disclosures consistently describe help with coding and
-writing, clarity and consistency. The owner remains responsible for
-maintenance in VS Code/GitHub, reviewing the work and the final submission.
-Automated verification is distinguished from external human peer review.
+Current assistance disclosures use one general acknowledgement of help with
+coding, debugging, and improvements to writing, clarity and consistency.
 
 The final audit corrected stale final-test guidance, completed the thirteen-row
 API registry map and documented the published-asset consumer path. That path

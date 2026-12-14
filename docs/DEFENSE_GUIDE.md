@@ -5,10 +5,8 @@
 An educational investigation workbench connects our NumPy algorithms, applied
 case studies, reproducible evidence and a traceable concrete-strength service.
 The root matrix maps every professor requirement to package/notebook/tests.
-We retain course scaffold attribution. We used AI tools for coding assistance and to improve the writing, clarity and
-consistency of the project documentation. The repository owner remains responsible for
-maintaining the project in VS Code and GitHub, reviewing the work and the final
-submission.
+We retain course scaffold attribution. I used AI assistance for coding, debugging, and improving the writing, clarity, and
+consistency of the project documentation.
 
 ## Why these data and partitions?
 

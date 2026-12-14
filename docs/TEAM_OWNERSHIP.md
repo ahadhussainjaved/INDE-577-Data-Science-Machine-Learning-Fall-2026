@@ -7,13 +7,10 @@ repository, approves its scope, reviews the project and is responsible for the
 submission and subsequent maintenance. No additional human teammate or external
 human approval is claimed. We use we/our as the investigation's author voice.
 
-We used AI tools for coding assistance and to improve the writing, clarity and
-consistency of the project documentation. The repository owner remains responsible for
-maintaining the project in VS Code and GitHub, reviewing the work and the final
-submission.
+I used AI assistance for coding, debugging, and improving the writing, clarity, and
+consistency of the project documentation.
 
-Automated checks support verification; they do not represent independent human
-peer review. Attribution for the inherited course scaffold remains in
+Attribution for the inherited course scaffold remains in
 [package provenance](COURSE_PACKAGE_PROVENANCE.md).
 
 ## Common core and vertical investigations
