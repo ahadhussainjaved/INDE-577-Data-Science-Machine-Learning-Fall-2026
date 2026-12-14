@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "scope": "Interactive local browser verification against the approved artifact; not production traffic",
+  "artifact_id": "sha256:917c3ec2cf81adb3cb9a30211c5e17886da1fb8a61bccad43fa0f5ba13f2358a",
+  "source_version": "1.0.0",
+  "http_smoke_passed": true,
+  "browser_observations": [
+    {
+      "age_days": 28,
+      "displayed_strength_mpa": 43.49
+    },
+    {
+      "age_days": 7,
+      "displayed_strength_mpa": 27.8
+    },
+    {
+      "age_days": 0,
+      "validation_message": "Value must be greater than or equal to 1."
+    },
+    {
+      "age_days": 28,
+      "displayed_strength_mpa": 43.49
+    }
+  ],
+  "identity_visible": true,
+  "units_and_scope_visible": true,
+  "request_id_visible": true,
+  "html_sha256": "34b9350107deeff15a6c03e9accc007a59eb90dc850531aabb3e6999afe64651",
+  "final_test_reopened": false
+}

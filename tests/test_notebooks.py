@@ -7,16 +7,15 @@ import pytest
 from nbclient import NotebookClient
 
 PROJECT_ROOT = Path(__file__).parents[1]
-REFERENCE_NOTEBOOKS = sorted((PROJECT_ROOT / "examples").glob("**/*.ipynb"))
 GUIDED_TEMPLATE = PROJECT_ROOT / "notebooks/00-guided-case-study-template.ipynb"
 
-STUDENT_NOTEBOOKS = sorted(
+PROJECT_NOTEBOOKS = sorted(
     path
     for path in (PROJECT_ROOT / "notebooks").rglob("*.ipynb")
     if path != GUIDED_TEMPLATE and ".ipynb_checkpoints" not in path.parts
 )
 
-NOTEBOOKS = [*REFERENCE_NOTEBOOKS, GUIDED_TEMPLATE, *STUDENT_NOTEBOOKS]
+NOTEBOOKS = [GUIDED_TEMPLATE, *PROJECT_NOTEBOOKS]
 
 
 @pytest.mark.parametrize("notebook_path", NOTEBOOKS, ids=lambda path: path.name)
@@ -46,17 +45,6 @@ def test_notebook_math_delimiters_are_balanced(notebook_path: Path) -> None:
         assert cell.source.count("$$") % 2 == 0
 
 
-@pytest.mark.parametrize(
-    "notebook_path", REFERENCE_NOTEBOOKS, ids=lambda path: path.name
-)
-def test_reference_notebook_explains_student_transfer(notebook_path: Path) -> None:
-    notebook = nbformat.read(notebook_path, as_version=4)
-    introduction = notebook.cells[0].source
-
-    assert "**What this example models.**" in introduction
-    assert "**Your project version.**" in introduction
-
-
 def test_guided_template_contains_complete_applied_story() -> None:
     notebook = nbformat.read(GUIDED_TEMPLATE, as_version=4)
     markdown = "\n".join(
@@ -81,9 +69,9 @@ def test_guided_template_contains_complete_applied_story() -> None:
 
 
 @pytest.mark.parametrize(
-    "notebook_path", STUDENT_NOTEBOOKS, ids=lambda path: path.name
+    "notebook_path", PROJECT_NOTEBOOKS, ids=lambda path: path.name
 )
-def test_student_notebook_is_complete(notebook_path: Path) -> None:
+def test_project_notebook_is_complete(notebook_path: Path) -> None:
     notebook = nbformat.read(notebook_path, as_version=4)
     source = "\n".join(cell.source for cell in notebook.cells)
 

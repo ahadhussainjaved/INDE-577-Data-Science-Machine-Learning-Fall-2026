@@ -1,10 +1,18 @@
 # Our algorithm API
 
-Our NumPy estimators live under `src/dsm_project/algorithms/student/`; scikit-learn base classes support cloning/pipelines, with trusted estimators as separate references.
+Our NumPy estimators have public imports under `dsm_project.linear_models`,
+`neural_networks`, `neighbors`, `trees`, `ensembles`, `decomposition`, and
+`clustering`. The [repository layout](REPOSITORY_LAYOUT.md) maps all thirteen
+exports to their exact original class objects. Evaluated definitions and
+registry imports remain under `algorithms/student/` and `algorithms/linear.py`
+for frozen-evidence and serialized-model compatibility. Scikit-learn base
+classes support cloning/pipelines; trusted estimators remain separate references.
 
 ## Construction and common contract
 
 ```python
+from dsm_project.clustering import NumpyKMeans
+from dsm_project.linear_models import ConcreteLinearRegressor
 from dsm_project.algorithms import create_student_algorithm
 
 tree = create_student_algorithm("classification_tree", max_depth=2)
@@ -90,11 +98,14 @@ connect core regions; ambiguous borders join the first discovered region.
 `fit_predict` returns labels, with `-1` for noise. There is no out-of-sample
 `predict`. Our batch implementation uses quadratic neighborhood work/storage.
 
-## Verification and remaining project milestones
+## Verification and completed evidence
 
 Analytic, validation, fitted-state, and trusted-reference checks:
 `tests/test_student_{trees,random_forest,adaboost,pca,clustering}.py` and
 `tests/test_{tree,random_forest,pca,clustering}_reference.py`. These verify package
 implementation, mathematical agreement, reproducibility, and explicit state.
-Notebook evidence, sealed tests, artifact promotion, operations, and a recoverable
-release remain separate criteria; API coverage is not the whole rubric.
+The [public import tests](../tests/test_public_algorithm_packages.py) verify
+object identity and preserve the original defining modules. Completed
+[notebooks](../notebooks/README.md), the [saved final report](final_evaluation_report.md),
+[product model card](PRODUCT_MODEL_CARD.md), and [operations record](OPERATIONS.md)
+provide the separate evidence for applied results and the educational product.

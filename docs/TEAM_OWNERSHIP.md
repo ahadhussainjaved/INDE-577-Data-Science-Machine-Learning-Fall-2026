@@ -1,25 +1,55 @@
-# Team ownership and integration
+# Ownership and integration
 
-## Participants
+## Accountable participant
 
-List GitHub handles only. Do not include student IDs, grades, accommodations,
-or private feedback.
+[@ahadhussainjaved](https://github.com/ahadhussainjaved) owns this individual
+repository, approves its scope, reviews the project and is responsible for the
+submission and subsequent maintenance. No additional human teammate or external
+human approval is claimed. We use we/our as the investigation's author voice.
 
-## Shared core
+AI coding assistance contributed implementation, automated review, tests,
+documentation, Git operations and release preparation. Automated cross-checks
+are described as verification, not external human peer review. Attribution for
+the inherited course package remains in [package provenance](COURSE_PACKAGE_PROVENANCE.md).
 
-Describe decisions, reviews, and integration work owned jointly by the team.
+## Common core and vertical investigations
 
-## Individual vertical slices
+The repository owner maintains all common interfaces: data adapters, validated
+schemas, split boundaries, algorithm registry, artifacts, product API/browser
+client, monitoring and CI. Each notebook owns an applied question while sharing
+those contracts. [The notebook catalogue](../notebooks/README.md) and
+[public API guide](ALGORITHM_API.md) map the concrete, breast-cancer,
+Fashion-MNIST, diabetes, Wine and Mall investigations to their code and tests.
 
-For each participant, record the user or scientific need, owned interfaces,
-tests, documentation, operations, related issues and pull requests, and
-dependencies on teammates.
+The commit and PR history records integration rather than presenting the work
+as one unexplained final upload. Examples include [the KNN module](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/pull/35)
+and [remaining algorithm modules](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/pull/36).
+Final-evaluation and release work proceeds on `project/final-evaluation-release`,
+with its recovery state in [the release log](RELEASE_PROGRESS.md).
 
-## Integration and conflict history
+## Consequential integration decisions
 
-Summarize at least one consequential integration decision. Explain competing
-intentions, evidence used, and the resulting contract.
+We retained the existing concrete spreadsheet and grouped all repeated
+seven-ingredient compositions, including different curing ages. Copying a
+source notebook's row split would answer a different generalization question
+and could separate measurements from the same mixture. The group contract
+therefore applies to linear regression, trees, forests and final refitting.
 
-## Maintenance responsibility
+We moved applied notebooks into supervised/unsupervised folders while retaining
+package implementations under `src/`. Repository discovery supports root and
+nested execution; tests protect both the package boundary and notebook kernel.
 
-State who investigates defects in each component through final review.
+The final product uses our concrete forest, selected from development evidence.
+Medical datasets remain educational reports. We preserve the active example
+runtime used by setup and compatibility tests, and identify trusted-library
+behavior explicitly; unused example notebooks have been removed.
+Frozen settings are packaged resources as well as a checked configuration so
+installed wheels can construct the same pipeline outside the source directory.
+
+## Maintenance and escalation
+
+The repository owner triages algorithm/data defects, failed checks, artifact
+identity mismatches, API errors and release regressions. An incident first
+preserves the receipt/log evidence, validates the retained previous artifact,
+then follows [operations and rollback](OPERATIONS.md). A new code version does
+not make an already examined final test set unseen again.

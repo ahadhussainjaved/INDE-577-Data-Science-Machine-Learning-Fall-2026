@@ -116,14 +116,14 @@ negatives receive exact-one probabilities. Consequently **log loss is much
 worse than the prior baseline** despite better balanced accuracy/Brier score.
 Pure-leaf proportions are not reliable clinical risks.
 
-Individual 95% Wilson intervals are approximately 0.4238–0.6800 for positive
-recall, 0.7902–0.9224 for negative recall and 0.5489–0.8140 for positive
+Individual 95% Wilson intervals are approximately 0.4238â€“0.6800 for positive
+recall, 0.7902â€“0.9224 for negative recall and 0.5489â€“0.8140 for positive
 precision. They assume independent binomial observations conditional on the
 fitted classifier and exclude training/selection uncertainty.
 
 ## Validation: concrete regression
 
-| Model | RMSE (MPa) | MAE (MPa) | R² |
+| Model | RMSE (MPa) | MAE (MPa) | RÂ² |
 |---|---:|---:|---:|
 | Training-mean baseline | 18.358770 | 14.485301 | -0.020956 |
 | Our tree | 9.225419 | 6.993276 | 0.742195 |
@@ -137,7 +137,7 @@ independent superiority. Legitimate tied rules, float32 thresholds, bootstrap
 draws and feature sampling can change real-data reference predictions.
 
 Individual 95% fixed-prediction grouped-bootstrap RMSE intervals are
-7.6636–10.7884 MPa for our tree and 6.4674–10.0443 MPa for our forest.
+7.6636â€“10.7884 MPa for our tree and 6.4674â€“10.0443 MPa for our forest.
 We resample all 86 validation compositions with replacement, retaining all
 their ages, using 2,000 draws and seed 438. These intervals exclude refitting,
 selection and population shift and are not paired comparison tests or
@@ -163,8 +163,8 @@ failure. Averaging responses cannot supply a safe extrapolative strength law.
 | Brier score | 0.234941 | 0.084609 | 0.084609 |
 
 Confusion counts are TN=69, FP=2, FN=7, TP=36. Seven malignant samples are
-missed. Individual Wilson intervals are approximately 0.7003–0.9188 for
-malignant recall, 0.9030–0.9922 for benign recall and 0.8271–0.9854 for
+missed. Individual Wilson intervals are approximately 0.7003â€“0.9188 for
+malignant recall, 0.9030â€“0.9922 for benign recall and 0.8271â€“0.9854 for
 malignant precision.
 
 Our existing logistic investigation recorded balanced accuracy 0.953488,
@@ -173,7 +173,7 @@ malignant recall 0.906977 and log loss 0.103730 on the same split.
 development result.** Its CV-to-validation gap is another reason for caution;
 we do not tune against validation to erase it.
 
-Normalized binary SAMME bounds probability scores near 0.1192–0.8808 even
+Normalized binary SAMME bounds probability scores near 0.1192â€“0.8808 even
 for unanimous votes. These are algorithmic scores, not calibrated cancer
 probabilities. Sparse score bins cannot establish calibration, and intervals
 do not quantify individual risk or establish simultaneous coverage.
@@ -185,8 +185,10 @@ after verified diabetes/concrete download steps. Default output is ignored
 artifacts/tree-ensemble-development/; the --output-dir option chooses another
 destination.
 
-Published files use docs/tree_ensemble_ followed by the method name and
-_cv_results.csv, _cv_summary.csv, _metrics.csv or _validation_predictions.csv.
+Published aggregate files use docs/tree_ensemble_ followed by the method name
+and _cv_results.csv, _cv_summary.csv or _metrics.csv. Per-row clinical validation
+outputs are retained locally under ignored artifacts, not in the final source
+tree or named release assets; the runner can reproduce development diagnostics.
 The shared [run metadata](tree_ensemble_run_metadata.json) records software
 versions, data/configuration/code hashes, selected settings, split membership
 and every fold's fitted medians/scaling statistics. Source-file hashes identify

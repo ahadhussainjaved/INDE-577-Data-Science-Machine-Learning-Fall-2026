@@ -18,7 +18,18 @@ class JSONFormatter(logging.Formatter):
             "logger": record.name,
             "message": record.getMessage(),
         }
-        for field in ("request_id", "model_name", "artifact_version", "row_count"):
+        for field in (
+            "request_id",
+            "model_name",
+            "artifact_version",
+            "row_count",
+            "artifact_id",
+            "source_version",
+            "event",
+            "duration_ms",
+            "status",
+            "error_type",
+        ):
             if hasattr(record, field):
                 document[field] = getattr(record, field)
         return json.dumps(document, sort_keys=True)

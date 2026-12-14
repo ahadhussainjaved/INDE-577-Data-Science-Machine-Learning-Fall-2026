@@ -1,200 +1,87 @@
-# Product contract
+# Product contract: Machine Learning Investigation Workbench
 
 ## Users and decisions
 
-Our project serves readers learning how machine-learning mathematics becomes reusable, tested code and reproducible applied analysis.
+Our users are learners and reviewers investigating how mathematical objectives become tested NumPy code, applied evidence and a traceable service. They can inspect twelve completed case studies and use the concrete form to compare educational point estimates for specified ingredient quantities and curing ages.
 
-We currently investigate:
+The interface does not approve concrete designs, certify structures, diagnose patients, select treatments or target customers. Input acceptance does not establish that a mixture is physically suitable. Observed associations and changes in estimates do not establish causal effects.
 
-- Concrete-strength regression.
-- Breast-cancer sample classification.
-- Fashion-MNIST image classification.
-- Pima diabetes outcome classification.
-- Wine representation and reconstruction.
-- Exploratory Mall customer structure.
+## Dataset suite and information boundary
 
-Our results support educational comparisons. They do not authorize structural certification, clinical decisions, or operational product classification.
-
-## Dataset suite
-
-### Concrete Compressive Strength
-
-- **Source:** https://doi.org/10.24432/C5PK67
-- **License:** CC BY 4.0.
-- **Observation:** One laboratory strength measurement at a recorded curing age.
-- **Inputs:** Seven ingredient quantities and curing age.
-- **Target:** Compressive strength in MPa.
-- **Availability boundary:** Composition and requested age are known before prediction; measured strength is excluded from inputs.
-- **Records:** [Dataset card](DATASET_CARD.md) and [model card](MODEL_CARD.md).
-
-### Breast Cancer Wisconsin Diagnostic
-
-- **Source:** https://doi.org/10.24432/C5DW2B
-- **License:** CC BY 4.0.
-- **Observation:** One recorded breast mass sample represented by image-derived measurements.
-- **Inputs:** Thirty numerical features.
-- **Target:** `is_malignant`, with malignant encoded as 1.
-- **Availability boundary:** Features require an acquired and processed sample image. Identifiers and both target representations are excluded from inputs.
-- **Records:** [Dataset card](BREAST_CANCER_DATASET_CARD.md) and [model card](BREAST_CANCER_MODEL_CARD.md).
-
-### Fashion-MNIST
-
-- **Source:** https://github.com/zalandoresearch/fashion-mnist
-- **License:** MIT, as stated by the official repository.
-- **Observation:** One 28 × 28 grayscale product image.
-- **Inputs:** 784 pixels, flattened in row-major order and divided by 255.
-- **Target:** One of ten product categories.
-- **Availability boundary:** Input images must be prepared in the benchmark format; category labels are excluded from inputs.
-- **Records:** [Dataset card](FASHION_MNIST_DATASET_CARD.md), [model card](FASHION_MNIST_MODEL_CARD.md), and [development experiments](FASHION_MNIST_DEVELOPMENT.md).
-
-### Pima Indians Diabetes
-
-- **Original data owner:** National Institute of Diabetes and Digestive and Kidney Diseases.
-- **Provenance:** Historical UCI data; [OpenML metadata](https://www.openml.org/api/v1/json/data/37).
-- **License:** Formal license for the exact mirrored CSV remains unverified; OpenML describes its dataset as “Public.”
-- **Observation:** One recorded examination in a historical cohort described as women aged at least 21 of Pima Indian heritage.
-- **Inputs:** Eight numerical measurements.
-- **Target:** Supplied `Outcome`, with positive encoded as 1 and negative as 0.
-- **Availability boundary:** Input records use the eight declared measurement columns in order; missing measurements are handled by the fitted pipeline. The target and generated identifiers are excluded from inputs.
-- **Records:** [Dataset card](DIABETES_DATASET_CARD.md), [model card](DIABETES_MODEL_CARD.md), and [development protocol and results](DIABETES_DEVELOPMENT.md).
-
-### Wine and Mall Customers
-
-Wine contains 178 records and thirteen chemical features, loaded from the installed scikit-learn package. PCA excludes cultivar labels from fitting and component-count choice. Mall contains 200 supplied customer records in a pinned, checksum-verified CSV. Numerical clustering excludes CustomerID and Gender; the score construction, sampling design and exact mirror's license remain unverified. See [source and exploratory boundaries](REMAINING_DATASETS.md).
-
-Sampling, dependence, and population coverage limit these investigations.
-
-## Required algorithm coverage
-
-Every required algorithm has a package implementation, tests and mapped notebook coverage. Development completion does not establish final-test or production readiness.
-
-| Required algorithm | Investigation | Status |
+| Dataset | Observation and inputs | Question and provenance |
 |---|---|---|
-| Linear regression | Concrete strength | Development implementation, evaluation, and notebook available; final testing pending |
-| Logistic regression | Breast cancer samples | Development implementation, evaluation, and notebook available; final testing pending |
-| Neural network | Fashion-MNIST | Development implementation, evaluation, and notebook available; final testing pending |
-| K-nearest neighbors | Pima diabetes outcomes | Development implementation, evaluation, and notebook available; final testing pending |
-| Classification tree | Pima diabetes outcomes | Development evidence; final testing pending |
-| Regression tree | Concrete strength | Development evidence; final testing pending |
-| Random forest | Concrete strength | Development evidence; final testing pending |
-| AdaBoost | Breast cancer samples | Additional ensemble; final testing pending |
-| PCA | Wine chemistry | Complete-table exploratory reconstruction |
-| K-means | Mall income and spending score | Complete-table exploratory sensitivity analysis |
-| DBSCAN | Mall age, income and spending score | Complete-table exploratory density analysis |
+| Concrete | One strength measurement at a recorded curing age; seven ingredient amounts and age | Predict MPa for mixture groups; [dataset card](DATASET_CARD.md), UCI CC BY 4.0 |
+| Breast cancer | One image-derived sample; thirty numerical nucleus summaries | Classify the recorded sample; malignant=1; [dataset card](BREAST_CANCER_DATASET_CARD.md) |
+| Fashion-MNIST | One 28x28 grayscale product image; 784 pixels divided by 255 | Ten-category benchmark; [dataset card](FASHION_MNIST_DATASET_CARD.md) |
+| Pima diabetes | One historical examination; eight measurements, specified zeros treated as missing | Classify supplied Outcome; [dataset card](DIABETES_DATASET_CARD.md) |
+| Wine | One chemical record; thirteen standardized measurements | Exploratory representation; cultivar excluded from fitting; [source protocol](REMAINING_DATASETS.md) |
+| Mall Customers | One supplied customer record; income/score for K-means, age/income/score for DBSCAN | Exploratory geometry/density; ID and Gender excluded; [source protocol](REMAINING_DATASETS.md) |
 
-Support vector machines are optional additional scope.
+The cards record sampling, temporal, independence and representativeness limits. The exact diabetes/Mall mirrors do not establish a broad redistribution grant. Raw datasets and clinical model/prediction files are excluded from named release assets; [NOTICE](../NOTICE.md) preserves attribution and distinguishes terms. The served artifact uses only the verified UCI concrete dataset.
 
-We maintain implementation, notebook, and test links in the root README and learning-section READMEs.
+## Required method coverage
 
-## Evaluation contract
+All ten professor requirements are implemented under `src/`, with documented public family APIs, explicit fitted state, type hints, NumPy-style docstrings, useful validation, reproducibility and analytic/trusted-reference evidence. The [root matrix](../README.md) maps every requirement to a notebook and tests.
 
-### Shared boundaries
-
-- Fit learned preprocessing and model parameters on training observations only.
-- Use validation evidence for development, diagnostics, and documented selection.
-- Keep final-test scoring reserved until the procedure is frozen.
-- Compare our implementations with simple baselines and appropriate trusted references.
-- Report uncertainty, important errors, and limitations alongside aggregate scores.
-- Define selection rules before fitting additional candidates.
-- Do not select settings using final-test performance.
-
-Fixed transformations based on known encodings, such as division by 255, estimate no dataset statistics.
-
-### Concrete regression
-
-We group observations by exact matching on seven ingredient quantities.
-
-The partitions contain 597 training, 253 validation, and 180 reserved test observations. No recorded mixture composition overlaps between partitions.
-
-RMSE in MPa is our primary metric. We also report MAE, R², residual patterns, and curing-age diagnostics.
-
-Our grouped bootstrap resamples complete validation mixtures with predictions fixed. It excludes training and model-selection uncertainty.
-
-### Breast cancer classification
-
-We stratify by the malignant indicator using seed 438.
-
-The partitions contain 341 training, 114 validation, and 114 reserved test observations. No row positions overlap, but patient-level independence is not established.
-
-Balanced accuracy is our primary metric. We also report class-specific recall, precision, confusion counts, ranking metrics, log loss, and Brier score.
-
-Our initial settings are L2 strength 0.01 and threshold 0.5. These are development conventions, not clinically established settings.
-
-### Fashion-MNIST classification
-
-We split only the official training data into 48,000 training and 12,000 validation observations using stratification and seed 438.
-
-We separately document an initial 6,000/2,000 subset experiment. Subsets remain within the original development boundaries.
-
-The official test files remain unloaded.
-
-We report accuracy, balanced accuracy, macro-F1, log loss, category-specific confusion, and example mistakes.
-
-Our current network has hidden layers of 64 and 32 units, learning rate 0.05, batch size 128, and ten epochs with zero L2 penalty.
-
-The reference shares these settings but uses different initialization. We do not require separately trained networks to produce identical parameters or scores.
-
-### Diabetes outcome classification
-
-We use stratified row partitions of 460 training, 154 validation, and 154 reserved final-test observations. Seed 438 reserves the final test; seed 439 splits the remaining development rows. Patient identifiers are absent, so disjoint rows do not establish patient-level independence.
-
-Our complete pipeline converts measurement zeros to missing values, learns fitting-partition medians, standardizes the imputed inputs, and fits KNN. Zero conversion applies only to Glucose, BloodPressure, SkinThickness, Insulin, and BMI; Pregnancies and the excluded target retain their supplied meanings.
-
-The predeclared selection uses five stratified training folds shuffled with seed 440. Its 16 candidates combine k = 3, 7, 15, and 31; Euclidean and Manhattan distances; and uniform and inverse-distance voting. Each fold fits a fresh complete pipeline. We maximize unrounded mean fold balanced accuracy, breaking exact ties by larger k, then uniform voting, then Euclidean distance.
-
-We compare the selected pipeline on validation with a training-prior baseline and a matching scikit-learn KNN pipeline. Balanced accuracy is primary; accuracy, both class recalls, positive precision, confusion counts, ranking/probability scores, timing, and predeclared age/missingness slices provide context. The model's `predict` method preserves the declared class-vote tie convention.
-
-We retain all candidate fold results and do not revise the grid using validation results. Reserved final-test features remain untransformed and unscored until the later project-wide freeze.
-
-### New tree, ensemble and exploratory procedures
-
-The [tree/ensemble protocol](TREE_ENSEMBLE_PROTOCOL.md) fixes three-fold training-only candidate selection, grouped for concrete. We retain losing candidates and compare selected models with dummy baselines and matched trusted references. The existing supervised partitions are unchanged. The [model card](TREE_ENSEMBLE_MODEL_CARD.md) records results and failures.
-
-Wine PCA and Mall clustering use their complete declared analysis tables descriptively. They report reconstruction or sensitivity and subsampling evidence, not independent predictive generalization. The [structure model card](STRUCTURE_MODEL_CARD.md) records undefined scores, noise and initialization differences. Gender, identifiers and outcome labels are excluded from unsupervised fitting. Different input geometries prevent a direct ranking of the primary K-means and DBSCAN silhouettes.
-
-### Classification uncertainty
-
-Wilson intervals hold the classifier fixed and assume independent binomial observations.
-
-They exclude training, selection, and distribution-shift uncertainty. They are individual intervals rather than simultaneous guarantees or intervals for individual predicted probabilities.
-
-Patient-level or product-image independence has not been established.
-
-## System interfaces
-
-Our reusable adapters, partitioning, algorithms, evaluation, and uncertainty calculations live under `src/dsm_project/`.
-
-Teaching notebooks live under:
-
-- `notebooks/supervised/`
-- `notebooks/unsupervised/`
-
-Concrete, breast-cancer, and diabetes data/split settings are declared in their files under `configs/`. Fashion-MNIST experiment arguments are explicit in its notebook and retained development record. The diabetes selection grid and tie rules are fixed in its development record and reusable evaluator.
-
-Paths relative to the repository root:
-
-| Investigation | Notebook |
+| Family | Applied role |
 |---|---|
-| Concrete regression | `notebooks/supervised/01-concrete-linear-regression.ipynb` |
-| Breast cancer classification | `notebooks/supervised/02-breast-cancer-logistic-regression.ipynb` |
-| Fashion-MNIST classification | `notebooks/supervised/03-fashion-mnist-neural-network.ipynb` |
-| Diabetes outcome classification | `notebooks/supervised/04-diabetes-knn.ipynb` |
-| Diabetes classification tree | `notebooks/supervised/05-diabetes-classification-tree.ipynb` |
-| Concrete regression trees and forests | `notebooks/supervised/06-concrete-trees-and-forests.ipynb` |
-| Breast cancer AdaBoost | `notebooks/supervised/07-breast-cancer-adaboost.ipynb` |
-| Wine PCA | `notebooks/unsupervised/01-wine-pca.ipynb` |
-| Mall K-means and DBSCAN | `notebooks/unsupervised/02-mall-customer-clustering.ipynb` |
+| Linear regression | Concrete affine baseline/alternative |
+| Logistic regression | Breast-cancer recorded-sample classification |
+| Neural network | Fashion-MNIST image classification |
+| K nearest neighbors | Diabetes distance-based alternative |
+| Classification/regression CART | Diabetes rules and concrete nonlinear partitions |
+| Random forests | Concrete bootstrap/feature aggregation; classifier API also verified |
+| AdaBoost | Breast-cancer sequential weighted stumps, the additional ensemble |
+| PCA | Wine compression and reconstruction |
+| K-means | Mall squared-distance partitions, standalone Module 9 |
+| DBSCAN | Mall density-connected groups/noise, standalone Module 10 |
 
-Download scripts verify concrete, Fashion-MNIST, diabetes and Mall file identities. Raw files remain under the ignored `data/local/` directory. Breast cancer and Wine load from the installed scikit-learn package.
+SVM is optional additional scope. The retained guided template and legacy reference runtime are teaching/compatibility infrastructure, not extra claimed implementations.
 
-The existing Wine reference training command, API, browser client, and monitoring remain template infrastructure. None of our applied investigations has been promoted into a released prediction service.
+## Evaluation contract and frozen choices
 
-Any promotion must separately document artifact identity, feature order, input validation, limitations, monitoring, and rollback.
+KNN, tree, forest and AdaBoost hyperparameters were compared using training-only cross-validation, with complete preprocessing cloned inside each fold. Concrete folds preserved exact seven-ingredient groups. Linear, logistic and neural-network settings were declared in their development records. Family winners were frozen from validation evidence before final-test access. The [tree/ensemble protocol](TREE_ENSEMBLE_PROTOCOL.md), [diabetes record](DIABETES_DEVELOPMENT.md), model cards and retained candidates preserve losing results and initial decisions.
 
-## Responsible-use boundary
+The final [protocol](FINAL_EVALUATION_PROTOCOL.md) and executable settings were committed before final access at `e2d84fb866a1f4f8c05cc0f197c30a8df45ea8c6`. One completed audit refitted fixed procedures on train-plus-validation, never on final observations:
 
-We preserve dataset attribution and licensing information.
+| Dataset | Development refit | Final test |
+|---|---|---|
+| Concrete | 850 rows, 342 composition groups | 180 rows, 86 disjoint groups |
+| Breast cancer | 455 rows | 114 rows |
+| Diabetes | 614 rows | 154 rows |
+| Fashion-MNIST | All 60,000 official training images | 10,000 official test images |
 
-Our coefficients and associations do not establish causal effects. Strong validation scores do not establish safety, clinical suitability, production readiness, or generalization to unobserved populations.
+The preselected family methods remain concrete random forest, breast-cancer logistic regression, diabetes CART and Fashion-MNIST network. Final scores did not change these choices. Eight own methods, their references and fitted dummy baselines yield 24 published metric rows. The [final report](final_evaluation_report.md), [receipt](final_evaluation_receipt.json) and aggregate hashes preserve the actual results, failures and warnings.
 
-We report failed predictions and uncertainty. We do not commit credentials or private data.
+Regression reports RMSE/MAE in MPa, R2, age residuals and conditional whole-mixture bootstrap intervals. Classification reports accuracy, balanced accuracy, macro-F1, confusion counts and probability evidence; binary cases also retain both recalls, precision, AUC, average precision and Brier score. Individual Wilson intervals condition on fixed fitted models. Neither uncertainty method includes training, selection or population-shift uncertainty; row separation does not prove patient independence.
+
+Wine/Mall use their full declared analysis tables descriptively. Component/grid choices, initialization/subsampling sensitivity, all-noise failures and coverage are retained. Different source feature spaces prevent ranking primary K-means and DBSCAN silhouettes as a controlled comparison. Cluster labels do not define true customer types, and DBSCAN has no invented prediction method.
+
+The historical development cards remain unchanged selection snapshots; the final report supplies current final status. CI and ordinary notebooks read the immutable aggregate receipt and never rerun the final audit. A future model change needs new external evaluation evidence, not a relabeled reuse of this test set.
+
+## Product promotion and artifact
+
+Only the preselected concrete forest was eligible for the bounded educational service. Promotion required finite predictions, RMSE and MAE strictly below the fitted mean baseline, a valid serialization contract and recorded passing artifact/API tests. Every condition passed: final RMSE 6.061366 MPa and MAE 4.851928 versus baseline 14.704380/11.919810. This is evidence for the declared demonstration, not structural certification.
+
+The versioned bundle contains `model.joblib` and `manifest.json`: artifact/model SHA identities, source/version/file hashes, verified data hash, frozen configuration, ordered feature units, development row/group identity, preprocessing, development-only aggregate profile, package versions and final receipt/gate. Only trusted artifacts are loaded; integrity is checked before deserialization. Hashes are not publisher signatures.
+
+`train-product` reproduces imputation/scaling and our 40-tree forest on development850. It validates the full workbook to reconstruct the fixed partition but excludes held-out rows from fitting, learned preprocessing, profiling and scoring. Public family packages are export-only aliases to the identical evaluated classes; internal paths remain for serialized-artifact and audit compatibility.
+
+## System interfaces and deployment
+
+- `uv run dsm-project train-product --output artifacts/concrete-strength --final-report docs/final_evaluation_receipt.json`
+- `uv run dsm-project serve-product --artifact artifacts/concrete-strength`
+- Browser `/`: eight labeled inputs, MPa point estimate, request/artifact/source identity and use boundaries.
+- `/health`: validated readiness and loaded artifact identity; `/model`: provenance and feature contract.
+- `/predict`: exact named finite inputs, physical bounds, 1–100 observations and streamed 128 KiB body limit; useful sanitized 422 responses and generic traceable 500 failures.
+- `/metrics`: cumulative request/prediction/observation/status counters and latency buckets, without raw records.
+
+The service defaults to loopback. The Docker/Compose recipe uses pinned Python/locked dependencies, a read-only runtime and temporary writable storage. It reproduces the approved development fit from the saved receipt, not a new test evaluation. Legacy Wine reference commands remain identified compatibility utilities; the canonical product uses project adapters/configuration and our own forest.
+
+## Operations, ownership and release
+
+Structured logs identify request, artifact/version, row count, status, latency and error type without payloads or exception text. Documented alert thresholds, aggregate input-shift diagnostics, strict validated activation and restart-based rollback are exercised in [operations](OPERATIONS.md). The local six-event [incident receipt](operations_incident.json) and [browser check](browser_verification.json) record observed behavior. The release ships an additional operations receipt bound to its exact uploaded artifact.
+
+[Ownership](TEAM_OWNERSHIP.md) identifies the maintainer and AI assistance. Branches, PRs, [release issue #37](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/issues/37), commits and CI preserve construction/review evidence. The [release procedure](RELEASE.md) verifies the source/wheel, installs the wheel in isolation, packages approved model/aggregate evidence, checks SHA-256 manifests and publishes only after the tagged checks pass.
+
+No public production uptime, authentication, clinical validity, individual risk calibration or structural-safety claim is made. Operations targets are local demonstration objectives. Future deployment beyond that boundary requires its own validation and operating contract.

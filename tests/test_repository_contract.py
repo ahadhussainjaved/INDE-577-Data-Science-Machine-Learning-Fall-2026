@@ -20,7 +20,7 @@ def test_required_student_guidance_and_product_boundaries_exist() -> None:
         "docs/OPERATIONS.md",
         "docs/NOTEBOOK_CASE_STUDY_STANDARD.md",
         "docs/PUBLIC_DATA_SOURCES.md",
-        "configs/student.toml.example",
+        "docs/REPOSITORY_LAYOUT.md",
         "notebooks/README.md",
         "notebooks/00-guided-case-study-template.ipynb",
         "Dockerfile",
@@ -32,9 +32,19 @@ def test_required_student_guidance_and_product_boundaries_exist() -> None:
         assert (ROOT / relative_path).is_file(), relative_path
 
 
-def test_examples_request_the_named_project_kernel() -> None:
-    notebooks = sorted((ROOT / "examples").glob("**/*.ipynb"))
-    assert len(notebooks) >= 10
+def test_project_notebooks_request_the_named_project_kernel() -> None:
+    notebooks = sorted(
+        path
+        for path in (ROOT / "notebooks").rglob("*.ipynb")
+        if ".ipynb_checkpoints" not in path.parts
+    )
+    required = {
+        "00-guided-case-study-template.ipynb",
+        "11-final-evaluation-and-product.ipynb",
+        "09-mall-kmeans-clustering.ipynb",
+        "10-mall-dbscan-clustering.ipynb",
+    }
+    assert required.issubset({path.name for path in notebooks})
 
     for path in notebooks:
         notebook = nbformat.read(path, as_version=4)

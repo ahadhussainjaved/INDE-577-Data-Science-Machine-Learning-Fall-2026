@@ -1,80 +1,87 @@
 # Start here
 
-Read [`ASSIGNMENT.md`](ASSIGNMENT.md) first. The final project is one coherent
-data product supported by tested package code and self-contained case-study
-notebooks—not a folder of unrelated model calls.
+This repository contains our completed Machine Learning Investigation
+Workbench: tested NumPy algorithms, self-contained case studies, a recorded
+final evaluation, and an educational concrete-strength product. Read the
+[assignment](ASSIGNMENT.md) for the original course requirements and the
+[repository layout](docs/REPOSITORY_LAYOUT.md) for the public package families
+and preserved implementation paths.
 
-## 1. Create your project repository
+## Prepare the environment
 
-Use **Use this template** on GitHub. Choose a descriptive repository name and
-clone the new repository. Do not submit work by modifying the course template
-repository itself.
+Open the repository root and run:
 
-## 2. Prepare the environment
-
-Open the repository root in VS Code and run:
-
-```bash
+```powershell
 uv sync --locked
 uv run python scripts/setup_project.py
 uv run dsm-project verify
 ```
 
-A successful setup verifies the package, example data, configuration, and
-notebook kernel. Open a notebook and select **DSM Project**.
+Setup checks the package and registers the **DSM Project** notebook kernel.
+The small example configuration still supports installation and smoke checks;
+the completed educational product has its own concrete configuration and API.
 
-## 3. Verify the untouched template
+## Read the completed investigations
 
-```bash
-uv run pytest -q
+Start with the [notebook catalogue](notebooks/README.md), then select a
+supervised or unsupervised case study. The separate Mall K-means and DBSCAN
+reports are Modules 9 and 10. Each report imports reusable package code and
+explains its mathematics, evidence, failure cases, and limits.
+
+The [final evaluation report](docs/final_evaluation_report.md) and
+[final notebook](notebooks/11-final-evaluation-and-product.ipynb) read the saved
+aggregate evidence from the one frozen evaluation. Ordinary notebook execution
+does not repeat final-test fitting or scoring. Development notebooks retain
+the boundaries under which their original evidence was produced.
+
+For fresh development-notebook runs, prepare only their documented data:
+
+```powershell
+uv run python scripts/download_concrete.py
+uv run python scripts/download_fashion_mnist.py
+uv run python scripts/download_diabetes.py
+uv run python scripts/download_mall_customers.py
+```
+
+The Fashion-MNIST command downloads training files only. Breast cancer and Wine
+are supplied with scikit-learn. Consult each dataset card for provenance and
+access terms; local data remain ignored under `data/local/`.
+
+## Verify the project
+
+```powershell
 uv run ruff check src tests scripts
+uv run pytest -q
 ```
 
-Commit your first project change only after the untouched template passes.
+The tests cover algorithm mathematics, public import identity, data boundaries,
+artifacts, API behavior, operations, and all retained notebooks. The final
+notebook verifies saved aggregate checksums without reopening held-out data.
 
-## 4. Add your data safely
+## Use the package and educational product
 
-1. Put local files under `data/local/`; Git ignores that directory.
-2. Copy `configs/student.toml.example` to `configs/student.toml`.
-3. Declare provenance, license, observation unit, features, targets, and split
-   boundaries in `docs/DATASET_CARD.md`.
-4. Implement or configure an adapter under `src/dsm_project/data/`.
-5. Add a small public, deidentified, or structurally equivalent fixture that
-   CI may use without credentials.
-6. Add validation tests before fitting a model.
+Public imports follow algorithm families, for example:
 
-If the data cannot legally or ethically be represented by a public fixture,
-test the schema and transformations with constructed records and document the
-gap. Never weaken privacy controls merely to make CI convenient.
-
-## 5. Replace the example product
-
-The initial API uses a trusted reference model so that the untouched template
-has a complete, testable vertical slice. That is scaffolding, not the finished
-assignment. Read `STUDENT_IMPLEMENTATION_GUIDE.md`, implement the course
-algorithms under `src/dsm_project/algorithms/student/`, add them to the explicit
-registry, and promote an appropriate student implementation into the product.
-
-The example notebooks call reusable package functions. Preserve that
-direction: notebooks may orchestrate, visualize, and explain, but product
-behavior belongs under `src/`. Do not copy large notebook cells into production
-modules without first designing and testing their interfaces.
-
-Create project reports under `notebooks/` from
-`notebooks/00-guided-case-study-template.ipynb` and follow
-`docs/NOTEBOOK_CASE_STUDY_STANDARD.md`. Each report is one complete
-investigation of an algorithm or justified algorithm mixture on the team's
-chosen data. It should teach the method, use student package code, compare with
-a clearly labeled trusted reference, diagnose errors, and state limitations.
-
-## 6. Work through reviewed branches
-
-```bash
-git switch -c team/short-purpose
-git add PATHS-YOU-INTEND-TO-COMMIT
-git commit -m "Describe the completed behavior"
-git push -u origin team/short-purpose
+```python
+from dsm_project.clustering import NumpyKMeans
+from dsm_project.ensembles import NumpyRandomForestRegressor
+from dsm_project.linear_models import BatchLogisticClassifier
 ```
 
-Open a pull request, complete the evidence checklist, request review, and wait
-for CI before merging.
+These are the same evaluated classes used by the existing registry and saved
+models. See the [algorithm API](docs/ALGORITHM_API.md),
+[implementation guide](STUDENT_IMPLEMENTATION_GUIDE.md),
+[product contract](docs/PRODUCT_CONTRACT.md), and
+[operations guide](docs/OPERATIONS.md).
+
+## Extend the work deliberately
+
+The [guided notebook template](notebooks/00-guided-case-study-template.ipynb)
+remains available for a new investigation. Declare its data, mathematics,
+preprocessing and evaluation boundaries before fitting. Put reusable behavior
+in the package, and test analytical cases and trusted comparisons. Keep the
+frozen final procedure and its evidence intact; a changed model needs a new
+evaluation design rather than treating the completed final set as unseen.
+
+Use focused branches and reviewed pull requests for future work, following the
+original assignment and project checklist.
