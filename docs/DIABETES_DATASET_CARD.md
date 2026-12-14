@@ -64,7 +64,7 @@ Absence of NaN entries does not establish complete measurements.
 
 ## Zero-value handling policy
 
-Following the corrected-data convention documented by R's `mlbench` package, we will treat zeros in these columns as missing:
+Following the corrected-data convention documented by R's `mlbench` package, we treat zeros in these columns as missing:
 
 | Column | Zero entries |
 |---|---:|
@@ -78,11 +78,9 @@ Reference: [mlbench Pima Indians Diabetes documentation](https://search.r-projec
 
 This is an explicit preprocessing convention. It does not prove how every zero was originally recorded.
 
-We preserve zeros in Pregnancies and Outcome. We do not replace every zero across the dataset.
+We preserve zeros in Pregnancies and Outcome. Outcome is excluded from preprocessing and model inputs.
 
-Our planned pipeline will convert the specified measurement zeros to missing values, estimate imputation values from training observations, and fit scaling on training observations only.
-
-During cross-validation, imputation and scaling must be fitted separately inside each training fold.
+Our data adapter preserves raw measurements. Zero conversion happens inside the preprocessing pipeline.
 
 ## Verified development partitions
 
@@ -104,7 +102,52 @@ These are row-level partitions. Without patient identifiers, we cannot establish
 
 Four diabetes-specific integration tests verify coverage, class balance, reproducibility, positional indexing, unchanged measurements, and independence of partition membership from feature values. Together with the ten existing shared splitter tests, all 14 focused tests pass.
 
-No preprocessing or model fitting was performed during partition verification. Final-test performance remains unevaluated.
+Final-test performance remains unevaluated.
+
+## Verified preprocessing
+
+Our reusable implementation is in `src/dsm_project/data/preprocessing.py`.
+
+The `make_numeric_preprocessor` factory creates an unfitted pipeline with three steps:
+
+1. Convert zeros in the five configured measurement columns to NaN.
+2. Replace missing values using medians learned from training observations.
+3. Standardize the imputed features using training means and standard deviations.
+
+We select only the eight declared input features before passing data to this pipeline.
+
+The development check fitted preprocessing on 460 training observations and transformed 154 validation observations. Both outputs retained eight features and contained only finite values.
+
+Transforming validation observations left the learned medians and scaling statistics unchanged. The original training and validation DataFrames also remained unchanged.
+
+### Recorded training medians
+
+| Feature | Training median |
+|---|---:|
+| Pregnancies | 3.0000 |
+| Glucose | 117.0000 |
+| BloodPressure | 72.0000 |
+| SkinThickness | 29.0000 |
+| Insulin | 125.0000 |
+| BMI | 32.0000 |
+| DiabetesPedigreeFunction | 0.3885 |
+| Age | 29.0000 |
+
+These medians describe the recorded development training partition. During cross-validation, each training fold must learn its own medians and scaling statistics.
+
+The complete preprocessor must remain inside the model pipeline used for cross-validation.
+
+### Validation and failure behavior
+
+The transformer checks feature names, column order, numerical values, and the configured measurement columns.
+
+If a training feature is entirely missing after zero conversion, fitting raises an error identifying that feature because its median cannot be estimated.
+
+An entirely missing validation feature can use its previously learned training median. The output retains the feature.
+
+Thirty-two automated tests use constructed data to verify zero handling, hand-calculated statistics, unchanged inputs, frozen training statistics, cloning, fitted-state checks, invalid inputs, and separate fitting within cross-validation folds.
+
+The reserved final-test features have not been transformed. Our KNN classifier has not been fitted.
 
 ## Evaluation plan
 
@@ -116,9 +159,11 @@ Use balanced accuracy as the primary classification metric. Also report class-sp
 
 Select neighbor settings using development evidence without inspecting final-test performance.
 
+Fit the complete preprocessing and classifier pipeline separately within each training fold.
+
 ## Limitations
 
-Missingness is substantial in some measurements, especially insulin. Median imputation will not recover the unknown original values or eliminate missingness-related bias.
+Missingness is substantial in some measurements, especially insulin. Median imputation does not recover the unknown original values or eliminate missingness-related bias.
 
 KNN depends on feature representation, scaling, distance, and neighborhood size.
 
@@ -134,8 +179,10 @@ Our registered `diabetes_csv` adapter loads 768 observations, eight input featur
 
 Thirty data-loading tests pass using temporary, constructed CSV files.
 
-The training, validation, and reserved final-test partitions are verified. Four additional diabetes-specific partition tests pass alongside the ten existing shared splitter tests.
+The training, validation, and reserved final-test partitions are verified. Four diabetes-specific partition tests pass alongside the ten existing shared splitter tests.
 
-Training-only preprocessing, our KNN implementation, comparative evaluation, and the notebook remain pending.
+Training-only preprocessing is implemented and verified. All 32 preprocessing tests pass.
 
-No model has been fitted or evaluated for this investigation. Formal license verification for the exact mirrored CSV remains open.
+Our KNN implementation, comparative evaluation, and notebook remain pending.
+
+The reserved final-test features have not been transformed or used for scoring. Formal license verification for the exact mirrored CSV remains open.
