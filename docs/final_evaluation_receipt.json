@@ -1,0 +1,250 @@
+{
+  "protocol_commit": "e2d84fb866a1f4f8c05cc0f197c30a8df45ea8c6",
+  "source_revision": "e2d84fb866a1f4f8c05cc0f197c30a8df45ea8c6",
+  "source_sha256": {
+    ".python-version": "9bccfb61c57081accd6a0a9bbc2909a77ee387cfe0168a97c8f1592f3d9d6b92",
+    "configs/breast_cancer.toml": "38437b6f37d5465d5ac0b6e35175dca79b856ecdec8f49032ea6c62d7299abdb",
+    "configs/concrete.toml": "58d01cb35b8ed7b54012aa023fba7082542f7ed5fd90a871d40bbc3adf716474",
+    "configs/diabetes.toml": "d5743dfd18fe201eec8908ed517b7f6c70fd4f1efe6f3f2291b1bd3d0a0f3370",
+    "configs/example.toml": "b4e6d40f44d560fcef8ed25ceafbeb7f37d4efc8174218ba157dbbbcd2c251c9",
+    "configs/final_evaluation.json": "412e72b1b650bffe995abd81c22cff7ab3c66402978cb026f1790a3f0e7af485",
+    "configs/product.toml": "6a3403d6694d9dbfda3546660311aa938eec060224db28ad4b505c2860b71cb4",
+    "docs/BREAST_CANCER_MODEL_CARD.md": "f67929e4a037513cf0d1815c91db1dae021334cfa8c4ca2ce04bbc38861d8116",
+    "docs/DIABETES_MODEL_CARD.md": "da39fccafb59703ba4794f8ced29c96df205fbc8913a9c739baac2dc95faaad1",
+    "docs/FASHION_MNIST_MODEL_CARD.md": "a49847304df6da6a17a9e9bcf65acfdae17f50e486643ff60690718c202807c3",
+    "docs/FINAL_EVALUATION_PROTOCOL.md": "2343d51d1c50beab9106bba15a818e3b0e72c39165ad6986bb0bc362ca44c931",
+    "docs/MODEL_CARD.md": "a1bd0cb6f5ef0528f10f8124f53bbbc56cd9c848e380c90a647d33b09c49288f",
+    "docs/tree_ensemble_adaboost_cv_summary.csv": "3be12ae6f03c2016639399879a8f71d1090e66ffcdbcfabe00f4717549a46634",
+    "docs/tree_ensemble_classification_tree_cv_summary.csv": "248edf564a2b9e152c1cf6aa40e899acfce64f8fb41ce6b3b596ebc99950af06",
+    "docs/tree_ensemble_random_forest_regression_cv_summary.csv": "6978df9a7810600fc47055ec252925d5e27ffc8fdca8966177b41f8e414c74ac",
+    "docs/tree_ensemble_regression_tree_cv_summary.csv": "2e34a1b06d1973371e4e5164a4c9cd1eccee7a0a3a144ca07160152ab3b01b1f",
+    "pyproject.toml": "8ef1b8c2e4a399516675a7bb603a6436bc901d3db26f0f260d25bb6df850cabd",
+    "scripts/download_fashion_mnist.py": "c0ccb7a322c553c1bf48bea1145058bfed66ba9124f679725311d2d81969d01e",
+    "scripts/run_final_evaluation.py": "914b75b8aa38daa753420d19047a74b6284aa2e795ace91a62383020c68004b5",
+    "src/dsm_project/__init__.py": "7219af0dcf279199f3bbbec94ce15cf493b6a4c39d8e2871b6a3a708f4dbd104",
+    "src/dsm_project/algorithms/__init__.py": "a20aca1d2e640dd16ce603f1e4173169528727606cb26513e4f647e8c76bea6b",
+    "src/dsm_project/algorithms/baselines.py": "4592c4db8754f75f66de64f7a4a90d8caab74cb0a92e0dd3b2c69e26898b0190",
+    "src/dsm_project/algorithms/linear.py": "07b1c1a524ec52aa146e6271a194967136cd0ddf0e21b8676f63260126eb9aa2",
+    "src/dsm_project/algorithms/registry.py": "d46f5acf86aa78e1e1a92aaf100d5aa394fcb4002a9d256cd5465e4c1bdde43d",
+    "src/dsm_project/algorithms/student/__init__.py": "3b2d95cade74cb2caecc11f8f950603e6f8670097cb5560ff3cc68b8be3ceb6d",
+    "src/dsm_project/algorithms/student/adaboost.py": "9268238d78e09fa2421feeaebf436e1e098101a2601ff10923944f6f1c1c4993",
+    "src/dsm_project/algorithms/student/clustering.py": "8a01f87ca3c9b413c6328ca9c2acd7e3a135f2d58a06950332befeded0595399",
+    "src/dsm_project/algorithms/student/decomposition.py": "e1ab7f3a73fb3b5c76b1c3338882792b985294c9315a233b9462fe044dd25d27",
+    "src/dsm_project/algorithms/student/linear_regression.py": "f181a7d20375b4c056c97472b1fe6b68535db30960362e47368af73f1bc9433c",
+    "src/dsm_project/algorithms/student/logistic_regression.py": "0228895f62342d9e07c59ee65c94b50c27f66b2d498a281e5199c5f70229b736",
+    "src/dsm_project/algorithms/student/neighbors.py": "8e182e1180b925df59faf6f6e8ac8035ed91240463d65280ddcb6ab1f57ecc74",
+    "src/dsm_project/algorithms/student/neural_network.py": "ade21f39b69438627c13743ed81d9b8051c22229a1d4cb1017f7a9a9b387a150",
+    "src/dsm_project/algorithms/student/neural_network_math.py": "3a4638979ca828286f19561fa28dffa8ad1e81c671f05df307fdc786096fb1fb",
+    "src/dsm_project/algorithms/student/random_forest.py": "f8e6aed6a406311a70fa4e02b86116aa9b49e1cc5b90b6d3ae4b7cdad7c1a48e",
+    "src/dsm_project/algorithms/student/trees.py": "4ba71372ec2b5d5049aedd757ba766137680a40c3dd42f0c5f9f4c25aff18fee",
+    "src/dsm_project/artifacts/__init__.py": "d448fff48de988ff00b32a612df1ff658ec5ef1f109d6a96a34da6fa14ae5f59",
+    "src/dsm_project/artifacts/bundle.py": "1874fb0293eb5084b4ecae3a9af63866131c2215aef99717b5dd9d36d7c4fdb6",
+    "src/dsm_project/artifacts/product.py": "8deac7ac4daf8dc13590b3b1d650dd24df2bec97bd1baff28c301a212cfe7fb9",
+    "src/dsm_project/cli.py": "63498a2c19f2c0420497d99baacb0ae3581b77a6583f6d25ae56adf8d37b48e2",
+    "src/dsm_project/config.py": "64d3b814c201bbd56a4a186a1042cec4d1a2b81f4d330c6cc5c79be9ea3c997e",
+    "src/dsm_project/contracts.py": "36e6743e63ec5a2b271d348ca0db0d95832567dbb0c50d910031a0b05f6d4282",
+    "src/dsm_project/data/__init__.py": "d74ae79ca57ea927d3f57a1bef1b1744a45d67209f8e8401eff1b125c552fe41",
+    "src/dsm_project/data/breast_cancer_adapter.py": "d746b133ff92c525418a7eb540cb374513c78f93fb399c7c3772b79f01f4f6a5",
+    "src/dsm_project/data/concrete_adapter.py": "d971fb2dd19bba152cf709aec3f51109a2c64bd7e6aa0b34cd92777d58ad3cfb",
+    "src/dsm_project/data/csv_adapter.py": "543c016307ed9cd1c15cfcbd8b9cef1735da2540b1e10312064c90c90691f714",
+    "src/dsm_project/data/diabetes_adapter.py": "dbbe6c66e29159255483b919ea843bd34d4af6b7b8e31cd1941a56d1afa89e82",
+    "src/dsm_project/data/example.py": "0a0ff8ec3770ce503bf1ee32aa1f921fa826819cdcfecb5c7f36ae6296286583",
+    "src/dsm_project/data/fashion_mnist.py": "b6e2424df6dcd23060b879be9b0174580fd06f0d2aff5524ae70d8787d641afc",
+    "src/dsm_project/data/fashion_mnist_splitting.py": "43831e9dace41ba7cef0ca75b0deb51af91d73b6cf49dbb127da3e340b1a451b",
+    "src/dsm_project/data/mall_customers.py": "75020e767515cb6ba0850814227a1c946fd17023f6b7d2c0ac9282d101870b1f",
+    "src/dsm_project/data/preprocessing.py": "860c58db11db4f6dfb683c178c6ab247a85ee2be91928aa558f1feef81b825cc",
+    "src/dsm_project/data/registry.py": "e42a8e39b01cd716fc1f712a9aaa284c86f55b781e8b6ce133b6c967105f502a",
+    "src/dsm_project/data/splitting.py": "48f0e1fde1d478348250325404c5275235780a5eb6327089b529638a6c321d0e",
+    "src/dsm_project/data/stratified_splitting.py": "7775884e8fe1b40eaa9301670cde63af0a62c90716a0bba5ccd004d8b2cd1911",
+    "src/dsm_project/evaluation/__init__.py": "f9b2254214a71b9c2dadac299b655cb0a33b11ee7b7ec7e2b77b01e1a050b806",
+    "src/dsm_project/evaluation/classification_uncertainty.py": "da593cf792406fa3d37e01478e4e64a81e4bf7f2033b187b618c88f405151dd4",
+    "src/dsm_project/evaluation/comparison.py": "3ad71f6760fda23ac020ae6148ccdffe3f022299b7c245ce1917be5f22f77e6b",
+    "src/dsm_project/evaluation/uncertainty.py": "a2de7634b61309209a0604527efcbea25d77a2153092a87c8ceb7f55316276c7",
+    "src/dsm_project/experiments/__init__.py": "230b6a20a9f6c06e38670e98d239c1ac65239a467003f09bbd32229479071470",
+    "src/dsm_project/experiments/breast_cancer.py": "d66ec9a961232f939db31b00c1b66a651ec390617932fd65046ea8afedbda2cf",
+    "src/dsm_project/experiments/concrete.py": "662cd982ce5b46219d814799a38dcd268ba235b7a6081574da9e8d8af61ebcf5",
+    "src/dsm_project/experiments/diabetes.py": "6e2338ef1855f65e3f01cd147a3af349c31908f641199c15676a1a5af6fc4ced",
+    "src/dsm_project/experiments/fashion_mnist.py": "4fc371caffbb8c948b1b3b7b1b6aafec1704bddc4d89dc3c65e96c90e0429eb2",
+    "src/dsm_project/experiments/final_evaluation.py": "e218cd9454a41b8546f0a44b87a07b3e8c5a4053e542a8d113ddfeead410d91f",
+    "src/dsm_project/experiments/structure.py": "0e78c21dcb89d417c4799dd5b38ffa375f1cca7b1dddb5f8240fff643587a835",
+    "src/dsm_project/experiments/supervised.py": "77bfa262eed51c39bff3f0ae213100ffef7245c66621aa453c97ed5725e8631d",
+    "src/dsm_project/experiments/tree_ensembles.py": "09c76f349d709881c12eb72f4f4c1789edbe289c661f02d2c7862151fcdda24e",
+    "src/dsm_project/experiments/unsupervised.py": "0610ae89d6c2fc08c909f04d09214a9a18bf2442ce0afd97323f93e895f173a8",
+    "src/dsm_project/monitoring/__init__.py": "29c95c94b07e0d3a8575b8e22c38896d50a3039b356f7da1069051f531d18637",
+    "src/dsm_project/monitoring/logging.py": "60e21c019bf32211f9676118f40579dc5a2f2b1dbaabe5482925a59b0aafce29",
+    "src/dsm_project/monitoring/operations.py": "b054334a6e66cea099eb33021c8221e89daab47da665e6586e641f38f7c4a895",
+    "src/dsm_project/product.py": "bafee5061544245551ba597fa8a61d5f962d1a998b8e20842a816ef63f03488e",
+    "src/dsm_project/resources/final_evaluation.json": "412e72b1b650bffe995abd81c22cff7ab3c66402978cb026f1790a3f0e7af485",
+    "src/dsm_project/service/__init__.py": "9dbefd376265262730490f808e520e794953d25f7a4be0cdfcf6c6b8c6bb733c",
+    "src/dsm_project/service/app.py": "6aa0053f065a9f1cb05f4b2e42976aacbb1aaba1e5160e99d3a15713cb93a8dc",
+    "src/dsm_project/service/product.py": "0d143359f4beebb3974f07a24ec6a5fbe8fc9daf285db4aea4fbb4c55b9c8ded",
+    "uv.lock": "bfcb7bf9c816ccff433b3f26dc5ad31535a7dfb5445d8ebe0fee5412b4132f8d"
+  },
+  "settings": {
+    "protocol_version": "1.0",
+    "seed": 438,
+    "numerical_threads": 1,
+    "threshold": 0.5,
+    "bootstrap_resamples": 2000,
+    "family_winners": {
+      "concrete": "concrete_random_forest",
+      "breast_cancer": "breast_cancer_logistic",
+      "diabetes": "diabetes_tree",
+      "fashion_mnist": "fashion_neural_network"
+    },
+    "expected_counts": {
+      "concrete": [
+        850,
+        180
+      ],
+      "breast_cancer": [
+        455,
+        114
+      ],
+      "diabetes": [
+        614,
+        154
+      ],
+      "fashion_mnist": [
+        60000,
+        10000
+      ]
+    },
+    "file_sha256": {
+      "data/local/Concrete_Data.xls": "710076c66b9ca3f8050e7942f3dcbdbE04013534daeb0077ffd3079a52d8e0c4",
+      "data/local/diabetes/diabetes.csv": "b78029447fae2743b3218bb2b76ef0d04afe8d7e55ce2faf4d1ec82d8f8ae8ac"
+    },
+    "methods": {
+      "concrete_linear": {
+        "family": "concrete",
+        "source": "docs/MODEL_CARD.md",
+        "params": {
+          "learning_rate": 0.05,
+          "max_iterations": 20000,
+          "tolerance": 1e-08
+        }
+      },
+      "breast_cancer_logistic": {
+        "family": "breast_cancer",
+        "source": "docs/BREAST_CANCER_MODEL_CARD.md",
+        "params": {
+          "learning_rate": 0.1,
+          "max_iterations": 20000,
+          "tolerance": 1e-07,
+          "l2_strength": 0.01
+        }
+      },
+      "fashion_neural_network": {
+        "family": "fashion_mnist",
+        "source": "docs/FASHION_MNIST_MODEL_CARD.md",
+        "params": {
+          "hidden_layer_sizes": [
+            64,
+            32
+          ],
+          "learning_rate": 0.05,
+          "max_epochs": 10,
+          "batch_size": 128,
+          "l2_strength": 0.0,
+          "tolerance": 0.0,
+          "random_state": 438
+        }
+      },
+      "diabetes_knn": {
+        "family": "diabetes",
+        "source": "docs/DIABETES_MODEL_CARD.md",
+        "params": {
+          "n_neighbors": 15,
+          "metric": "euclidean",
+          "weights": "distance"
+        }
+      },
+      "diabetes_tree": {
+        "family": "diabetes",
+        "source": "docs/tree_ensemble_classification_tree_cv_summary.csv",
+        "params": {
+          "max_depth": 5,
+          "min_samples_leaf": 5,
+          "random_state": 438
+        }
+      },
+      "concrete_tree": {
+        "family": "concrete",
+        "source": "docs/tree_ensemble_regression_tree_cv_summary.csv",
+        "params": {
+          "max_depth": 6,
+          "min_samples_leaf": 1,
+          "random_state": 438
+        }
+      },
+      "concrete_random_forest": {
+        "family": "concrete",
+        "source": "docs/tree_ensemble_random_forest_regression_cv_summary.csv",
+        "params": {
+          "n_estimators": 40,
+          "max_depth": 8,
+          "min_samples_leaf": 3,
+          "max_features": "sqrt",
+          "random_state": 438
+        }
+      },
+      "breast_cancer_adaboost": {
+        "family": "breast_cancer",
+        "source": "docs/tree_ensemble_adaboost_cv_summary.csv",
+        "params": {
+          "n_estimators": 25,
+          "learning_rate": 0.5,
+          "random_state": 438
+        }
+      }
+    }
+  },
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "threadpoolctl": "3.7.0",
+    "joblib": "1.6.0",
+    "dsm-final-project": "1.0.0"
+  },
+  "artifact_test_evidence": {
+    "passed": true,
+    "command": "uv run pytest -q tests/test_final_evaluation.py tests/test_product.py tests/test_product_service.py tests/test_product_operations.py tests/test_artifact_and_service.py",
+    "tests_passed": 89,
+    "known_warnings": 1,
+    "source_commit": "e2d84fb866a1f4f8c05cc0f197c30a8df45ea8c6",
+    "recorded_at_utc": "2026-12-14T06:35:11.303305+00:00",
+    "sha256": "84524c9d0e04cdbe2d34b9bf9801196e7930d92bb0c2c2ceec7753d520dca960"
+  },
+  "status": "completed",
+  "started_utc": "2026-12-14T06:36:02.441639+00:00",
+  "completed_utc": "2026-12-14T06:36:23.188908+00:00",
+  "elapsed_seconds": 20.74115909996908,
+  "data_sha256": {
+    "data/local/Concrete_Data.xls": "710076c66b9ca3f8050e7942f3dcbdbe04013534daeb0077ffd3079a52d8e0c4",
+    "data/local/diabetes/diabetes.csv": "b78029447fae2743b3218bb2b76ef0d04afe8d7e55ce2faf4d1ec82d8f8ae8ac",
+    "concrete:canonical_observations": "3e70003f0a0195fef438578375ca21443ca5f24f77e6740585b7e91240f47c86",
+    "breast_cancer:canonical_observations": "3c5ec7e77ea96e44ccb28c8615c9af329634f68e2b7a707dad536c5e31bf6543",
+    "diabetes:canonical_observations": "006ab75098748ab73a85500f01b25a389db5b05a89d02be6a646201b247c55da",
+    "data/local/fashion_mnist/train-images-idx3-ubyte.gz": "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84",
+    "data/local/fashion_mnist/train-labels-idx1-ubyte.gz": "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845",
+    "data/local/fashion_mnist/t10k-images-idx3-ubyte.gz": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+    "data/local/fashion_mnist/t10k-labels-idx1-ubyte.gz": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+  },
+  "quality_gate": {
+    "eligible_method": "concrete_random_forest",
+    "finite_predictions": true,
+    "rmse_beats_baseline": true,
+    "mae_beats_baseline": true,
+    "serialized_contract_valid": true,
+    "artifact_tests_passed": true,
+    "passed": true
+  },
+  "aggregate_sha256": {
+    "final_metrics.json": "6730fd8d48ce0a4f79daa9a1bdb3b588e7f971bfb2230c01996018b0ac1459ae",
+    "final_metrics.csv": "e64eff2c4decde8d987d19fdc1311b9ac4c9864975496743a242cc55a52bc56c",
+    "final_diagnostics.json": "4065270a6ef48069c4841a338690422c49c53c8c0065518dca8d72b2a950859f"
+  }
+}

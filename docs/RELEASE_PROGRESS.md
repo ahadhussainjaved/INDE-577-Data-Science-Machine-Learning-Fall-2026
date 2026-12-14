@@ -48,7 +48,24 @@ exploratory study. No claim of clinical or structural-safety suitability.
   repository-wide Ruff passed. No model settings changed.
 - Complete source/config/protocol freeze is ready to commit before any
   official test-file download or supervised held-out scoring.
-- No new supervised held-out data have been opened or scored in this phase.
+- The single final audit completed successfully at frozen commit
+  `e2d84fb866a1f4f8c05cc0f197c30a8df45ea8c6` in 20.741 seconds, with no retry.
+  Its immutable receipt SHA-256 is
+  `7f86bbfa0a2a4567709eaf58e3f69191880e43f44f7124a87b42c01fdc0e9704`.
+  Flat aggregate evidence and the measured report are published under
+  `docs/final_*`; no clinical rows or clinical model files are published.
+- Concrete promotion passed every declared condition: final RMSE 6.061366 MPa
+  and MAE 4.851928 versus mean baseline 14.704380/11.919810. No method/settings
+  were changed using final scores. Diabetes probability failure is retained.
+- An approved local concrete artifact was fitted on development850 only. The
+  operations exercise completed six events, including alerts, corruption
+  rejection, pointer preservation and recovery. Its receipt is published at
+  `docs/operations_incident.json`.
+- User additionally requested professor-layout public family folders, retention
+  of notebooks/ and guided template, and removal of unused inherited examples.
+  Export-only family facades preserve every evaluated source implementation.
+- Remaining: finish structural cleanup, browser/wheel verification, full tests
+  and CI, final release assets/publication and original-folder synchronization.
 - Never recompute the final evaluation from an ordinary notebook or CI test.
 
 ## Resuming after interruption

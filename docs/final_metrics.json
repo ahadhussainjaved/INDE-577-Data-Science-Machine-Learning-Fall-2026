@@ -1,0 +1,1660 @@
+[
+  {
+    "method": "concrete_linear",
+    "family": "concrete",
+    "role": "baseline",
+    "development_rows": 850,
+    "test_rows": 180,
+    "fit_seconds": 0.0237607000162825,
+    "prediction_seconds": 5.339994095265865e-05,
+    "warnings": [],
+    "rmse_mpa": 14.704379536332345,
+    "mae_mpa": 11.919810359825552,
+    "r2": -0.026176717482311762,
+    "mean_residual_mpa": -2.348514350497843,
+    "grouped_rmse_95": [
+      13.224991171992652,
+      16.18573185448538
+    ]
+  },
+  {
+    "method": "concrete_linear",
+    "family": "concrete",
+    "role": "student",
+    "development_rows": 850,
+    "test_rows": 180,
+    "fit_seconds": 0.22473640006501228,
+    "prediction_seconds": 0.0015634000301361084,
+    "warnings": [],
+    "rmse_mpa": 10.061098384877294,
+    "mae_mpa": 8.090818814662903,
+    "r2": 0.5195817011946842,
+    "mean_residual_mpa": -0.02862577200227471,
+    "grouped_rmse_95": [
+      8.894825566425958,
+      11.134358243526114
+    ]
+  },
+  {
+    "method": "concrete_linear",
+    "family": "concrete",
+    "role": "reference",
+    "development_rows": 850,
+    "test_rows": 180,
+    "fit_seconds": 0.0041071000741794705,
+    "prediction_seconds": 0.0007456999737769365,
+    "warnings": [],
+    "rmse_mpa": 10.061098387332892,
+    "mae_mpa": 8.090818812861777,
+    "r2": 0.519581700960174,
+    "mean_residual_mpa": -0.028625781234413318,
+    "grouped_rmse_95": [
+      8.894825566079525,
+      11.134358251587155
+    ]
+  },
+  {
+    "method": "concrete_tree",
+    "family": "concrete",
+    "role": "baseline",
+    "development_rows": 850,
+    "test_rows": 180,
+    "fit_seconds": 0.001277000061236322,
+    "prediction_seconds": 6.619992200285196e-05,
+    "warnings": [],
+    "rmse_mpa": 14.704379536332345,
+    "mae_mpa": 11.919810359825552,
+    "r2": -0.026176717482311762,
+    "mean_residual_mpa": -2.348514350497843,
+    "grouped_rmse_95": [
+      13.224991171992652,
+      16.18573185448538
+    ]
+  },
+  {
+    "method": "concrete_tree",
+    "family": "concrete",
+    "role": "student",
+    "development_rows": 850,
+    "test_rows": 180,
+    "fit_seconds": 0.027427599998191,
+    "prediction_seconds": 0.001421900000423193,
+    "warnings": [],
+    "rmse_mpa": 8.02619200162539,
+    "mae_mpa": 6.073302182857694,
+    "r2": 0.694263113485607,
+    "mean_residual_mpa": -0.7075639195480745,
+    "grouped_rmse_95": [
+      6.74803438424952,
+      9.398871150847917
+    ]
+  },
+  {
+    "method": "concrete_tree",
+    "family": "concrete",
+    "role": "reference",
+    "development_rows": 850,
+    "test_rows": 180,
+    "fit_seconds": 0.0047691999934613705,
+    "prediction_seconds": 0.0013563999673351645,
+    "warnings": [],
+    "rmse_mpa": 8.026192001625391,
+    "mae_mpa": 6.0733021828576925,
+    "r2": 0.694263113485607,
+    "mean_residual_mpa": -0.7075639195480731,
+    "grouped_rmse_95": [
+      6.748034384249522,
+      9.39887115084792
+    ]
+  },
+  {
+    "method": "concrete_random_forest",
+    "family": "concrete",
+    "role": "baseline",
+    "development_rows": 850,
+    "test_rows": 180,
+    "fit_seconds": 0.0007094999309629202,
+    "prediction_seconds": 6.590003613382578e-05,
+    "warnings": [],
+    "rmse_mpa": 14.704379536332345,
+    "mae_mpa": 11.919810359825552,
+    "r2": -0.026176717482311762,
+    "mean_residual_mpa": -2.348514350497843,
+    "grouped_rmse_95": [
+      13.224991171992652,
+      16.18573185448538
+    ]
+  },
+  {
+    "method": "concrete_random_forest",
+    "family": "concrete",
+    "role": "student",
+    "development_rows": 850,
+    "test_rows": 180,
+    "fit_seconds": 0.5368175000185147,
+    "prediction_seconds": 0.011993899941444397,
+    "warnings": [],
+    "rmse_mpa": 6.061366109890163,
+    "mae_mpa": 4.851928422438998,
+    "r2": 0.8256307971440788,
+    "mean_residual_mpa": -0.26739718738603424,
+    "grouped_rmse_95": [
+      5.201323672324188,
+      6.962382102097809
+    ]
+  },
+  {
+    "method": "concrete_random_forest",
+    "family": "concrete",
+    "role": "reference",
+    "development_rows": 850,
+    "test_rows": 180,
+    "fit_seconds": 0.0447967000072822,
+    "prediction_seconds": 0.003664799965918064,
+    "warnings": [],
+    "rmse_mpa": 6.367488912299,
+    "mae_mpa": 5.162086466786699,
+    "r2": 0.8075733832808366,
+    "mean_residual_mpa": 0.14598271802050186,
+    "grouped_rmse_95": [
+      5.5524482947625495,
+      7.163836098004919
+    ]
+  },
+  {
+    "method": "breast_cancer_logistic",
+    "family": "breast_cancer",
+    "role": "baseline",
+    "development_rows": 455,
+    "test_rows": 114,
+    "fit_seconds": 0.0005133999511599541,
+    "prediction_seconds": 0.00019569997675716877,
+    "warnings": [],
+    "accuracy": 0.631578947368421,
+    "balanced_accuracy": 0.5,
+    "macro_f1": 0.3870967741935484,
+    "log_loss": 0.6581679861838114,
+    "accuracy_wilson_95": [
+      0.5400907421633959,
+      0.7144885909526982
+    ],
+    "confusion_matrix": [
+      [
+        72,
+        0
+      ],
+      [
+        42,
+        0
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 72,
+        "correct": 72,
+        "recall": 1.0,
+        "wilson_95": [
+          0.9493488274035422,
+          1.0
+        ]
+      },
+      {
+        "class": 1,
+        "support": 42,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          0.0,
+          0.08379879086570391
+        ]
+      }
+    ],
+    "positive_recall": 0.0,
+    "negative_recall": 1.0,
+    "positive_precision": 0.0,
+    "positive_precision_wilson_95": null,
+    "roc_auc": 0.5,
+    "average_precision": 0.3684210526315789,
+    "brier_score": 0.23271407597607718,
+    "true_negatives": 72,
+    "false_positives": 0,
+    "false_negatives": 42,
+    "true_positives": 0,
+    "threshold": 0.5
+  },
+  {
+    "method": "breast_cancer_logistic",
+    "family": "breast_cancer",
+    "role": "student",
+    "development_rows": 455,
+    "test_rows": 114,
+    "fit_seconds": 0.39836770005058497,
+    "prediction_seconds": 0.0016642999835312366,
+    "warnings": [],
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "log_loss": 0.04969457154806701,
+    "accuracy_wilson_95": [
+      0.9674014658411585,
+      1.0
+    ],
+    "confusion_matrix": [
+      [
+        72,
+        0
+      ],
+      [
+        0,
+        42
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 72,
+        "correct": 72,
+        "recall": 1.0,
+        "wilson_95": [
+          0.9493488274035422,
+          1.0
+        ]
+      },
+      {
+        "class": 1,
+        "support": 42,
+        "correct": 42,
+        "recall": 1.0,
+        "wilson_95": [
+          0.916201209134296,
+          0.9999999999999999
+        ]
+      }
+    ],
+    "positive_recall": 1.0,
+    "negative_recall": 1.0,
+    "positive_precision": 1.0,
+    "positive_precision_wilson_95": [
+      0.916201209134296,
+      0.9999999999999999
+    ],
+    "roc_auc": 1.0,
+    "average_precision": 1.0,
+    "brier_score": 0.010470777376445603,
+    "true_negatives": 72,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_positives": 42,
+    "threshold": 0.5
+  },
+  {
+    "method": "breast_cancer_logistic",
+    "family": "breast_cancer",
+    "role": "reference",
+    "development_rows": 455,
+    "test_rows": 114,
+    "fit_seconds": 0.015982900047674775,
+    "prediction_seconds": 0.0033587999641895294,
+    "warnings": [],
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "log_loss": 0.049694565995016544,
+    "accuracy_wilson_95": [
+      0.9674014658411585,
+      1.0
+    ],
+    "confusion_matrix": [
+      [
+        72,
+        0
+      ],
+      [
+        0,
+        42
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 72,
+        "correct": 72,
+        "recall": 1.0,
+        "wilson_95": [
+          0.9493488274035422,
+          1.0
+        ]
+      },
+      {
+        "class": 1,
+        "support": 42,
+        "correct": 42,
+        "recall": 1.0,
+        "wilson_95": [
+          0.916201209134296,
+          0.9999999999999999
+        ]
+      }
+    ],
+    "positive_recall": 1.0,
+    "negative_recall": 1.0,
+    "positive_precision": 1.0,
+    "positive_precision_wilson_95": [
+      0.916201209134296,
+      0.9999999999999999
+    ],
+    "roc_auc": 1.0,
+    "average_precision": 1.0,
+    "brier_score": 0.010470772900892643,
+    "true_negatives": 72,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_positives": 42,
+    "threshold": 0.5
+  },
+  {
+    "method": "breast_cancer_adaboost",
+    "family": "breast_cancer",
+    "role": "baseline",
+    "development_rows": 455,
+    "test_rows": 114,
+    "fit_seconds": 0.0003269000444561243,
+    "prediction_seconds": 0.00016379996668547392,
+    "warnings": [],
+    "accuracy": 0.631578947368421,
+    "balanced_accuracy": 0.5,
+    "macro_f1": 0.3870967741935484,
+    "log_loss": 0.6581679861838114,
+    "accuracy_wilson_95": [
+      0.5400907421633959,
+      0.7144885909526982
+    ],
+    "confusion_matrix": [
+      [
+        72,
+        0
+      ],
+      [
+        42,
+        0
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 72,
+        "correct": 72,
+        "recall": 1.0,
+        "wilson_95": [
+          0.9493488274035422,
+          1.0
+        ]
+      },
+      {
+        "class": 1,
+        "support": 42,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          0.0,
+          0.08379879086570391
+        ]
+      }
+    ],
+    "positive_recall": 0.0,
+    "negative_recall": 1.0,
+    "positive_precision": 0.0,
+    "positive_precision_wilson_95": null,
+    "roc_auc": 0.5,
+    "average_precision": 0.3684210526315789,
+    "brier_score": 0.23271407597607718,
+    "true_negatives": 72,
+    "false_positives": 0,
+    "false_negatives": 42,
+    "true_positives": 0,
+    "threshold": 0.5
+  },
+  {
+    "method": "breast_cancer_adaboost",
+    "family": "breast_cancer",
+    "role": "student",
+    "development_rows": 455,
+    "test_rows": 114,
+    "fit_seconds": 0.07203889999072999,
+    "prediction_seconds": 0.004613399971276522,
+    "warnings": [],
+    "accuracy": 0.9736842105263158,
+    "balanced_accuracy": 0.9742063492063492,
+    "macro_f1": 0.9718634306869601,
+    "log_loss": 0.2892151995083882,
+    "accuracy_wilson_95": [
+      0.9254751605265878,
+      0.9910104386913519
+    ],
+    "confusion_matrix": [
+      [
+        70,
+        2
+      ],
+      [
+        1,
+        41
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 72,
+        "correct": 70,
+        "recall": 0.9722222222222222,
+        "wilson_95": [
+          0.9042582477856177,
+          0.9923489780955054
+        ]
+      },
+      {
+        "class": 1,
+        "support": 42,
+        "correct": 41,
+        "recall": 0.9761904761904762,
+        "wilson_95": [
+          0.8767879842623334,
+          0.9957845958655673
+        ]
+      }
+    ],
+    "positive_recall": 0.9761904761904762,
+    "negative_recall": 0.9722222222222222,
+    "positive_precision": 0.9534883720930233,
+    "positive_precision_wilson_95": [
+      0.8454450199593603,
+      0.9871507399056197
+    ],
+    "roc_auc": 0.996031746031746,
+    "average_precision": 0.9943138257091747,
+    "brier_score": 0.06959762053364885,
+    "true_negatives": 70,
+    "false_positives": 2,
+    "false_negatives": 1,
+    "true_positives": 41,
+    "threshold": 0.5
+  },
+  {
+    "method": "breast_cancer_adaboost",
+    "family": "breast_cancer",
+    "role": "reference",
+    "development_rows": 455,
+    "test_rows": 114,
+    "fit_seconds": 0.048429699963890016,
+    "prediction_seconds": 0.0053888000547885895,
+    "warnings": [],
+    "accuracy": 0.9736842105263158,
+    "balanced_accuracy": 0.9742063492063492,
+    "macro_f1": 0.9718634306869601,
+    "log_loss": 0.2892151995083882,
+    "accuracy_wilson_95": [
+      0.9254751605265878,
+      0.9910104386913519
+    ],
+    "confusion_matrix": [
+      [
+        70,
+        2
+      ],
+      [
+        1,
+        41
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 72,
+        "correct": 70,
+        "recall": 0.9722222222222222,
+        "wilson_95": [
+          0.9042582477856177,
+          0.9923489780955054
+        ]
+      },
+      {
+        "class": 1,
+        "support": 42,
+        "correct": 41,
+        "recall": 0.9761904761904762,
+        "wilson_95": [
+          0.8767879842623334,
+          0.9957845958655673
+        ]
+      }
+    ],
+    "positive_recall": 0.9761904761904762,
+    "negative_recall": 0.9722222222222222,
+    "positive_precision": 0.9534883720930233,
+    "positive_precision_wilson_95": [
+      0.8454450199593603,
+      0.9871507399056197
+    ],
+    "roc_auc": 0.996031746031746,
+    "average_precision": 0.9943138257091747,
+    "brier_score": 0.06959762053364885,
+    "true_negatives": 70,
+    "false_positives": 2,
+    "false_negatives": 1,
+    "true_positives": 41,
+    "threshold": 0.5
+  },
+  {
+    "method": "diabetes_knn",
+    "family": "diabetes",
+    "role": "baseline",
+    "development_rows": 614,
+    "test_rows": 154,
+    "fit_seconds": 0.0004905998939648271,
+    "prediction_seconds": 0.00022320006974041462,
+    "warnings": [],
+    "accuracy": 0.6493506493506493,
+    "balanced_accuracy": 0.5,
+    "macro_f1": 0.3937007874015748,
+    "log_loss": 0.6478575286537778,
+    "accuracy_wilson_95": [
+      0.571185889199223,
+      0.7202457811850163
+    ],
+    "confusion_matrix": [
+      [
+        100,
+        0
+      ],
+      [
+        54,
+        0
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 100,
+        "correct": 100,
+        "recall": 1.0,
+        "wilson_95": [
+          0.9630065017930143,
+          1.0
+        ]
+      },
+      {
+        "class": 1,
+        "support": 54,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0664135880908964
+        ]
+      }
+    ],
+    "positive_recall": 0.0,
+    "negative_recall": 1.0,
+    "positive_precision": 0.0,
+    "positive_precision_wilson_95": null,
+    "roc_auc": 0.5,
+    "average_precision": 0.35064935064935066,
+    "brier_score": 0.22769885739254112,
+    "true_negatives": 100,
+    "false_positives": 0,
+    "false_negatives": 54,
+    "true_positives": 0,
+    "threshold": 0.5
+  },
+  {
+    "method": "diabetes_knn",
+    "family": "diabetes",
+    "role": "student",
+    "development_rows": 614,
+    "test_rows": 154,
+    "fit_seconds": 0.005778799997642636,
+    "prediction_seconds": 0.024654600070789456,
+    "warnings": [],
+    "accuracy": 0.7597402597402597,
+    "balanced_accuracy": 0.7127777777777777,
+    "macro_f1": 0.7216006253969804,
+    "log_loss": 0.4720794156802202,
+    "accuracy_wilson_95": [
+      0.686468138701215,
+      0.8203695489235487
+    ],
+    "confusion_matrix": [
+      [
+        87,
+        13
+      ],
+      [
+        24,
+        30
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 100,
+        "correct": 87,
+        "recall": 0.87,
+        "wilson_95": [
+          0.7901964855992357,
+          0.9224283257275948
+        ]
+      },
+      {
+        "class": 1,
+        "support": 54,
+        "correct": 30,
+        "recall": 0.5555555555555556,
+        "wilson_95": [
+          0.42375646526775257,
+          0.6799753582777035
+        ]
+      }
+    ],
+    "positive_recall": 0.5555555555555556,
+    "negative_recall": 0.87,
+    "positive_precision": 0.6976744186046512,
+    "positive_precision_wilson_95": [
+      0.5489463582227039,
+      0.8139799986415182
+    ],
+    "roc_auc": 0.8307407407407408,
+    "average_precision": 0.6927769492471576,
+    "brier_score": 0.1592844407997123,
+    "true_negatives": 87,
+    "false_positives": 13,
+    "false_negatives": 24,
+    "true_positives": 30,
+    "threshold": 0.5
+  },
+  {
+    "method": "diabetes_knn",
+    "family": "diabetes",
+    "role": "reference",
+    "development_rows": 614,
+    "test_rows": 154,
+    "fit_seconds": 0.005239199963398278,
+    "prediction_seconds": 0.012122600106522441,
+    "warnings": [],
+    "accuracy": 0.7597402597402597,
+    "balanced_accuracy": 0.7127777777777777,
+    "macro_f1": 0.7216006253969804,
+    "log_loss": 0.4720794156802202,
+    "accuracy_wilson_95": [
+      0.686468138701215,
+      0.8203695489235487
+    ],
+    "confusion_matrix": [
+      [
+        87,
+        13
+      ],
+      [
+        24,
+        30
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 100,
+        "correct": 87,
+        "recall": 0.87,
+        "wilson_95": [
+          0.7901964855992357,
+          0.9224283257275948
+        ]
+      },
+      {
+        "class": 1,
+        "support": 54,
+        "correct": 30,
+        "recall": 0.5555555555555556,
+        "wilson_95": [
+          0.42375646526775257,
+          0.6799753582777035
+        ]
+      }
+    ],
+    "positive_recall": 0.5555555555555556,
+    "negative_recall": 0.87,
+    "positive_precision": 0.6976744186046512,
+    "positive_precision_wilson_95": [
+      0.5489463582227039,
+      0.8139799986415182
+    ],
+    "roc_auc": 0.8307407407407408,
+    "average_precision": 0.6927769492471576,
+    "brier_score": 0.1592844407997123,
+    "true_negatives": 87,
+    "false_positives": 13,
+    "false_negatives": 24,
+    "true_positives": 30,
+    "threshold": 0.5
+  },
+  {
+    "method": "diabetes_tree",
+    "family": "diabetes",
+    "role": "baseline",
+    "development_rows": 614,
+    "test_rows": 154,
+    "fit_seconds": 0.00029499991796910763,
+    "prediction_seconds": 0.00012209999840706587,
+    "warnings": [],
+    "accuracy": 0.6493506493506493,
+    "balanced_accuracy": 0.5,
+    "macro_f1": 0.3937007874015748,
+    "log_loss": 0.6478575286537778,
+    "accuracy_wilson_95": [
+      0.571185889199223,
+      0.7202457811850163
+    ],
+    "confusion_matrix": [
+      [
+        100,
+        0
+      ],
+      [
+        54,
+        0
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 100,
+        "correct": 100,
+        "recall": 1.0,
+        "wilson_95": [
+          0.9630065017930143,
+          1.0
+        ]
+      },
+      {
+        "class": 1,
+        "support": 54,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          0.0,
+          0.0664135880908964
+        ]
+      }
+    ],
+    "positive_recall": 0.0,
+    "negative_recall": 1.0,
+    "positive_precision": 0.0,
+    "positive_precision_wilson_95": null,
+    "roc_auc": 0.5,
+    "average_precision": 0.35064935064935066,
+    "brier_score": 0.22769885739254112,
+    "true_negatives": 100,
+    "false_positives": 0,
+    "false_negatives": 54,
+    "true_positives": 0,
+    "threshold": 0.5
+  },
+  {
+    "method": "diabetes_tree",
+    "family": "diabetes",
+    "role": "student",
+    "development_rows": 614,
+    "test_rows": 154,
+    "fit_seconds": 0.012607900076545775,
+    "prediction_seconds": 0.004301099921576679,
+    "warnings": [],
+    "accuracy": 0.7532467532467533,
+    "balanced_accuracy": 0.712037037037037,
+    "macro_f1": 0.7186538461538461,
+    "log_loss": 1.878338126041692,
+    "accuracy_wilson_95": [
+      0.679544539576648,
+      0.814622205857497
+    ],
+    "confusion_matrix": [
+      [
+        85,
+        15
+      ],
+      [
+        23,
+        31
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 100,
+        "correct": 85,
+        "recall": 0.85,
+        "wilson_95": [
+          0.7671644040916763,
+          0.9069401471634337
+        ]
+      },
+      {
+        "class": 1,
+        "support": 54,
+        "correct": 31,
+        "recall": 0.5740740740740741,
+        "wilson_95": [
+          0.4416273382599005,
+          0.6966817598007073
+        ]
+      }
+    ],
+    "positive_recall": 0.5740740740740741,
+    "negative_recall": 0.85,
+    "positive_precision": 0.6739130434782609,
+    "positive_precision_wilson_95": [
+      0.5296773241932241,
+      0.7913405669074435
+    ],
+    "roc_auc": 0.7774074074074075,
+    "average_precision": 0.6194780908769678,
+    "brier_score": 0.18699025410819622,
+    "true_negatives": 85,
+    "false_positives": 15,
+    "false_negatives": 23,
+    "true_positives": 31,
+    "threshold": 0.5
+  },
+  {
+    "method": "diabetes_tree",
+    "family": "diabetes",
+    "role": "reference",
+    "development_rows": 614,
+    "test_rows": 154,
+    "fit_seconds": 0.0058747000293806195,
+    "prediction_seconds": 0.00538420001976192,
+    "warnings": [],
+    "accuracy": 0.7532467532467533,
+    "balanced_accuracy": 0.712037037037037,
+    "macro_f1": 0.7186538461538461,
+    "log_loss": 1.878338126041692,
+    "accuracy_wilson_95": [
+      0.679544539576648,
+      0.814622205857497
+    ],
+    "confusion_matrix": [
+      [
+        85,
+        15
+      ],
+      [
+        23,
+        31
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 100,
+        "correct": 85,
+        "recall": 0.85,
+        "wilson_95": [
+          0.7671644040916763,
+          0.9069401471634337
+        ]
+      },
+      {
+        "class": 1,
+        "support": 54,
+        "correct": 31,
+        "recall": 0.5740740740740741,
+        "wilson_95": [
+          0.4416273382599005,
+          0.6966817598007073
+        ]
+      }
+    ],
+    "positive_recall": 0.5740740740740741,
+    "negative_recall": 0.85,
+    "positive_precision": 0.6739130434782609,
+    "positive_precision_wilson_95": [
+      0.5296773241932241,
+      0.7913405669074435
+    ],
+    "roc_auc": 0.7774074074074075,
+    "average_precision": 0.6194780908769678,
+    "brier_score": 0.18699025410819622,
+    "true_negatives": 85,
+    "false_positives": 15,
+    "false_negatives": 23,
+    "true_positives": 31,
+    "threshold": 0.5
+  },
+  {
+    "method": "fashion_neural_network",
+    "family": "fashion_mnist",
+    "role": "baseline",
+    "development_rows": 60000,
+    "test_rows": 10000,
+    "fit_seconds": 0.0017219000728800893,
+    "prediction_seconds": 0.0007204000139608979,
+    "warnings": [],
+    "accuracy": 0.1,
+    "balanced_accuracy": 0.1,
+    "macro_f1": 0.01818181818181818,
+    "log_loss": 2.3025850929940455,
+    "accuracy_wilson_95": [
+      0.09427283017063046,
+      0.10603436852591083
+    ],
+    "confusion_matrix": [
+      [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 1000,
+        "correct": 1000,
+        "recall": 1.0,
+        "wilson_95": [
+          0.996173241514445,
+          1.0
+        ]
+      },
+      {
+        "class": 1,
+        "support": 1000,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.0038267584855551234
+        ]
+      },
+      {
+        "class": 2,
+        "support": 1000,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.0038267584855551234
+        ]
+      },
+      {
+        "class": 3,
+        "support": 1000,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.0038267584855551234
+        ]
+      },
+      {
+        "class": 4,
+        "support": 1000,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.0038267584855551234
+        ]
+      },
+      {
+        "class": 5,
+        "support": 1000,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.0038267584855551234
+        ]
+      },
+      {
+        "class": 6,
+        "support": 1000,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.0038267584855551234
+        ]
+      },
+      {
+        "class": 7,
+        "support": 1000,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.0038267584855551234
+        ]
+      },
+      {
+        "class": 8,
+        "support": 1000,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.0038267584855551234
+        ]
+      },
+      {
+        "class": 9,
+        "support": 1000,
+        "correct": 0,
+        "recall": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.0038267584855551234
+        ]
+      }
+    ]
+  },
+  {
+    "method": "fashion_neural_network",
+    "family": "fashion_mnist",
+    "role": "student",
+    "development_rows": 60000,
+    "test_rows": 10000,
+    "fit_seconds": 10.281594099942595,
+    "prediction_seconds": 0.09900599997490644,
+    "warnings": [],
+    "accuracy": 0.8555,
+    "balanced_accuracy": 0.8554999999999999,
+    "macro_f1": 0.8525856761961631,
+    "log_loss": 0.4076590794719597,
+    "accuracy_wilson_95": [
+      0.8484723045045208,
+      0.8622546726539282
+    ],
+    "confusion_matrix": [
+      [
+        840,
+        2,
+        32,
+        35,
+        7,
+        0,
+        67,
+        2,
+        15,
+        0
+      ],
+      [
+        2,
+        970,
+        2,
+        19,
+        3,
+        0,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        13,
+        2,
+        821,
+        7,
+        128,
+        0,
+        23,
+        0,
+        6,
+        0
+      ],
+      [
+        31,
+        16,
+        20,
+        838,
+        62,
+        0,
+        27,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        1,
+        108,
+        15,
+        845,
+        0,
+        28,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        893,
+        0,
+        43,
+        9,
+        54
+      ],
+      [
+        148,
+        4,
+        169,
+        27,
+        141,
+        0,
+        494,
+        0,
+        17,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        0,
+        918,
+        0,
+        64
+      ],
+      [
+        4,
+        0,
+        10,
+        6,
+        7,
+        3,
+        4,
+        4,
+        962,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        23,
+        1,
+        974
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 1000,
+        "correct": 840,
+        "recall": 0.84,
+        "wilson_95": [
+          0.8159830663133126,
+          0.8614147379165099
+        ]
+      },
+      {
+        "class": 1,
+        "support": 1000,
+        "correct": 970,
+        "recall": 0.97,
+        "wilson_95": [
+          0.9574965858524128,
+          0.9789062611711653
+        ]
+      },
+      {
+        "class": 2,
+        "support": 1000,
+        "correct": 821,
+        "recall": 0.821,
+        "wilson_95": [
+          0.7960253362714628,
+          0.8435178847808108
+        ]
+      },
+      {
+        "class": 3,
+        "support": 1000,
+        "correct": 838,
+        "recall": 0.838,
+        "wilson_95": [
+          0.8138772231121078,
+          0.8595358881516569
+        ]
+      },
+      {
+        "class": 4,
+        "support": 1000,
+        "correct": 845,
+        "recall": 0.845,
+        "wilson_95": [
+          0.821253161260159,
+          0.866106375384808
+        ]
+      },
+      {
+        "class": 5,
+        "support": 1000,
+        "correct": 893,
+        "recall": 0.893,
+        "wilson_95": [
+          0.8723150421383737,
+          0.91067712569198
+        ]
+      },
+      {
+        "class": 6,
+        "support": 1000,
+        "correct": 494,
+        "recall": 0.494,
+        "wilson_95": [
+          0.4630947794652077,
+          0.5249511416366189
+        ]
+      },
+      {
+        "class": 7,
+        "support": 1000,
+        "correct": 918,
+        "recall": 0.918,
+        "wilson_95": [
+          0.8993527833262955,
+          0.9334480465797805
+        ]
+      },
+      {
+        "class": 8,
+        "support": 1000,
+        "correct": 962,
+        "recall": 0.962,
+        "wilson_95": [
+          0.9482730796686497,
+          0.9721909954906974
+        ]
+      },
+      {
+        "class": 9,
+        "support": 1000,
+        "correct": 974,
+        "recall": 0.974,
+        "wilson_95": [
+          0.9621761711573101,
+          0.9821960617983837
+        ]
+      }
+    ]
+  },
+  {
+    "method": "fashion_neural_network",
+    "family": "fashion_mnist",
+    "role": "reference",
+    "development_rows": 60000,
+    "test_rows": 10000,
+    "fit_seconds": 5.886266899993643,
+    "prediction_seconds": 0.0638782000169158,
+    "warnings": [
+      "Stochastic Optimizer: Maximum iterations (10) reached and the optimization hasn't converged yet."
+    ],
+    "accuracy": 0.8533,
+    "balanced_accuracy": 0.8533,
+    "macro_f1": 0.8468696739989298,
+    "log_loss": 0.40657060011656665,
+    "accuracy_wilson_95": [
+      0.846229855766208,
+      0.8600988109850718
+    ],
+    "confusion_matrix": [
+      [
+        884,
+        0,
+        16,
+        39,
+        6,
+        1,
+        36,
+        0,
+        17,
+        1
+      ],
+      [
+        3,
+        963,
+        0,
+        27,
+        3,
+        0,
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        27,
+        2,
+        769,
+        11,
+        160,
+        1,
+        23,
+        1,
+        6,
+        0
+      ],
+      [
+        39,
+        9,
+        11,
+        864,
+        51,
+        0,
+        14,
+        0,
+        12,
+        0
+      ],
+      [
+        1,
+        1,
+        88,
+        25,
+        859,
+        0,
+        15,
+        0,
+        11,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        945,
+        0,
+        35,
+        3,
+        15
+      ],
+      [
+        226,
+        2,
+        128,
+        32,
+        178,
+        1,
+        401,
+        0,
+        32,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        28,
+        0,
+        932,
+        0,
+        40
+      ],
+      [
+        4,
+        1,
+        4,
+        4,
+        5,
+        2,
+        4,
+        3,
+        973,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0,
+        41,
+        1,
+        943
+      ]
+    ],
+    "class_recalls": [
+      {
+        "class": 0,
+        "support": 1000,
+        "correct": 884,
+        "recall": 0.884,
+        "wilson_95": [
+          0.8626667265227275,
+          0.9023943229603661
+        ]
+      },
+      {
+        "class": 1,
+        "support": 1000,
+        "correct": 963,
+        "recall": 0.963,
+        "wilson_95": [
+          0.9494176025179306,
+          0.9730388191244452
+        ]
+      },
+      {
+        "class": 2,
+        "support": 1000,
+        "correct": 769,
+        "recall": 0.769,
+        "wilson_95": [
+          0.7418776678486424,
+          0.7940635360861289
+        ]
+      },
+      {
+        "class": 3,
+        "support": 1000,
+        "correct": 864,
+        "recall": 0.864,
+        "wilson_95": [
+          0.8413561843721774,
+          0.8838579354503385
+        ]
+      },
+      {
+        "class": 4,
+        "support": 1000,
+        "correct": 859,
+        "recall": 0.859,
+        "wilson_95": [
+          0.8360535141123197,
+          0.8791988732950519
+        ]
+      },
+      {
+        "class": 5,
+        "support": 1000,
+        "correct": 945,
+        "recall": 0.945,
+        "wilson_95": [
+          0.9290916123226243,
+          0.9575025726252315
+        ]
+      },
+      {
+        "class": 6,
+        "support": 1000,
+        "correct": 401,
+        "recall": 0.401,
+        "wilson_95": [
+          0.37105844196706284,
+          0.43169925621307714
+        ]
+      },
+      {
+        "class": 7,
+        "support": 1000,
+        "correct": 932,
+        "recall": 0.932,
+        "wilson_95": [
+          0.9146861384770105,
+          0.9460075421914699
+        ]
+      },
+      {
+        "class": 8,
+        "support": 1000,
+        "correct": 973,
+        "recall": 0.973,
+        "wilson_95": [
+          0.9610012692469598,
+          0.9813786172257051
+        ]
+      },
+      {
+        "class": 9,
+        "support": 1000,
+        "correct": 943,
+        "recall": 0.943,
+        "wilson_95": [
+          0.9268629323405141,
+          0.9557465596412841
+        ]
+      }
+    ]
+  }
+]
