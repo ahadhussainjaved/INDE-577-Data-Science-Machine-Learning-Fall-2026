@@ -64,11 +64,19 @@ def test_estimators_reject_use_before_fit() -> None:
 
 def test_student_registry_exposes_only_explicit_implementations() -> None:
     assert registered_student_algorithms() == (
+        "adaboost",
         "batch_linear_regression",
+        "classification_tree",
         "concrete_linear_regression",
+        "dbscan",
+        "kmeans",
         "knn",
         "logistic_regression",
         "neural_network",
+        "pca",
+        "random_forest_classifier",
+        "random_forest_regression",
+        "regression_tree",
     )
 
     exemplar = create_student_algorithm(

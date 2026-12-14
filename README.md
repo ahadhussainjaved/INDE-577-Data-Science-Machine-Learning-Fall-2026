@@ -4,7 +4,7 @@ We connect machine-learning mathematics with reusable implementations, correctne
 
 Our project extends the supplied CMOR 438 / INDE 577 repository scaffold. We retain its package, reference examples, testing, CI, and service infrastructure while developing our own algorithm implementations and teaching notebooks.
 
-Our current investigations cover concrete-strength regression, breast-cancer sample classification, Fashion-MNIST image classification, and Pima diabetes outcome classification. The remaining required algorithms are tracked explicitly below.
+Our investigations cover concrete-strength regression, breast-cancer sample classification, Fashion-MNIST image classification, Pima diabetes outcome classification, Wine representation, and exploratory Mall customer structure. Every required algorithm is mapped below; supervised final-test evaluation remains a separate milestone.
 
 ## Project goals
 
@@ -28,6 +28,11 @@ Our investigations are educational. Their results do not establish suitability f
 | Breast cancer sample classification | How well can logistic regression distinguish malignant from benign recorded samples using numerical image features? | [Breast cancer classification](notebooks/supervised/02-breast-cancer-logistic-regression.ipynb) |
 | Fashion-MNIST image classification | How well can our neural network classify small grayscale product images? | [Fashion-MNIST classification](notebooks/supervised/03-fashion-mnist-neural-network.ipynb) |
 | Pima diabetes outcome classification | How well can our KNN classify recorded diabetes outcomes after handling missing measurements and feature scales? | [Diabetes KNN](notebooks/supervised/04-diabetes-knn.ipynb) |
+| Diabetes rule partitions | Can a finite-depth tree describe nonlinear outcome relationships? | [Classification tree](notebooks/supervised/05-diabetes-classification-tree.ipynb) |
+| Concrete nonlinear alternatives | How do tree partitions and bootstrap averaging compare on unseen mixture groups? | [Trees and random forests](notebooks/supervised/06-concrete-trees-and-forests.ipynb) |
+| Breast cancer boosting | What does sequential reweighting of weak stumps add to classification? | [AdaBoost](notebooks/supervised/07-breast-cancer-adaboost.ipynb) |
+| Wine representation | How much standardized chemical variation survives compression? | [PCA](notebooks/unsupervised/01-wine-pca.ipynb) |
+| Mall customer structure | How sensitive are exploratory partitions to geometry and density settings? | [K-means and DBSCAN](notebooks/unsupervised/02-mall-customer-clustering.ipynb) |
 
 ## Algorithm coverage
 
@@ -41,18 +46,20 @@ Every required algorithm must have a reusable package implementation, meaningful
 | Logistic regression | [Our classifier](src/dsm_project/algorithms/student/logistic_regression.py) | [Breast cancer investigation](notebooks/supervised/02-breast-cancer-logistic-regression.ipynb) | [Correctness](tests/test_student_logistic_regression.py), [matched reference](tests/test_logistic_reference.py) | Development available; final evaluation pending |
 | Neural network | [Our NumPy classifier](src/dsm_project/algorithms/student/neural_network.py) | [Fashion-MNIST investigation](notebooks/supervised/03-fashion-mnist-neural-network.ipynb) | [Mathematics](tests/test_neural_network_math.py), [Estimator](tests/test_student_neural_network.py), [Reference](tests/test_neural_network_reference.py) | Development available; final evaluation pending |
 | K-nearest neighbors | [Our NumPy classifier](src/dsm_project/algorithms/student/neighbors.py) | [Pima diabetes investigation](notebooks/supervised/04-diabetes-knn.ipynb) | [Correctness](tests/test_student_knn.py), [Matched reference](tests/test_knn_reference.py), [Evaluation](tests/test_diabetes_experiments.py) | Development available; final evaluation pending |
-| Classification tree | Pending | Pending | Pending | Not yet implemented |
-| Regression tree | Pending | Pending | Pending | Not yet implemented |
-| Random forest | Pending | Pending | Pending | Not yet implemented |
-| AdaBoost | Pending | Pending | Pending | Selected as the additional ensemble method |
+| Classification tree | [Weighted CART](src/dsm_project/algorithms/student/trees.py) | [Diabetes rules](notebooks/supervised/05-diabetes-classification-tree.ipynb) | [Correctness](tests/test_student_trees.py), [reference](tests/test_tree_reference.py) | Development available; final evaluation pending |
+| Regression tree | [Weighted CART](src/dsm_project/algorithms/student/trees.py) | [Concrete alternatives](notebooks/supervised/06-concrete-trees-and-forests.ipynb) | [Correctness](tests/test_student_trees.py), [reference](tests/test_tree_reference.py) | Development available; final evaluation pending |
+| Random forest | [Our classifier and regressor](src/dsm_project/algorithms/student/random_forest.py) | [Concrete forest regression](notebooks/supervised/06-concrete-trees-and-forests.ipynb) | [Correctness](tests/test_student_random_forest.py), [reference](tests/test_random_forest_reference.py) | Development available; final evaluation pending |
+| AdaBoost | [Binary boosting](src/dsm_project/algorithms/student/adaboost.py) | [Breast cancer stumps](notebooks/supervised/07-breast-cancer-adaboost.ipynb) | [Analytic updates and reference](tests/test_student_adaboost.py) | Additional ensemble implemented; final evaluation pending |
 
 ### Unsupervised learning
 
-| Algorithm | Purpose | Implementation and notebook status |
-|---|---|---|
-| PCA | Representation, compression, and variance analysis | Pending |
-| K-means | Partitioning by minimizing within-cluster squared distances | Pending |
-| DBSCAN | Density-connected groups and noise identification | Pending |
+| Algorithm | Implementation | Notebook | Verification |
+|---|---|---|---|
+| PCA | [Centered SVD](src/dsm_project/algorithms/student/decomposition.py) | [Wine representation](notebooks/unsupervised/01-wine-pca.ipynb) | [Correctness](tests/test_student_pca.py), [reference](tests/test_pca_reference.py) |
+| K-means | [Seeded k-means++](src/dsm_project/algorithms/student/clustering.py) | [Mall structure](notebooks/unsupervised/02-mall-customer-clustering.ipynb) | [Correctness](tests/test_student_clustering.py), [reference](tests/test_clustering_reference.py) |
+| DBSCAN | [Density expansion](src/dsm_project/algorithms/student/clustering.py) | [Mall structure](notebooks/unsupervised/02-mall-customer-clustering.ipynb) | [Correctness](tests/test_student_clustering.py), [reference](tests/test_clustering_reference.py) |
+
+The unsupervised studies describe their complete declared analysis tables. They do not claim held-out prediction performance or a true number of customer types. See the [data and analysis protocol](docs/REMAINING_DATASETS.md).
 
 Support vector machines are optional additional scope and do not replace the additional ensemble requirement.
 
@@ -157,6 +164,18 @@ Our adapter preserves all eight raw input measurements and the supplied `Outcome
 
 Historical documentation describes women aged at least 21 of Pima Indian heritage. The CSV contains no patient identifiers; row separation does not establish patient independence or broader population coverage.
 
+### Wine and Mall Customers
+
+Wine's 178 observations and thirteen chemical measurements are included with scikit-learn. Our PCA investigation excludes cultivar labels from fitting and component-count choices.
+
+Obtain the pinned, checksum-verified Mall CSV with:
+
+```powershell
+uv run python scripts/download_mall_customers.py
+```
+
+The 200-record CSV remains under `data/local/mall_customers/`. Customer identifiers and gender are excluded from numerical clustering features. Original sampling, score construction and the exact mirror's license are not established; no customer-targeting use is supported. See [provenance and analysis scope](docs/REMAINING_DATASETS.md).
+
 ### Data-handling conventions
 
 Keep downloaded raw data in the ignored `data/local/` directory. Do not commit credentials, private records, restricted data, or `.env` files.
@@ -167,14 +186,14 @@ See [data handling](data/README.md) and [security guidance](SECURITY.md). Datase
 
 ## Running our notebooks
 
-1. Open a notebook under `notebooks/supervised/`.
+1. Open a notebook under `notebooks/supervised/` or `notebooks/unsupervised/`.
 2. Select the project environment.
 3. Restart the kernel.
 4. Run all cells in order.
 
 Configuration loading supports execution from the repository root or the nested notebook folder.
 
-Download concrete, Fashion-MNIST training data, and diabetes data before running their notebooks. The breast cancer notebook uses its packaged dataset directly.
+Download concrete, Fashion-MNIST training data, diabetes and Mall data before running their notebooks. Breast cancer and Wine use packaged datasets directly.
 
 Our notebook narrative follows this sequence:
 
@@ -410,6 +429,14 @@ The second command verifies the CSV checksum and writes development reports to `
 - [Evaluation implementation](src/dsm_project/experiments/diabetes.py)
 - [Evaluation tests](tests/test_diabetes_experiments.py)
 
+## Tree, ensemble and structure investigations
+
+Our [tree and ensemble protocol](docs/TREE_ENSEMBLE_PROTOCOL.md) fixes candidate grids before scoring. Reproduce the retained comparisons with `uv run python scripts/run_tree_ensemble_development.py`; read the [model card](docs/TREE_ENSEMBLE_MODEL_CARD.md) for results, conditional uncertainty and failure analysis.
+
+Run `uv run python scripts/run_structure_development.py` for Wine reconstruction, Mall parameter sensitivity and subsampling diagnostics. The [structure model card](docs/STRUCTURE_MODEL_CARD.md) explains the exploratory scope and why high silhouette after rejecting many observations is not sufficient evidence of useful customer groups. The source K-means and DBSCAN studies use different feature spaces; their primary silhouettes are not an algorithm ranking.
+
+See the [public algorithm API](docs/ALGORITHM_API.md) for registry names, fitted state, supported parameters and intentional limitations. All reusable implementations live in `src/`; notebooks orchestrate and explain package calls.
+
 ## Package implementation conventions
 
 Our implementations use:
@@ -521,7 +548,7 @@ docker compose up --build
 
 These commands exercise the supplied Wine reference service. They do not train or deploy our four applied models.
 
-None of our four investigations has been promoted into a released prediction service. Any promotion requires a separately documented artifact identity, validation contract, monitoring, and rollback procedure.
+None of our applied investigations has been promoted into a released prediction service. Any promotion requires a separately documented artifact identity, validation contract, monitoring, and rollback procedure.
 
 ## Repository map
 
@@ -582,9 +609,7 @@ Before final evaluation, we will freeze preprocessing, model selection, settings
 
 Remaining work includes:
 
-- Implementing the remaining required algorithms.
-- Adding their applied notebooks and correctness tests.
-- Maintaining the complete algorithm-to-notebook mapping.
+- Reviewing the complete algorithm-to-notebook mapping and development evidence.
 - Completing frozen-procedure final evaluations.
 - Updating ownership and engineering decision records.
 - Completing any artifact, operations, or release work required by the final scope.
@@ -593,6 +618,10 @@ Remaining work includes:
 ## Documentation
 
 - [Product contract](docs/PRODUCT_CONTRACT.md)
+- [Public algorithm API](docs/ALGORITHM_API.md)
+- [Tree and ensemble protocol](docs/TREE_ENSEMBLE_PROTOCOL.md)
+- [Remaining dataset provenance](docs/REMAINING_DATASETS.md)
+- [Recovery checkpoint](docs/RESUME_PROGRESS.md)
 - [Notebook guide](notebooks/README.md)
 - [Notebook case-study standard](docs/NOTEBOOK_CASE_STUDY_STANDARD.md)
 - [Implementation guidance](STUDENT_IMPLEMENTATION_GUIDE.md)

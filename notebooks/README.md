@@ -13,8 +13,13 @@ Our notebooks are organized into:
 | Breast cancer logistic regression | [Sample classification](supervised/02-breast-cancer-logistic-regression.ipynb) |
 | Fashion-MNIST neural network | [Image classification](supervised/03-fashion-mnist-neural-network.ipynb) |
 | Pima diabetes K-nearest neighbors | [Recorded outcome classification](supervised/04-diabetes-knn.ipynb) |
+| Diabetes classification tree | [Rule partitions](supervised/05-diabetes-classification-tree.ipynb) |
+| Concrete regression trees and forests | [Nonlinear alternatives](supervised/06-concrete-trees-and-forests.ipynb) |
+| Breast cancer AdaBoost | [Sequential weighted stumps](supervised/07-breast-cancer-adaboost.ipynb) |
+| Wine PCA | [Representation and reconstruction](unsupervised/01-wine-pca.ipynb) |
+| Mall K-means and DBSCAN | [Exploratory customer structure](unsupervised/02-mall-customer-clustering.ipynb) |
 
-All four investigations report development evidence. The diabetes KNN comparison follows its [predeclared protocol](../docs/DIABETES_DEVELOPMENT.md), with selection confined to training folds. Final-test evaluation remains reserved for every investigation.
+The supervised investigations report development evidence with final tests reserved. Diabetes KNN follows its [predeclared protocol](../docs/DIABETES_DEVELOPMENT.md); the new [tree/ensemble protocol](../docs/TREE_ENSEMBLE_PROTOCOL.md) likewise confines selection to training folds. The [unsupervised studies](../docs/REMAINING_DATASETS.md) explicitly describe all analysis records without claiming held-out generalization.
 
 ## Folder structure
 
@@ -27,9 +32,14 @@ notebooks/
 │   ├── 01-concrete-linear-regression.ipynb
 │   ├── 02-breast-cancer-logistic-regression.ipynb
 │   ├── 03-fashion-mnist-neural-network.ipynb
-│   └── 04-diabetes-knn.ipynb
+│   ├── 04-diabetes-knn.ipynb
+│   ├── 05-diabetes-classification-tree.ipynb
+│   ├── 06-concrete-trees-and-forests.ipynb
+│   └── 07-breast-cancer-adaboost.ipynb
 └── unsupervised/
-    └── README.md
+    ├── README.md
+    ├── 01-wine-pca.ipynb
+    └── 02-mall-customer-clustering.ipynb
 ```
 
 ## Creating an investigation
@@ -57,8 +67,9 @@ From the repository root:
 - Concrete: `uv run python scripts/download_concrete.py`
 - Fashion-MNIST training files: `uv run python scripts/download_fashion_mnist.py`
 - Pima diabetes CSV: `uv run python scripts/download_diabetes.py`
+- Mall customer CSV: `uv run python scripts/download_mall_customers.py`
 
-The breast cancer dataset is included with scikit-learn.
+The breast cancer and Wine datasets are included with scikit-learn.
 
 Do not add `--include-test` when downloading Fashion-MNIST for development. Official test files remain reserved.
 

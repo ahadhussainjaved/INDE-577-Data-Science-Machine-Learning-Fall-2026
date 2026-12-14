@@ -12,10 +12,10 @@ Our investigations explain their questions, data, mathematics, implementations, 
 | Logistic regression | [Breast cancer classification](02-breast-cancer-logistic-regression.ipynb) | Development evaluation and notebook available; final testing pending |
 | Neural network | [Fashion-MNIST classification](03-fashion-mnist-neural-network.ipynb) | Development evaluation and notebook available; final testing pending |
 | K-nearest neighbors | [Pima diabetes classification](04-diabetes-knn.ipynb) | Development evaluation and notebook available; final testing pending |
-| Classification tree | To be selected | Pending |
-| Regression tree | To be selected | Pending |
-| Random forest | To be selected | Pending |
-| AdaBoost | To be selected | Selected as the additional ensemble; implementation pending |
+| Classification tree | [Diabetes rule partitions](05-diabetes-classification-tree.ipynb) | Development available; final testing pending |
+| Regression tree | [Concrete tree alternatives](06-concrete-trees-and-forests.ipynb) | Development available; final testing pending |
+| Random forest | [Concrete bootstrap averaging](06-concrete-trees-and-forests.ipynb) | Development available; final testing pending |
+| AdaBoost | [Breast cancer weighted stumps](07-breast-cancer-adaboost.ipynb) | Additional ensemble developed; final testing pending |
 
 Support vector machines are optional additional scope and do not replace the ensemble requirement.
 
@@ -61,6 +61,8 @@ Support vector machines are optional additional scope and do not replace the ens
 Our selection uses five stratified folds within the training partition and fits the complete preprocessing pipeline separately in each fold. Validation supports the comparison and failure audit; reserved final-test features remain untransformed and unscored.
 
 ## Evaluation conventions
+
+Our [tree and ensemble protocol](../../docs/TREE_ENSEMBLE_PROTOCOL.md) fixes the candidate grids before evaluation. The [model card](../../docs/TREE_ENSEMBLE_MODEL_CARD.md) reports retained development evidence and limitations. Full pipelines are refitted within each training-only fold; concrete folds keep mixture compositions together.
 
 - Separate training, validation, and final-test roles.
 - Fit learned preprocessing on training observations only.
