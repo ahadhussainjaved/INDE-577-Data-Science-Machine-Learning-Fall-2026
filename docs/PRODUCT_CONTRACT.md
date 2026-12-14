@@ -9,6 +9,7 @@ We currently investigate:
 - Concrete-strength regression.
 - Breast-cancer sample classification.
 - Fashion-MNIST image classification.
+- Pima diabetes outcome classification.
 
 Our results support educational comparisons. They do not authorize structural certification, clinical decisions, or operational product classification.
 
@@ -44,7 +45,18 @@ Our results support educational comparisons. They do not authorize structural ce
 - **Availability boundary:** Input images must be prepared in the benchmark format; category labels are excluded from inputs.
 - **Records:** [Dataset card](FASHION_MNIST_DATASET_CARD.md), [model card](FASHION_MNIST_MODEL_CARD.md), and [development experiments](FASHION_MNIST_DEVELOPMENT.md).
 
-Sampling, dependence, and population coverage limit all three investigations.
+### Pima Indians Diabetes
+
+- **Original data owner:** National Institute of Diabetes and Digestive and Kidney Diseases.
+- **Provenance:** Historical UCI data; [OpenML metadata](https://www.openml.org/api/v1/json/data/37).
+- **License:** Formal license for the exact mirrored CSV remains unverified; OpenML describes its dataset as “Public.”
+- **Observation:** One recorded examination in a historical cohort described as women aged at least 21 of Pima Indian heritage.
+- **Inputs:** Eight numerical measurements.
+- **Target:** Supplied `Outcome`, with positive encoded as 1 and negative as 0.
+- **Availability boundary:** Input records use the eight declared measurement columns in order; missing measurements are handled by the fitted pipeline. The target and generated identifiers are excluded from inputs.
+- **Records:** [Dataset card](DIABETES_DATASET_CARD.md), [model card](DIABETES_MODEL_CARD.md), and [development protocol and results](DIABETES_DEVELOPMENT.md).
+
+Sampling, dependence, and population coverage limit all four investigations.
 
 ## Required algorithm coverage
 
@@ -55,7 +67,7 @@ Every required algorithm must have a package implementation, tests, and notebook
 | Linear regression | Concrete strength | Development implementation, evaluation, and notebook available; final testing pending |
 | Logistic regression | Breast cancer samples | Development implementation, evaluation, and notebook available; final testing pending |
 | Neural network | Fashion-MNIST | Development implementation, evaluation, and notebook available; final testing pending |
-| K-nearest neighbors | To be selected | Pending |
+| K-nearest neighbors | Pima diabetes outcomes | Development implementation, evaluation, and notebook available; final testing pending |
 | Classification tree | To be selected | Pending |
 | Regression tree | To be selected | Pending |
 | Random forest | To be selected | Pending |
@@ -116,6 +128,18 @@ Our current network has hidden layers of 64 and 32 units, learning rate 0.05, ba
 
 The reference shares these settings but uses different initialization. We do not require separately trained networks to produce identical parameters or scores.
 
+### Diabetes outcome classification
+
+We use stratified row partitions of 460 training, 154 validation, and 154 reserved final-test observations. Seed 438 reserves the final test; seed 439 splits the remaining development rows. Patient identifiers are absent, so disjoint rows do not establish patient-level independence.
+
+Our complete pipeline converts measurement zeros to missing values, learns fitting-partition medians, standardizes the imputed inputs, and fits KNN. Zero conversion applies only to Glucose, BloodPressure, SkinThickness, Insulin, and BMI; Pregnancies and the excluded target retain their supplied meanings.
+
+The predeclared selection uses five stratified training folds shuffled with seed 440. Its 16 candidates combine k = 3, 7, 15, and 31; Euclidean and Manhattan distances; and uniform and inverse-distance voting. Each fold fits a fresh complete pipeline. We maximize unrounded mean fold balanced accuracy, breaking exact ties by larger k, then uniform voting, then Euclidean distance.
+
+We compare the selected pipeline on validation with a training-prior baseline and a matching scikit-learn KNN pipeline. Balanced accuracy is primary; accuracy, both class recalls, positive precision, confusion counts, ranking/probability scores, timing, and predeclared age/missingness slices provide context. The model's `predict` method preserves the declared class-vote tie convention.
+
+We retain all candidate fold results and do not revise the grid using validation results. Reserved final-test features remain untransformed and unscored until the later project-wide freeze.
+
 ### Classification uncertainty
 
 Wilson intervals hold the classifier fixed and assume independent binomial observations.
@@ -133,7 +157,7 @@ Teaching notebooks live under:
 - `notebooks/supervised/`
 - `notebooks/unsupervised/`
 
-Concrete and breast-cancer settings are declared in their files under `configs/`. Fashion-MNIST experiment arguments are explicit in its notebook and retained development record.
+Concrete, breast-cancer, and diabetes data/split settings are declared in their files under `configs/`. Fashion-MNIST experiment arguments are explicit in its notebook and retained development record. The diabetes selection grid and tie rules are fixed in its development record and reusable evaluator.
 
 Paths relative to the repository root:
 
@@ -142,10 +166,11 @@ Paths relative to the repository root:
 | Concrete regression | `notebooks/supervised/01-concrete-linear-regression.ipynb` |
 | Breast cancer classification | `notebooks/supervised/02-breast-cancer-logistic-regression.ipynb` |
 | Fashion-MNIST classification | `notebooks/supervised/03-fashion-mnist-neural-network.ipynb` |
+| Diabetes outcome classification | `notebooks/supervised/04-diabetes-knn.ipynb` |
 
-Download scripts verify concrete and Fashion-MNIST file identities. Raw files remain under the ignored `data/local/` directory. Breast cancer data load from the installed scikit-learn package.
+Download scripts verify concrete, Fashion-MNIST, and diabetes file identities. Raw files remain under the ignored `data/local/` directory. Breast cancer data load from the installed scikit-learn package.
 
-The existing reference training command, API, browser client, and monitoring remain template infrastructure. None of our three investigations has been promoted into a released prediction service.
+The existing Wine reference training command, API, browser client, and monitoring remain template infrastructure. None of our four investigations has been promoted into a released prediction service.
 
 Any promotion must separately document artifact identity, feature order, input validation, limitations, monitoring, and rollback.
 

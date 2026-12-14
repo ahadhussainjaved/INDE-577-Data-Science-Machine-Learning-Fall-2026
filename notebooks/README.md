@@ -12,8 +12,9 @@ Our notebooks are organized into:
 | Concrete linear regression | [Concrete strength](supervised/01-concrete-linear-regression.ipynb) |
 | Breast cancer logistic regression | [Sample classification](supervised/02-breast-cancer-logistic-regression.ipynb) |
 | Fashion-MNIST neural network | [Image classification](supervised/03-fashion-mnist-neural-network.ipynb) |
+| Pima diabetes K-nearest neighbors | [Recorded outcome classification](supervised/04-diabetes-knn.ipynb) |
 
-All three currently report development evidence. Final-test evaluation remains reserved.
+All four investigations report development evidence. The diabetes KNN comparison follows its [predeclared protocol](../docs/DIABETES_DEVELOPMENT.md), with selection confined to training folds. Final-test evaluation remains reserved for every investigation.
 
 ## Folder structure
 
@@ -25,7 +26,8 @@ notebooks/
 │   ├── README.md
 │   ├── 01-concrete-linear-regression.ipynb
 │   ├── 02-breast-cancer-logistic-regression.ipynb
-│   └── 03-fashion-mnist-neural-network.ipynb
+│   ├── 03-fashion-mnist-neural-network.ipynb
+│   └── 04-diabetes-knn.ipynb
 └── unsupervised/
     └── README.md
 ```
@@ -54,6 +56,7 @@ From the repository root:
 
 - Concrete: `uv run python scripts/download_concrete.py`
 - Fashion-MNIST training files: `uv run python scripts/download_fashion_mnist.py`
+- Pima diabetes CSV: `uv run python scripts/download_diabetes.py`
 
 The breast cancer dataset is included with scikit-learn.
 

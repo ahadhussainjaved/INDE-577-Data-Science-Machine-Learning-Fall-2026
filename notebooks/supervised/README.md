@@ -11,7 +11,7 @@ Our investigations explain their questions, data, mathematics, implementations, 
 | Linear regression | [Concrete compressive strength](01-concrete-linear-regression.ipynb) | Development evaluation and notebook available; final testing pending |
 | Logistic regression | [Breast cancer classification](02-breast-cancer-logistic-regression.ipynb) | Development evaluation and notebook available; final testing pending |
 | Neural network | [Fashion-MNIST classification](03-fashion-mnist-neural-network.ipynb) | Development evaluation and notebook available; final testing pending |
-| K-nearest neighbors | Pima diabetes classification; notebook pending | Classifier implemented and tested; development evaluation pending |
+| K-nearest neighbors | [Pima diabetes classification](04-diabetes-knn.ipynb) | Development evaluation and notebook available; final testing pending |
 | Classification tree | To be selected | Pending |
 | Regression tree | To be selected | Pending |
 | Random forest | To be selected | Pending |
@@ -46,6 +46,20 @@ Support vector machines are optional additional scope and do not replace the ens
 - [Reference calculations](../../tests/test_neural_network_reference.py)
 - [Evaluation tests](../../tests/test_fashion_mnist_experiments.py)
 
+### Diabetes outcome classification
+
+- [Dataset card](../../docs/DIABETES_DATASET_CARD.md)
+- [Model card](../../docs/DIABETES_MODEL_CARD.md)
+- [Development protocol and results](../../docs/DIABETES_DEVELOPMENT.md)
+- [Algorithm tests](../../tests/test_student_knn.py)
+- [Matched reference tests](../../tests/test_knn_reference.py)
+- [Preprocessing tests](../../tests/test_preprocessing.py)
+- [Evaluation implementation](../../src/dsm_project/experiments/diabetes.py)
+- [Evaluation tests](../../tests/test_diabetes_experiments.py)
+- [Report-writer tests](../../tests/test_diabetes_reporting.py)
+
+Our selection uses five stratified folds within the training partition and fits the complete preprocessing pipeline separately in each fold. Validation supports the comparison and failure audit; reserved final-test features remain untransformed and unscored.
+
 ## Evaluation conventions
 
 - Separate training, validation, and final-test roles.
@@ -72,5 +86,11 @@ Obtain Fashion-MNIST training data with:
 `uv run python scripts/download_fashion_mnist.py`
 
 The breast cancer dataset is included with scikit-learn and requires no separate download.
+
+Obtain the checksum-verified Pima diabetes CSV with:
+
+`uv run python scripts/download_diabetes.py`
+
+Formal license verification for this exact CSV mirror remains open. See its dataset card for provenance, historical population, and missing-measurement conventions.
 
 Our results support educational investigations. They do not establish clinical, structural-safety, or production suitability.

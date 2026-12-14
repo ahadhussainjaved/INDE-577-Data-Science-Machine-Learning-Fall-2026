@@ -4,7 +4,7 @@ We connect machine-learning mathematics with reusable implementations, correctne
 
 Our project extends the supplied CMOR 438 / INDE 577 repository scaffold. We retain its package, reference examples, testing, CI, and service infrastructure while developing our own algorithm implementations and teaching notebooks.
 
-Our current investigations cover concrete-strength regression, breast-cancer sample classification, and Fashion-MNIST image classification. The remaining required algorithms are tracked explicitly below.
+Our current investigations cover concrete-strength regression, breast-cancer sample classification, Fashion-MNIST image classification, and Pima diabetes outcome classification. The remaining required algorithms are tracked explicitly below.
 
 ## Project goals
 
@@ -27,6 +27,7 @@ Our investigations are educational. Their results do not establish suitability f
 | Concrete compressive strength | How well can linear regression predict strength for previously unseen recorded mixture compositions at specified curing ages? | [Concrete regression](notebooks/supervised/01-concrete-linear-regression.ipynb) |
 | Breast cancer sample classification | How well can logistic regression distinguish malignant from benign recorded samples using numerical image features? | [Breast cancer classification](notebooks/supervised/02-breast-cancer-logistic-regression.ipynb) |
 | Fashion-MNIST image classification | How well can our neural network classify small grayscale product images? | [Fashion-MNIST classification](notebooks/supervised/03-fashion-mnist-neural-network.ipynb) |
+| Pima diabetes outcome classification | How well can our KNN classify recorded diabetes outcomes after handling missing measurements and feature scales? | [Diabetes KNN](notebooks/supervised/04-diabetes-knn.ipynb) |
 
 ## Algorithm coverage
 
@@ -39,7 +40,7 @@ Every required algorithm must have a reusable package implementation, meaningful
 | Linear regression | [Our regressor](src/dsm_project/algorithms/student/linear_regression.py) | [Concrete investigation](notebooks/supervised/01-concrete-linear-regression.ipynb) | [Correctness](tests/test_student_linear_regression.py), [real-data comparison](tests/test_concrete_verification.py) | Development available; final evaluation pending |
 | Logistic regression | [Our classifier](src/dsm_project/algorithms/student/logistic_regression.py) | [Breast cancer investigation](notebooks/supervised/02-breast-cancer-logistic-regression.ipynb) | [Correctness](tests/test_student_logistic_regression.py), [matched reference](tests/test_logistic_reference.py) | Development available; final evaluation pending |
 | Neural network | [Our NumPy classifier](src/dsm_project/algorithms/student/neural_network.py) | [Fashion-MNIST investigation](notebooks/supervised/03-fashion-mnist-neural-network.ipynb) | [Mathematics](tests/test_neural_network_math.py), [Estimator](tests/test_student_neural_network.py), [Reference](tests/test_neural_network_reference.py) | Development available; final evaluation pending |
-| K-nearest neighbors | [Our NumPy classifier](src/dsm_project/algorithms/student/neighbors.py) | Pima diabetes investigation pending | [Correctness](tests/test_student_knn.py), [Matched reference](tests/test_knn_reference.py) | Implemented and registered; diabetes evaluation and notebook pending |
+| K-nearest neighbors | [Our NumPy classifier](src/dsm_project/algorithms/student/neighbors.py) | [Pima diabetes investigation](notebooks/supervised/04-diabetes-knn.ipynb) | [Correctness](tests/test_student_knn.py), [Matched reference](tests/test_knn_reference.py), [Evaluation](tests/test_diabetes_experiments.py) | Development available; final evaluation pending |
 | Classification tree | Pending | Pending | Pending | Not yet implemented |
 | Regression tree | Pending | Pending | Pending | Not yet implemented |
 | Random forest | Pending | Pending | Pending | Not yet implemented |
@@ -139,6 +140,23 @@ Files remain under the ignored `data/local/fashion_mnist/` directory.
 The downloader obtains training files by default. Official test files remain
 reserved and are not required for our development notebook.
 
+### Pima Indians Diabetes
+
+- **Original data owner:** National Institute of Diabetes and Digestive and Kidney Diseases.
+- **Provenance:** Historical UCI data; [OpenML metadata](https://www.openml.org/api/v1/json/data/37).
+- **License:** A formal license for the exact mirrored CSV remains unverified. OpenML lists its dataset as “Public.”
+- **Documentation:** [Diabetes dataset card](docs/DIABETES_DATASET_CARD.md).
+
+Obtain and verify the pinned CSV:
+
+`uv run python scripts/download_diabetes.py`
+
+The file remains under the ignored `data/local/diabetes/` directory. The downloader verifies the recorded SHA-256 before using an existing file or saving a new one.
+
+Our adapter preserves all eight raw input measurements and the supplied `Outcome` encoding, with 1 positive and 0 negative. The fitted pipeline treats zero values in five measurement columns as missing, learns training medians, and standardizes features. Outcome and generated identifiers are excluded from inputs.
+
+Historical documentation describes women aged at least 21 of Pima Indian heritage. The CSV contains no patient identifiers; row separation does not establish patient independence or broader population coverage.
+
 ### Data-handling conventions
 
 Keep downloaded raw data in the ignored `data/local/` directory. Do not commit credentials, private records, restricted data, or `.env` files.
@@ -156,7 +174,7 @@ See [data handling](data/README.md) and [security guidance](SECURITY.md). Datase
 
 Configuration loading supports execution from the repository root or the nested notebook folder.
 
-Download concrete and Fashion-MNIST training data before running their notebooks. The breast cancer notebook uses its packaged dataset directly.
+Download concrete, Fashion-MNIST training data, and diabetes data before running their notebooks. The breast cancer notebook uses its packaged dataset directly.
 
 Our notebook narrative follows this sequence:
 
@@ -339,6 +357,59 @@ and run all cells.
 Our implementation, development evaluation, and teaching notebook are
 available. Final-test evaluation and any deployment decision remain pending.
 
+## Our diabetes KNN investigation
+
+### Method and evaluation boundary
+
+Our `NumpyKNNClassifier` stores the preprocessed training observations and predicts by voting among their nearest neighbors. We compare it with a training-prior baseline and a matching scikit-learn KNN pipeline.
+
+We use 460 training, 154 validation, and 154 reserved final-test observations. Split seeds are 438 for final-test reservation and 439 for the remaining development split.
+
+The complete zero-conversion, median-imputation, standardization, and KNN pipeline is fitted independently within five stratified training folds, shuffled with seed 440. The predeclared 16 candidates combine neighbor counts 3, 7, 15, and 31; Euclidean or Manhattan distance; and uniform or inverse-distance voting.
+
+We select the highest mean fold balanced accuracy. Exact ties prefer larger neighbor count, then uniform voting, then Euclidean distance. Validation results do not change this grid. Reserved final-test features remain untransformed and unscored.
+
+### Development findings
+
+Training-only cross-validation selected **15 neighbors, Euclidean distance, and inverse-distance voting**, with mean balanced accuracy **0.717708** and descriptive fold standard deviation **0.019014**. All 16 candidate summaries and 80 fold scores are retained.
+
+| Model | Balanced accuracy | Accuracy | Positive recall | Log loss | Brier score |
+|---|---:|---:|---:|---:|---:|
+| Training-prior baseline | 0.500000 | 0.649351 | 0.000000 | 0.647865 | 0.227702 |
+| Our KNN | 0.696296 | 0.727273 | 0.592593 | 0.728770 | 0.176344 |
+| Matched reference KNN | 0.696296 | 0.727273 | 0.592593 | 0.728770 | 0.176344 |
+
+Our model identified **32 of 54 positive validation observations**, missing 22. It correctly classified **80 of 100 negative observations**, with 20 false positives.
+
+The individual 95% Wilson interval for positive recall is **0.459668–0.713218**. It holds the fitted classifier fixed, assumes independent binomial observations, and excludes training and selection uncertainty. Patient independence cannot be checked from the CSV.
+
+KNN improved balanced accuracy and Brier score over the prior baseline, but **its log loss was worse**. One missed positive observation received positive probability exactly zero. Neighbor votes can produce confident errors; these results do not establish reliable clinical risk probabilities. Our implementation and the matched reference made identical label predictions, with maximum probability difference approximately **4.44 × 10⁻¹⁶**. This supports the comparison rather than an advantage over the reference.
+
+The [development record](docs/DIABETES_DEVELOPMENT.md) contains the fixed protocol, complete candidate evidence, uncertainty, and failure slices. Substantial missing measurements, limited population coverage, and unavailable patient identifiers restrict interpretation. We retain the model for education and have not changed the grid in response to validation.
+
+### Reproduction and records
+
+From the repository root:
+
+```powershell
+uv run python scripts/download_diabetes.py
+uv run python scripts/run_diabetes_development.py
+```
+
+The second command verifies the CSV checksum and writes development reports to `artifacts/diabetes-development/`. Timings depend on the execution environment. Then open the notebook, select the project environment, restart its kernel, and run all cells.
+
+- [Notebook](notebooks/supervised/04-diabetes-knn.ipynb)
+- [Configuration](configs/diabetes.toml)
+- [Dataset card](docs/DIABETES_DATASET_CARD.md)
+- [Model card](docs/DIABETES_MODEL_CARD.md)
+- [Development protocol and results](docs/DIABETES_DEVELOPMENT.md)
+- [All candidate summaries](docs/diabetes_cv_summary.csv)
+- [All training-fold scores](docs/diabetes_cv_results.csv)
+- [Validation metrics](docs/diabetes_validation_metrics.csv)
+- [Run identity and configuration](docs/diabetes_run_metadata.json)
+- [Evaluation implementation](src/dsm_project/experiments/diabetes.py)
+- [Evaluation tests](tests/test_diabetes_experiments.py)
+
 ## Package implementation conventions
 
 Our implementations use:
@@ -355,7 +426,7 @@ The registry exposes algorithms through `create_student_algorithm`.
 
 Existing technical names such as `algorithms/student/`, `STUDENT_ALGORITHMS`, and `student:` result identifiers remain stable. Our explanatory writing uses “we” and “our.”
 
-The supplied `BatchLinearRegressor` remains a reference exemplar. Our concrete investigation imports `ConcreteLinearRegressor`; our classification investigation imports `BatchLogisticClassifier`.
+The supplied `BatchLinearRegressor` remains a reference exemplar. Our investigations import `ConcreteLinearRegressor`, `BatchLogisticClassifier`, `NumpyMLPClassifier`, and `NumpyKNNClassifier` for their respective tasks.
 
 Using scikit-learn interfaces and pipelines supports interoperability. Calling a library estimator alone does not satisfy our algorithm-implementation requirements.
 
@@ -367,6 +438,7 @@ Prepare the data and run the complete checks:
 uv run python scripts/setup_project.py
 uv run python scripts/download_concrete.py
 uv run python scripts/download_fashion_mnist.py
+uv run python scripts/download_diabetes.py
 uv run ruff check src tests scripts
 uv run pytest -q
 uv build
@@ -397,7 +469,7 @@ It:
 1. Reproduces the locked environment.
 2. Prepares the package and notebook kernel.
 3. Runs Ruff.
-4. Downloads and verifies concrete and Fashion-MNIST training data.
+4. Downloads and verifies concrete, Fashion-MNIST training data, and diabetes data.
 5. Builds the package.
 6. Executes tests and notebooks.
 7. Exercises the supplied reference smoke path.
@@ -447,9 +519,9 @@ When Docker is available:
 docker compose up --build
 ```
 
-These commands exercise the supplied reference service. They do not train or deploy our concrete or breast cancer implementations.
+These commands exercise the supplied Wine reference service. They do not train or deploy our four applied models.
 
-None of our three investigations has been promoted into a released prediction service. Any promotion requires a separately documented artifact identity, validation contract, monitoring, and rollback procedure.
+None of our four investigations has been promoted into a released prediction service. Any promotion requires a separately documented artifact identity, validation contract, monitoring, and rollback procedure.
 
 ## Repository map
 
@@ -504,7 +576,7 @@ Complete review or documented self-review and merge after checks pass. See [CONT
 
 ## Final evaluation and remaining work
 
-Neither investigation’s reserved final test set has been scored.
+No investigation's reserved final test set has been scored.
 
 Before final evaluation, we will freeze preprocessing, model selection, settings, thresholds, and the evaluation procedure. We will report final-test findings separately from development evidence.
 
