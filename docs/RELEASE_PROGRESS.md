@@ -77,7 +77,8 @@ exploratory study. No claim of clinical or structural-safety suitability.
   checks and an operations receipt bound to the exact candidate artifact.
 - PR #38 runs clean-clone and container CI. The first container attempt exposed
   an older base-image installer without the pinned Python release. The image
-  now uses the same pinned uv version as CI and explicitly installs Python.
+  now uses the official Python 3.12.14 base and the same pinned uv version as CI;
+  it uses the supplied interpreter rather than a separate download catalogue.
 - Remaining: passing clean-clone/container CI, final tag and release publication,
   uploaded-asset verification, original-folder sync.
 - Never recompute the final evaluation from an ordinary notebook or CI test.
