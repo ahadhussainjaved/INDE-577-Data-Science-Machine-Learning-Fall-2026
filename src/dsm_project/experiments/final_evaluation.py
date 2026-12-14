@@ -717,6 +717,10 @@ def run_final_evaluation(
         raise PermissionError("Explicit final-evaluation authorization is required")
     root, output = Path(root).resolve(), Path(output).resolve()
     output.relative_to(root / "artifacts")
+    if (root / "docs/final_evaluation_receipt.json").exists():
+        raise FileExistsError(
+            "Published final evidence already exists; refusing another holdout run"
+        )
     if output.exists():
         raise FileExistsError("Refusing to reopen or overwrite an existing final run")
     source_hashes = verify_protocol_commit(root, protocol_commit)

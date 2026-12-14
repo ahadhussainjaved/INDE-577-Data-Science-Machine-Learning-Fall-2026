@@ -159,6 +159,20 @@ def test_unauthorized_runner_never_loads_data_or_creates_output(tmp_path: Path) 
     assert not (tmp_path / "artifacts").exists()
 
 
+def test_published_final_receipt_blocks_even_a_different_output(tmp_path: Path) -> None:
+    published = tmp_path / "docs/final_evaluation_receipt.json"
+    published.parent.mkdir()
+    published.write_text('{"status": "completed"}')
+    with pytest.raises(FileExistsError, match="Published final evidence"):
+        final.run_final_evaluation(
+            root=tmp_path,
+            output=tmp_path / "artifacts/another-run",
+            protocol_commit="unused",
+            authorized=True,
+        )
+    assert not (tmp_path / "artifacts").exists()
+
+
 def test_completed_receipt_reader_checks_aggregate_integrity(tmp_path: Path) -> None:
     metrics = tmp_path / "metrics.json"
     metrics.write_text("[]\n")
