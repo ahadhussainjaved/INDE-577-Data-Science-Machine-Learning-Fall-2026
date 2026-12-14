@@ -72,8 +72,12 @@ partition remains reserved. Existing investigations must keep working.
 
 ## Remaining evidence
 
-Next: build the final source/wheel artifacts, commit/push the complete evidence
-and coverage documentation, open the PR and verify both GitHub workflows.
+Final source distribution and wheel built successfully. The existing uv-build
+version warning is unchanged and does not prevent either artifact.
+
+Next: push the completed evidence, open the PR and verify both GitHub workflows.
 Merge only the verified result, then fast-forward the original D: folder and
 prepare its verified Mall data so all modules are available in VS Code.
+This is a pre-CI checkpoint: on resumption, check the branch's current PR and
+merge status before repeating any GitHub action; it may already be complete.
 The original D: folder remains on reviewed main until verified changes merge.
