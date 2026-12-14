@@ -7,7 +7,7 @@ repository, approves its scope, reviews the project and is responsible for the
 submission and subsequent maintenance. No additional human teammate or external
 human approval is claimed. We use we/our as the investigation's author voice.
 
-I used AI assistance for coding, debugging, and improving the writing, clarity, and
+AI was used for coding assistance, debugging, and improving the writing, clarity, and
 consistency of the project documentation.
 
 Attribution for the inherited course scaffold remains in
