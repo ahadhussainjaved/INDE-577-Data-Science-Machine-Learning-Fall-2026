@@ -10,9 +10,9 @@ This is an educational investigation, not a clinical diagnostic system.
 
 - **Original data owner:** National Institute of Diabetes and Digestive and Kidney Diseases.
 - **Historical distributor:** UCI Machine Learning Repository.
-- **Catalogue reference:** https://www.kaggle.com/datasets/mathchi/diabetes-data-set
-- **Supporting provenance:** https://www.openml.org/api/v1/json/data/37
-- **Original study:** https://www.astro.uvic.ca/~karun/UVic_ACML/Smith1988.pdf
+- **Catalogue reference:** [Kaggle dataset catalogue](https://www.kaggle.com/datasets/mathchi/diabetes-data-set).
+- **Supporting provenance:** [OpenML dataset 37 metadata](https://www.openml.org/api/v1/json/data/37).
+- **Original study:** [Smith and colleagues, 1988](https://www.astro.uvic.ca/~karun/UVic_ACML/Smith1988.pdf).
 - **Download script:** `scripts/download_diabetes.py`.
 - **Local file:** `data/local/diabetes/diabetes.csv`.
 - **Download date:** December 13, 2026.
@@ -33,7 +33,7 @@ Historical documentation describes a selected population of women aged at least 
 
 The original study describes a five-year forecasting design. Our present investigation classifies the supplied recorded outcome; it does not establish a deployable five-year forecasting system.
 
-The CSV does not provide patient identifiers. Generated row identifiers will not establish patient-level independence.
+The CSV does not provide patient identifiers. Generated row identifiers do not establish patient-level independence.
 
 ## Variables
 
@@ -74,7 +74,7 @@ Following the corrected-data convention documented by R's `mlbench` package, we 
 | Insulin | 374 |
 | BMI | 11 |
 
-Reference: https://search.r-project.org/CRAN/refmans/mlbench/html/PimaIndiansDiabetes.html
+Reference: [mlbench Pima Indians Diabetes documentation](https://search.r-project.org/CRAN/refmans/mlbench/html/PimaIndiansDiabetes.html).
 
 This is an explicit preprocessing convention. It does not prove how every zero was originally recorded.
 
@@ -84,9 +84,31 @@ Our planned pipeline will convert the specified measurement zeros to missing val
 
 During cross-validation, imputation and scaling must be fitted separately inside each training fold.
 
+## Verified development partitions
+
+We use `split_stratified_dataset` from `src/dsm_project/data/stratified_splitting.py`, with settings recorded in `configs/diabetes.toml`.
+
+| Partition | Observations | Purpose |
+|---|---:|---|
+| Training | 460 | Fit preprocessing and models; support training-fold cross-validation |
+| Validation | 154 | Compare development candidates and analyze errors |
+| Reserved final test | 154 | Evaluate the frozen procedure after development |
+
+The requested proportions are 60% training, 20% validation, and 20% final test. Integer rounding produces the counts above.
+
+The final-test partition is reserved first using seed 438. The remaining development observations are split using seed 439.
+
+Stratification preserves approximate Outcome proportions. Every observation is assigned exactly once, and no row positions are shared between partitions.
+
+These are row-level partitions. Without patient identifiers, we cannot establish patient-level separation.
+
+Four diabetes-specific integration tests verify coverage, class balance, reproducibility, positional indexing, unchanged measurements, and independence of partition membership from feature values. Together with the ten existing shared splitter tests, all 14 focused tests pass.
+
+No preprocessing or model fitting was performed during partition verification. Final-test performance remains unevaluated.
+
 ## Evaluation plan
 
-Use reproducible stratified training, validation, and final-test partitions.
+Use the verified training, validation, and reserved final-test partitions.
 
 Compare our implementation with a training-prior baseline and a trusted KNN implementation using compatible distances, voting, and neighbor settings.
 
@@ -110,8 +132,10 @@ The original CSV is downloaded from a pinned revision, checksum-verified, and st
 
 Our registered `diabetes_csv` adapter loads 768 observations, eight input features, and the binary Outcome target. Identifiers and the target are excluded from input features. Raw measurement zeros remain unchanged.
 
-Thirty automated tests pass using temporary, constructed CSV files. They verify measurement preservation, label meaning, feature boundaries, column validation, invalid values, configuration errors, and missing-file handling.
+Thirty data-loading tests pass using temporary, constructed CSV files.
 
-Development partitions, training-only preprocessing, our KNN implementation, comparative evaluation, and the notebook remain pending.
+The training, validation, and reserved final-test partitions are verified. Four additional diabetes-specific partition tests pass alongside the ten existing shared splitter tests.
+
+Training-only preprocessing, our KNN implementation, comparative evaluation, and the notebook remain pending.
 
 No model has been fitted or evaluated for this investigation. Formal license verification for the exact mirrored CSV remains open.
