@@ -1,0 +1,117 @@
+# Dataset card: Pima Indians Diabetes
+
+## Our investigation
+
+How well can our K-nearest-neighbors classifier distinguish recorded diabetes outcomes after handling missing measurements and feature scales appropriately?
+
+This is an educational investigation, not a clinical diagnostic system.
+
+## Provenance and access
+
+- **Original data owner:** National Institute of Diabetes and Digestive and Kidney Diseases.
+- **Historical distributor:** UCI Machine Learning Repository.
+- **Catalogue reference:** https://www.kaggle.com/datasets/mathchi/diabetes-data-set
+- **Supporting provenance:** https://www.openml.org/api/v1/json/data/37
+- **Original study:** https://www.astro.uvic.ca/~karun/UVic_ACML/Smith1988.pdf
+- **Download script:** `scripts/download_diabetes.py`.
+- **Local file:** `data/local/diabetes/diabetes.csv`.
+- **Download date:** December 13, 2026.
+- **Pinned CSV revision:** `9c4eb19f33316454b3fedc350a14c2e92bd9073c`.
+- **SHA-256:** `b78029447fae2743b3218bb2b76ef0d04afe8d7e55ce2faf4d1ec82d8f8ae8ac`.
+
+The download script records the exact retrieval URL and verifies file identity.
+
+OpenML labels its dataset licence as “Public.” We have not independently verified a formal license for this exact mirrored CSV, so we do not claim that it is CC0 or MIT. License verification remains an open documentation item.
+
+Raw data stay in the ignored local directory.
+
+## Observation and population
+
+One row represents a recorded examination with eight numerical inputs and a binary outcome.
+
+Historical documentation describes a selected population of women aged at least 21 of Pima Indian heritage. This limited population does not support generalization to all patients.
+
+The original study describes a five-year forecasting design. Our present investigation classifies the supplied recorded outcome; it does not establish a deployable five-year forecasting system.
+
+The CSV does not provide patient identifiers. Generated row identifiers will not establish patient-level independence.
+
+## Variables
+
+| Column | Role | Meaning or unit |
+|---|---|---|
+| Pregnancies | Input | Number of pregnancies |
+| Glucose | Input | Two-hour plasma glucose concentration after an oral glucose tolerance test |
+| BloodPressure | Input | Diastolic pressure, mm Hg |
+| SkinThickness | Input | Triceps skinfold thickness, mm |
+| Insulin | Input | Two-hour serum insulin, µU/mL |
+| BMI | Input | Body mass index, kg/m² |
+| DiabetesPedigreeFunction | Input | Constructed family-history score, not a probability |
+| Age | Input | Years |
+| Outcome | Target | 0 = negative; 1 = positive |
+
+We retain the supplied target meaning and exclude Outcome from model inputs.
+
+## Verified file inspection
+
+- Observations: 768.
+- Inputs: Eight.
+- Outcome 0: 500 observations.
+- Outcome 1: 268 observations.
+- Blank or NaN entries: None detected.
+- Exact duplicate rows: None detected.
+
+Absence of NaN entries does not establish complete measurements.
+
+## Zero-value handling policy
+
+Following the corrected-data convention documented by R's `mlbench` package, we will treat zeros in these columns as missing:
+
+| Column | Zero entries |
+|---|---:|
+| Glucose | 5 |
+| BloodPressure | 35 |
+| SkinThickness | 227 |
+| Insulin | 374 |
+| BMI | 11 |
+
+Reference: https://search.r-project.org/CRAN/refmans/mlbench/html/PimaIndiansDiabetes.html
+
+This is an explicit preprocessing convention. It does not prove how every zero was originally recorded.
+
+We preserve zeros in Pregnancies and Outcome. We do not replace every zero across the dataset.
+
+Our planned pipeline will convert the specified measurement zeros to missing values, estimate imputation values from training observations, and fit scaling on training observations only.
+
+During cross-validation, imputation and scaling must be fitted separately inside each training fold.
+
+## Evaluation plan
+
+Use reproducible stratified training, validation, and final-test partitions.
+
+Compare our implementation with a training-prior baseline and a trusted KNN implementation using compatible distances, voting, and neighbor settings.
+
+Use balanced accuracy as the primary classification metric. Also report class-specific recall, precision, confusion counts, and appropriate probability metrics.
+
+Select neighbor settings using development evidence without inspecting final-test performance.
+
+## Limitations
+
+Missingness is substantial in some measurements, especially insulin. Median imputation will not recover the unknown original values or eliminate missingness-related bias.
+
+KNN depends on feature representation, scaling, distance, and neighborhood size.
+
+Class imbalance, restricted population coverage, and unavailable patient identifiers limit interpretation.
+
+Our results must not be used to diagnose patients or make treatment decisions.
+
+## Current status
+
+The original CSV is downloaded from a pinned revision, checksum-verified, and structurally inspected.
+
+Our registered `diabetes_csv` adapter loads 768 observations, eight input features, and the binary Outcome target. Identifiers and the target are excluded from input features. Raw measurement zeros remain unchanged.
+
+Thirty automated tests pass using temporary, constructed CSV files. They verify measurement preservation, label meaning, feature boundaries, column validation, invalid values, configuration errors, and missing-file handling.
+
+Development partitions, training-only preprocessing, our KNN implementation, comparative evaluation, and the notebook remain pending.
+
+No model has been fitted or evaluated for this investigation. Formal license verification for the exact mirrored CSV remains open.
