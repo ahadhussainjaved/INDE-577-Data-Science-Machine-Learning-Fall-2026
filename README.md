@@ -62,7 +62,7 @@ Every implementation lives under `src/`; notebooks import package code. Public f
 
 The clustering investigations are separate Modules 9 and 10; there is no duplicate combined notebook. The [final evaluation/product notebook](notebooks/11-final-evaluation-and-product.ipynb) is Module 11 and reads saved evidence rather than reopening final data. SVM is optional scope and does not replace AdaBoost.
 
-Browse the [notebook catalogue](notebooks/README.md), [supervised](notebooks/supervised/README.md) and [unsupervised](notebooks/unsupervised/README.md) sections. The guided template is retained separately at the owner's request and is not a completed submission case study.
+Browse the [notebook catalogue](notebooks/README.md), [supervised](notebooks/supervised/README.md) and [unsupervised](notebooks/unsupervised/README.md) sections. Follow the [case-study standard](docs/NOTEBOOK_CASE_STUDY_STANDARD.md) when developing a new investigation.
 
 ## Repository structure
 
@@ -89,8 +89,7 @@ project/
 ├── notebooks/
 │   ├── supervised/
 │   ├── unsupervised/
-│   ├── 11-final-evaluation-and-product.ipynb
-│   └── 00-guided-case-study-template.ipynb
+│   └── 11-final-evaluation-and-product.ipynb
 ├── tests/
 ├── data/README.md
 ├── configs/
@@ -102,7 +101,7 @@ project/
     └── release.yml
 ```
 
-`notebooks/` keeps its name. Unused inherited reference notebooks and the unused student config placeholder were removed after dependency checks. The active reference runtime/configuration remain for the guided template, compatibility tests and provenance. The seven family APIs export the identical evaluated classes; no trained implementation was moved or rewritten after final testing. See [layout rationale](docs/REPOSITORY_LAYOUT.md).
+`notebooks/` keeps its name. Unused inherited reference notebooks and the unused student config placeholder were removed after dependency checks. The active reference runtime/configuration remain for compatibility tests and provenance. The seven family APIs export the identical evaluated classes; no trained implementation was moved or rewritten after final testing. See [layout rationale](docs/REPOSITORY_LAYOUT.md).
 
 ## Datasets and reproduction
 

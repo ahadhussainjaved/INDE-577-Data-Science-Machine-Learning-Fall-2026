@@ -23,7 +23,7 @@ Implement applicable course algorithms under
 feature, evaluation, artifact, service, and monitoring behavior under `src/`
 or `scripts/`. Test that behavior under `tests/`.
 
-### 2. Guided applied case-study notebooks
+### 2. Applied case-study notebooks
 
 Write a sequence of self-contained notebooks under `notebooks/`. Each notebook
 must use machine learning and data analysis to answer a real scientific,
@@ -43,10 +43,10 @@ unrelated questions merely to reduce the notebook count, and do not create a
 notebook solely because an algorithm appeared in the course. If a method is
 scientifically incompatible with the data, document and defend the exclusion.
 
-The course examples are completed demonstrations of the reasoning pattern.
-They are not student deliverables and are not intended to be copied with only
-the dataset name changed. Start from `notebooks/00-guided-case-study-template.ipynb`
-and make the investigation your own.
+Follow the [notebook case-study standard](docs/NOTEBOOK_CASE_STUDY_STANDARD.md)
+when planning each investigation. Completed reports demonstrate the reasoning
+pattern; their questions, data choices, and conclusions should not be copied
+with only the dataset name changed.
 
 ## The required story in every applied notebook
 

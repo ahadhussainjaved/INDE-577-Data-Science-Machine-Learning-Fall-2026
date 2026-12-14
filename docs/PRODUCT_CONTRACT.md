@@ -36,7 +36,7 @@ All ten professor requirements are implemented under `src/`, with documented pub
 | K-means | Mall squared-distance partitions, standalone Module 9 |
 | DBSCAN | Mall density-connected groups/noise, standalone Module 10 |
 
-SVM is optional additional scope. The retained guided template and legacy reference runtime are teaching/compatibility infrastructure, not extra claimed implementations.
+SVM is optional additional scope. The legacy reference runtime supports compatibility tests and provenance; it is not an extra claimed implementation. New investigations follow the [case-study standard](NOTEBOOK_CASE_STUDY_STANDARD.md).
 
 ## Evaluation contract and frozen choices
 

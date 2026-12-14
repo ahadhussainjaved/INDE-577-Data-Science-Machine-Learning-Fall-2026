@@ -22,7 +22,6 @@ src/dsm_project/
 └── monitoring/             # logging, activation, rollback, and alerts
 
 notebooks/
-├── 00-guided-case-study-template.ipynb
 ├── 11-final-evaluation-and-product.ipynb
 ├── supervised/             # seven completed supervised investigations
 └── unsupervised/           # Module 08 Wine PCA, 09 K-means, 10 DBSCAN
@@ -73,8 +72,8 @@ The [notebook catalogue](../notebooks/README.md) follows one continuous sequence
 01–07 supervised, [08 PCA](../notebooks/unsupervised/08-wine-pca.ipynb),
 separate [Module 9: K-means](../notebooks/unsupervised/09-mall-kmeans-clustering.ipynb)
 and [Module 10: DBSCAN](../notebooks/unsupervised/10-mall-dbscan-clustering.ipynb),
-followed by Module 11 final evaluation. The [guided template](../notebooks/00-guided-case-study-template.ipynb) remains as 00
-for a future investigation; it is distinct from the completed reports.
+followed by Module 11 final evaluation. New investigations follow the
+[case-study standard](NOTEBOOK_CASE_STUDY_STANDARD.md).
 
 The unused inherited `examples/` notebook folder and
 `configs/student.toml.example` were removed after checking dependencies.
@@ -96,7 +95,7 @@ uv run pytest tests/test_public_algorithm_packages.py tests/test_repository_cont
 uv run pytest tests/test_notebooks.py -q
 ```
 
-The notebook suite discovers completed reports and the retained template under
+The notebook suite discovers completed reports under
 `notebooks/`. It no longer requires inherited reference notebooks or transfer
 prompts. The final notebook verifies saved aggregate evidence; these layout
 checks do not refit or rescore held-out observations. The frozen final runner

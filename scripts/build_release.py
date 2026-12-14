@@ -48,7 +48,6 @@ FACADE_MODULES = (
     "clustering",
 )
 NOTEBOOKS = (
-    "00-guided-case-study-template.ipynb",
     "11-final-evaluation-and-product.ipynb",
     "supervised/01-concrete-linear-regression.ipynb",
     "supervised/02-breast-cancer-logistic-regression.ipynb",

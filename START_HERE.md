@@ -76,8 +76,8 @@ models. See the [algorithm API](docs/ALGORITHM_API.md),
 
 ## Extend the work deliberately
 
-The [guided notebook template](notebooks/00-guided-case-study-template.ipynb)
-remains available for a new investigation. Declare its data, mathematics,
+Follow the [case-study standard](docs/NOTEBOOK_CASE_STUDY_STANDARD.md) for a new
+investigation. Declare its data, mathematics,
 preprocessing and evaluation boundaries before fitting. Put reusable behavior
 in the package, and test analytical cases and trusted comparisons. Keep the
 frozen final procedure and its evidence intact; a changed model needs a new
