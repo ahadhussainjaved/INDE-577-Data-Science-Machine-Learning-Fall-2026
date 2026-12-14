@@ -45,9 +45,13 @@ partition remains reserved. Existing investigations must keep working.
   passed (16 supervised and 13 unsupervised). All 72 supervised candidate/fold
   scores and the full exploratory parameter grid have been measured without
   changing the frozen selection rules. No final-test scoring has occurred.
-- Wine/Mall case studies and their model card are drafted. Three supervised
-  case studies, final source-hash snapshots and clean-kernel checks remain in
-  progress. Global documentation and Mall CI acquisition are integrated.
+- Wine/Mall case studies and `STRUCTURE_MODEL_CARD.md` are complete with six
+  retained CSV tables and source/table fingerprints. Both notebooks executed
+  from clean root and nested kernels. Unsupervised focused suite: 87 passed;
+  Ruff passed. The complete exploratory grid was reproduced unchanged after
+  final numeric robustness fixes to refresh source hashes.
+- Three supervised case studies and their final source-hash snapshots remain
+  in progress. Global documentation and Mall CI acquisition are integrated.
 - AdaBoost uses binary discrete boosting with weighted CART stumps. Its
   exponential-loss objective, label mapping, tie policy, and stopping rules
   must be documented and verified against hand calculations and sklearn.
