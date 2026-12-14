@@ -124,3 +124,30 @@ the branch's PR state and release/tag state before acting. Continue the first
 unfinished stage; do not repeat a completed holdout audit or publish a duplicate
 release. Account usage limits cannot be bypassed. Preserve partial files and
 report the exact blocked operation if normal approval review is unavailable.
+
+## Completed documentation and provenance audit
+
+The course provenance record now identifies the exact matching upstream and
+initial-import tree, retained MIT attribution, local package/version, frozen
+evaluation source, release tag and lockfile fingerprint. It distinguishes
+the inherited exemplar/reference runtime from twelve project-local estimator
+classes. No separately published course dependency was invented.
+
+Current assistance disclosures consistently describe help with coding and
+writing, clarity and consistency. The owner remains responsible for
+maintenance in VS Code/GitHub, reviewing the work and the final submission.
+Automated verification is distinguished from external human peer review.
+
+The final audit corrected stale final-test guidance, completed the thirteen-row
+API registry map and documented the published-asset consumer path. That path
+was exercised from an isolated v1.0.0 checkout: all assets and provenance
+verified, locked dependencies and the wheel installed, and live HTTP health,
+prediction, invalid-input and metrics checks passed with the exact published
+artifact. No dataset download, model fit or final scoring was needed. The
+temporary verification service was stopped afterward.
+
+Full local validation passed 782 tests with four known dependency/Windows
+warnings, repository-wide Ruff and both package builds. All 77 frozen source
+records and final evidence checksums remain unchanged. Historical commits,
+the v1.0.0 tag and published assets are preserved; the current main documentation
+is the owner's review starting point.

@@ -90,7 +90,10 @@ From the repository root:
 
 The breast cancer and Wine datasets are included with scikit-learn.
 
-Do not add `--include-test` when downloading Fashion-MNIST for development. Official test files remain reserved.
+Do not add `--include-test` when downloading Fashion-MNIST for development.
+The single frozen final audit is complete; ordinary development and notebook
+execution use the training files only. Read the [saved final report](../docs/final_evaluation_report.md)
+for held-out results rather than repeating final-test evaluation.
 
 ## Automated checks
 

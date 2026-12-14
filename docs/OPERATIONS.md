@@ -31,6 +31,9 @@ uv run dsm-project serve-product --active-pointer artifacts/active_product.json
 
 The reproduction trains on the frozen 850 development observations only. It
 reads the completed aggregate final receipt and never rescores final data.
+Training requires a new or empty output directory. To use an existing trusted
+bundle, skip training and activate that directory directly; use a fresh
+directory when creating another artifact.
 `/` is the browser form, `/health` reports readiness and artifact identity,
 `/model` exposes provenance/feature units, `/predict` accepts 1–100 named
 observations, and `/metrics` exposes aggregate operational counters.

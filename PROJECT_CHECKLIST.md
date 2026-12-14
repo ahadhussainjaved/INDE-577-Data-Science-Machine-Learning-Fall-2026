@@ -40,7 +40,7 @@
       exposition, a baseline or trusted comparison, diagnostics, and limits.
 - [x] Unit, property, differential, integration, API, and system tests cover
       relevant risks.
-- [x] Example and project notebooks restart and run from top to bottom.
+- [x] All eleven applied notebooks restart and run from top to bottom.
 - [x] CI passes from a clean clone.
 - [x] Model-selection evidence retains losing candidates and baselines.
 - [x] Final-test evidence is produced only after selection is frozen.
@@ -72,3 +72,10 @@ passed on `8516496`; the final documentation commit is checked again before merg
 The published release/workflow and
 [tracking issue](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/issues/37)
 record actual publication status. No human oral presentation is claimed.
+
+The subsequent documentation audit completed the scaffold provenance record,
+documented direct installation of the published bundle and isolated wheel,
+listed all thirteen registry entries and confirmed the eleven-report
+catalogue. Current full local verification passed 782 tests, Ruff and both
+package builds. The release-consumer check served the published artifact
+without raw data or fitting. See the [audit checkpoints](docs/RELEASE_PROGRESS.md).
