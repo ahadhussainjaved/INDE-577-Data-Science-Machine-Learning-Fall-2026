@@ -39,6 +39,11 @@ randomness. Handle missingness and scaling upstream.
 
 | Registry key | Class | Main fitted state |
 |---|---|---|
+| `batch_linear_regression` | `BatchLinearRegressor` | `coef_`, `intercept_`, `loss_history_` |
+| `concrete_linear_regression` | `ConcreteLinearRegressor` | `coef_`, `intercept_`, `loss_history_`, `n_iter_`, `converged_` |
+| `logistic_regression` | `BatchLogisticClassifier` | `classes_`, `coef_`, `intercept_`, `loss_history_`, `converged_` |
+| `neural_network` | `NumpyMLPClassifier` | `classes_`, `coefs_`, `intercepts_`, `loss_curve_`, `n_iter_` |
+| `knn` | `NumpyKNNClassifier` | `classes_`, `training_features_`, `training_targets_`, `n_neighbors_`, `metric_`, `weights_` |
 | `classification_tree` | `NumpyDecisionTreeClassifier` | `tree_`, `classes_`, `feature_importances_` |
 | `regression_tree` | `NumpyDecisionTreeRegressor` | `tree_`, `feature_importances_` |
 | `random_forest_classifier` | `NumpyRandomForestClassifier` | `estimators_`, `classes_`, `estimators_samples_`, `estimator_seeds_` |

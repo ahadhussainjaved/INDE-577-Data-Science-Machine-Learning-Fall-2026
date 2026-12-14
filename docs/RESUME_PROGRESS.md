@@ -1,5 +1,11 @@
 # Remaining algorithm progress
 
+This is a historical checkpoint from the algorithm work completed in PR #36.
+The final audit, operations checks and v1.0.0 release were completed afterward;
+see the [release and final-audit log](RELEASE_PROGRESS.md) for subsequent work.
+The pending actions and reserved-test wording below describe that earlier
+stage, not the current repository state.
+
 ## Scope and approval
 
 The owner approved completing the remaining required algorithms using datasets

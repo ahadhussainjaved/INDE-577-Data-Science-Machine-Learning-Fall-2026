@@ -7,10 +7,11 @@ repository, approves its scope, reviews the project and is responsible for the
 submission and subsequent maintenance. No additional human teammate or external
 human approval is claimed. We use we/our as the investigation's author voice.
 
-AI coding assistance contributed implementation, automated review, tests,
-documentation, Git operations and release preparation. Automated cross-checks
-are described as verification, not external human peer review. Attribution for
-the inherited course package remains in [package provenance](COURSE_PACKAGE_PROVENANCE.md).
+I used AI assistance for coding, debugging, and improving the writing, clarity, and
+consistency of the project documentation.
+
+Attribution for the inherited course scaffold remains in
+[package provenance](COURSE_PACKAGE_PROVENANCE.md).
 
 ## Common core and vertical investigations
 
@@ -24,8 +25,9 @@ Fashion-MNIST, diabetes, Wine and Mall investigations to their code and tests.
 The commit and PR history records integration rather than presenting the work
 as one unexplained final upload. Examples include [the KNN module](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/pull/35)
 and [remaining algorithm modules](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/pull/36).
-Final-evaluation and release work proceeds on `project/final-evaluation-release`,
-with its recovery state in [the release log](RELEASE_PROGRESS.md).
+Final evaluation and release were completed through [PR #38](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/pull/38).
+The notebook catalogue was corrected through PRs #39 and #40. Recovery and
+verification checkpoints remain in [the release log](RELEASE_PROGRESS.md).
 
 ## Consequential integration decisions
 

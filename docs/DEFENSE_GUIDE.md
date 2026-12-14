@@ -5,7 +5,8 @@
 An educational investigation workbench connects our NumPy algorithms, applied
 case studies, reproducible evidence and a traceable concrete-strength service.
 The root matrix maps every professor requirement to package/notebook/tests.
-We retain course scaffold attribution and disclose AI coding assistance.
+We retain course scaffold attribution. I used AI assistance for coding, debugging, and improving the writing, clarity, and
+consistency of the project documentation.
 
 ## Why these data and partitions?
 
