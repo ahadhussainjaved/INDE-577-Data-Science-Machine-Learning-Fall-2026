@@ -1,0 +1,41 @@
+[project]
+name = "Diabetes outcome classification with K-nearest neighbors"
+intended_user = "A reader investigating classification and missing-data handling"
+
+[dataset]
+adapter = "diabetes_csv"
+name = "Pima Indians Diabetes"
+source = "https://www.openml.org/api/v1/json/data/37"
+license = "Unverified for this CSV mirror; OpenML lists Public"
+path = "data/local/diabetes/diabetes.csv"
+observation_unit = "one recorded examination"
+identifier = "observation_id"
+feature_columns = [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age",
+]
+zero_as_missing_columns = [
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+]
+
+[tasks.classification]
+name = "classify the recorded diabetes outcome"
+target = "Outcome"
+positive_event = "diabetes_positive"
+metric = "balanced_accuracy"
+
+[split]
+random_state = 438
+test_fraction = 0.20
+validation_fraction = 0.20
+strategy = "stratified"
