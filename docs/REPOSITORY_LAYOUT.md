@@ -25,7 +25,7 @@ notebooks/
 ├── 00-guided-case-study-template.ipynb
 ├── 11-final-evaluation-and-product.ipynb
 ├── supervised/             # seven completed supervised investigations
-└── unsupervised/           # Wine PCA, combined Mall study, Modules 9 and 10
+└── unsupervised/           # Module 08 Wine PCA, 09 K-means, 10 DBSCAN
 ```
 
 ## Public imports
@@ -69,10 +69,11 @@ imports gain the requested organization without changing the finished study.
 
 ## Reports, guidance, and retained runtime
 
-The [notebook catalogue](../notebooks/README.md) links all completed
-investigations, including separate [Module 9: K-means](../notebooks/unsupervised/09-mall-kmeans-clustering.ipynb)
-and [Module 10: DBSCAN](../notebooks/unsupervised/10-mall-dbscan-clustering.ipynb).
-The [guided template](../notebooks/00-guided-case-study-template.ipynb) remains
+The [notebook catalogue](../notebooks/README.md) follows one continuous sequence:
+01–07 supervised, [08 PCA](../notebooks/unsupervised/08-wine-pca.ipynb),
+separate [Module 9: K-means](../notebooks/unsupervised/09-mall-kmeans-clustering.ipynb)
+and [Module 10: DBSCAN](../notebooks/unsupervised/10-mall-dbscan-clustering.ipynb),
+followed by Module 11 final evaluation. The [guided template](../notebooks/00-guided-case-study-template.ipynb) remains as 00
 for a future investigation; it is distinct from the completed reports.
 
 The unused inherited `examples/` notebook folder and

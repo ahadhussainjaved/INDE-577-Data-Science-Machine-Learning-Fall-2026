@@ -33,7 +33,7 @@ exploratory study. No claim of clinical or structural-safety suitability.
 5. Merge verified work, create the authorized final tag, monitor the release
    workflow, verify uploaded files/checksums and update the original folder.
 
-## Current state
+## v1.0.0 delivery checkpoints
 
 - New isolated checkout created; previous 691-test algorithm stage preserved.
 - Locked 1.0.0 environment and existing development data are prepared.
@@ -88,6 +88,27 @@ exploratory study. No claim of clinical or structural-safety suitability.
   the original VS Code folder. The GitHub release and issue #37 record this
   final delivery state rather than claiming publication from a local build.
 - Never recompute the final evaluation from an ordinary notebook or CI test.
+- Delivery completed: PR #38 merged at `fd80d79`, v1.0.0 was published, all
+  seven uploaded asset digests and source/model/evidence identities were
+  independently verified, and the original VS Code folder was synchronized.
+  The correction below concerns the subsequently reviewed notebook catalogue.
+
+## Catalogue correction after v1.0.0
+
+Review found that the current notebook list retained a duplicate combined
+Mall report and restarted PCA numbering at 01. The corrected catalogue uses
+01–07 supervised, 08 PCA, 09 K-means, 10 DBSCAN and 11 final evaluation, plus
+00 as the retained template. The combined report is removed after preserving
+its useful diagnostics in the separate modules. All navigation and packaging
+paths follow this catalogue. Empty leftover examples/fixture directories are
+also removed from the original VS Code folder. The v1.0.0 tag and its earlier
+catalogue remain an immutable historical snapshot; no evaluation is repeated.
+
+Validation: 79 notebook, catalogue and release-packaging checks passed from
+clean kernels, with one known Windows kernel warning. Ruff and all current
+documentation links passed. The 77 recorded source files and immutable final
+receipt remain unchanged. A catalogue test now requires the exact 00–11
+sequence and rejects the removed filenames and examples directory.
 
 ## Resuming after interruption
 

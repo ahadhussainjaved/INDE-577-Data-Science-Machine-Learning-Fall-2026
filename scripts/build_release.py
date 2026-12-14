@@ -57,8 +57,7 @@ NOTEBOOKS = (
     "supervised/05-diabetes-classification-tree.ipynb",
     "supervised/06-concrete-trees-and-forests.ipynb",
     "supervised/07-breast-cancer-adaboost.ipynb",
-    "unsupervised/01-wine-pca.ipynb",
-    "unsupervised/02-mall-customer-clustering.ipynb",
+    "unsupervised/08-wine-pca.ipynb",
     "unsupervised/09-mall-kmeans-clustering.ipynb",
     "unsupervised/10-mall-dbscan-clustering.ipynb",
 )

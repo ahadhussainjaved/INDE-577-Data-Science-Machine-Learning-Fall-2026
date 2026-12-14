@@ -6,7 +6,7 @@
 | Validated ingestion and splits | Checksummed access, constructed test fixtures, stratified/grouped boundaries |
 | Own algorithm package | All ten professor requirements; seven public families and evaluated implementation core |
 | Supervised investigations | Seven development notebooks with baselines, references, selection and failures |
-| Unsupervised investigations | Wine PCA, Mall comparison, standalone K-means Module 9 and DBSCAN Module 10 |
+| Unsupervised investigations | Module 8 Wine PCA, Module 9 Mall K-means and Module 10 Mall DBSCAN |
 | Frozen final evaluation | One completed audit at e2d84fb; receipt, diagnostics, report and final notebook |
 | Product and promotion | Versioned concrete artifact, strict passed gate, named-input API, browser and HTTP checks |
 | Operations | JSON logs, aggregate counters, alerts, corruption rejection and restart-based rollback |
