@@ -31,6 +31,7 @@ jobs:
           uv run python scripts/download_concrete.py
           uv run python scripts/download_fashion_mnist.py
           uv run python scripts/download_diabetes.py
+          uv run python scripts/download_mall_customers.py
           uv run pytest -q
 
       - name: Build distributable artifacts

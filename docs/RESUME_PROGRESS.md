@@ -41,8 +41,13 @@ partition remains reserved. Existing investigations must keep working.
   extreme scales; AdaBoost rejects underflowed voting weights, normalizes
   votes safely, and preserves distinct integer labels above 2**53.
 - Mall source CSV is pinned, checksum verified, and locally available.
-- Supervised and unsupervised experiment runners, results, case studies and
-  model cards are in progress. No final-test scoring has occurred.
+- Experiment implementations and runners are written; their focused tests
+  passed (16 supervised and 13 unsupervised). All 72 supervised candidate/fold
+  scores and the full exploratory parameter grid have been measured without
+  changing the frozen selection rules. No final-test scoring has occurred.
+- Wine/Mall case studies and their model card are drafted. Three supervised
+  case studies, final source-hash snapshots and clean-kernel checks remain in
+  progress. Global documentation and Mall CI acquisition are integrated.
 - AdaBoost uses binary discrete boosting with weighted CART stumps. Its
   exponential-loss objective, label mapping, tie policy, and stopping rules
   must be documented and verified against hand calculations and sklearn.
@@ -57,8 +62,8 @@ partition remains reserved. Existing investigations must keep working.
 
 ## Remaining evidence
 
-Next: complete `experiments/tree_ensembles.py` and `experiments/structure.py`
-with their tests, run the frozen development protocols, then complete the new
-case studies and model cards. Parent integration also needs global coverage
-documentation, Mall CI download, full tests/builds, and PR/CI verification.
+Next: finish the five new case studies and both model cards; verify all
+recorded source hashes after the final numerical robustness changes. Run the
+complete test suite and package builds, check documentation links, then finish
+PR/CI verification. Both experiment modules and runners now exist.
 The original D: folder remains on reviewed main until verified changes merge.

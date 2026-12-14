@@ -50,6 +50,9 @@ jobs:
       - name: Download verified diabetes dataset
         run: uv run python scripts/download_diabetes.py
 
+      - name: Download verified Mall Customers dataset
+        run: uv run python scripts/download_mall_customers.py
+
       - name: Build package
         run: uv build
 

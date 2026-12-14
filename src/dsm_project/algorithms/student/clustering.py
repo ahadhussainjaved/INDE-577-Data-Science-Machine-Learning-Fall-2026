@@ -38,6 +38,10 @@ def _squared_distances(
         distances = np.einsum("ijk,ijk->ij", difference, difference)
     if not np.isfinite(distances).all():
         raise FloatingPointError("Squared distances exceeded floating-point range")
+    if np.any((distances == 0) & np.any(difference != 0, axis=2)):
+        raise FloatingPointError(
+            "Nonzero squared distances underflowed; rescale the input features"
+        )
     return distances
 
 
@@ -81,6 +85,9 @@ class NumpyKMeans(ClusterMixin, TransformerMixin, BaseEstimator):
     distance ties select the lowest center index; restart inertia ties retain
     the first run. This is a local optimizer, not a global-optimum guarantee.
     Input scaling is the caller's responsibility.
+    Nonzero distances whose squared objective underflows to zero are rejected;
+    rescale such inputs before fitting instead of treating distinct points as
+    exact duplicates.
     """
 
     def __init__(

@@ -155,6 +155,13 @@ def test_unfitted_and_mismatched_kmeans_queries_raise() -> None:
         model.transform([[1, 2]])
 
 
+def test_kmeans_rejects_nonzero_squared_distance_underflow() -> None:
+    model = NumpyKMeans(n_clusters=1, random_state=438)
+    with pytest.raises(FloatingPointError, match="underflowed; rescale"):
+        model.fit([[0.0], [1e-200]])
+    assert not hasattr(model, "labels_")
+
+
 @pytest.mark.parametrize("factory", [NumpyDBSCAN, NumpyKMeans])
 def test_unrepresentable_distances_raise_instead_of_fitting_invalid_state(
     factory: type,
