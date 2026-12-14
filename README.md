@@ -156,6 +156,6 @@ Version 1.0.0 is published only after the source, evidence, wheel, artifact and 
 
 ## Ownership and contribution
 
-The repository owner is [@ahadhussainjaved](https://github.com/ahadhussainjaved). I used AI assistance for coding, debugging, and improving the writing, clarity, and consistency of the project documentation. [Ownership](docs/TEAM_OWNERSHIP.md) records this assistance and preserves the inherited course scaffold attribution. [The release issue](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/issues/37), branches, PRs, recovery checkpoints and CI record the work.
+The repository owner is [@ahadhussainjaved](https://github.com/ahadhussainjaved). AI was used for coding assistance, debugging, and improving the writing, clarity, and consistency of the project documentation. [Ownership](docs/TEAM_OWNERSHIP.md) records this assistance and preserves the inherited course scaffold attribution. [The release issue](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/issues/37), branches, PRs, recovery checkpoints and CI record the work.
 
 The original Wine reference commands `verify`, `train-example` and `serve` remain labeled reference/compatibility utilities. Canonical product commands are `train-product` and `serve-product`; Docker serves the concrete workbench. Follow [CONTRIBUTING.md](CONTRIBUTING.md), [security guidance](SECURITY.md), the [assignment](ASSIGNMENT.md) and the [release recovery log](docs/RELEASE_PROGRESS.md).
