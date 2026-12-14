@@ -79,8 +79,14 @@ exploratory study. No claim of clinical or structural-safety suitability.
   an older base-image installer without the pinned Python release. The image
   now uses the official Python 3.12.14 base and the same pinned uv version as CI;
   it uses the supplied interpreter rather than a separate download catalogue.
-- Remaining: passing clean-clone/container CI, final tag and release publication,
-  uploaded-asset verification, original-folder sync.
+- Both clean-clone quality and container system checks passed on `8516496`.
+  Linux quality executed all 789 tests (three known warnings), built both
+  packages, ran the legacy smoke path and six-event product incident exercise.
+- The project checklist is complete with repository evidence. Final publication
+  remains a separate observed step: merge PR #38 after its final doc check,
+  tag v1.0.0, verify the tag workflow and uploaded seven assets, then synchronize
+  the original VS Code folder. The GitHub release and issue #37 record this
+  final delivery state rather than claiming publication from a local build.
 - Never recompute the final evaluation from an ordinary notebook or CI test.
 
 ## Resuming after interruption

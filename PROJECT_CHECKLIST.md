@@ -41,11 +41,11 @@
 - [x] Unit, property, differential, integration, API, and system tests cover
       relevant risks.
 - [x] Example and project notebooks restart and run from top to bottom.
-- [ ] CI passes from a clean clone.
+- [x] CI passes from a clean clone.
 - [x] Model-selection evidence retains losing candidates and baselines.
 - [x] Final-test evidence is produced only after selection is frozen.
 - [x] Limitations, responsible use, rollback, and incident response are written.
-- [ ] The final release identifies source, data, configuration, and model versions.
+- [x] The final release identifies source, data, configuration, and model versions.
 
 ## Algorithm-module audit
 
@@ -63,7 +63,10 @@ were committed. See [final evidence](docs/final_evaluation_report.md),
 Exact mirror licensing/sampling limits remain disclosed rather than invented;
 raw data and clinical artifacts are excluded from named release assets.
 
-The last two release gates above are confirmed after complete current test/CI
-and final candidate verification. The published release/workflow and
+The final candidate's seven assets passed independent source/data/config/model
+identity, installed-wheel and exact-artifact operations verification. Both
+clean-clone quality (789 tests, three known warnings) and container API checks
+passed on `8516496`; the final documentation commit is checked again before merge.
+The published release/workflow and
 [tracking issue](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/issues/37)
 record actual publication status. No human oral presentation is claimed.
