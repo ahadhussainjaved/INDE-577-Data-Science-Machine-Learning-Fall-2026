@@ -6,6 +6,8 @@ How well can our K-nearest-neighbors classifier distinguish recorded diabetes ou
 
 This is an educational investigation, not a clinical diagnostic system.
 
+Related records: our [KNN model card](DIABETES_MODEL_CARD.md), [predeclared development protocol and results](DIABETES_DEVELOPMENT.md), and [case-study notebook](../notebooks/supervised/04-diabetes-knn.ipynb).
+
 ## Provenance and access
 
 - **Original data owner:** National Institute of Diabetes and Digestive and Kidney Diseases.
@@ -89,7 +91,7 @@ We use `split_stratified_dataset` from `src/dsm_project/data/stratified_splittin
 | Partition | Observations | Purpose |
 |---|---:|---|
 | Training | 460 | Fit preprocessing and models; support training-fold cross-validation |
-| Validation | 154 | Compare development candidates and analyze errors |
+| Validation | 154 | Audit the selected model and baselines; analyze errors |
 | Reserved final test | 154 | Evaluate the frozen procedure after development |
 
 The requested proportions are 60% training, 20% validation, and 20% final test. Integer rounding produces the counts above.
@@ -147,7 +149,7 @@ An entirely missing validation feature can use its previously learned training m
 
 Thirty-two automated tests use constructed data to verify zero handling, hand-calculated statistics, unchanged inputs, frozen training statistics, cloning, fitted-state checks, invalid inputs, and separate fitting within cross-validation folds.
 
-The reserved final-test features have not been transformed. Our KNN classifier has not yet been fitted on the diabetes training partition.
+The reserved final-test features have not been transformed. All learned preprocessing remains inside the complete pipeline used for training-fold selection and development fitting.
 
 ## Verified KNN implementation
 
@@ -182,21 +184,29 @@ All 73 focused tests pass. Reference comparisons use constructed data with
 matching neighbor counts, distance metrics, and voting rules. Deliberate ties
 are verified independently using hand-calculated examples.
 
-Our classifier has not yet been fitted on the diabetes training partition.
-Dataset-based model selection, comparative evaluation, and the notebook
-remain pending.
+Dataset-based model selection and comparative evaluation follow the fixed
+[development record](DIABETES_DEVELOPMENT.md). Constructed-data correctness
+tests are separate from evidence about predictive performance on this dataset.
 
 ## Evaluation plan
 
-Use the verified training, validation, and reserved final-test partitions.
+Use the verified training, validation, and reserved final-test partitions. Reserved final-test features remain untransformed and unscored throughout development.
 
 Compare our implementation with a training-prior baseline and a trusted KNN implementation using compatible distances, voting, and neighbor settings.
 
-Use balanced accuracy as the primary classification metric. Also report class-specific recall, precision, confusion counts, and appropriate probability metrics.
+Use balanced accuracy as the primary classification metric. Also report accuracy, positive and negative recall, positive precision, confusion counts, ROC AUC, average precision, log loss, Brier score, and fitting/prediction time.
 
-Select neighbor settings using development evidence without inspecting final-test performance.
+Select from 16 predeclared candidates using five stratified folds within the 460 training observations, shuffled with seed 440. The candidate grid combines k = 3, 7, 15, or 31; Euclidean or Manhattan distance; and uniform or inverse-distance voting.
+
+Maximize unrounded mean fold balanced accuracy. Exact ties prefer larger k, then uniform voting, then Euclidean distance. Retain every candidate and fold score, and do not revise the grid after inspecting validation.
 
 Fit the complete preprocessing and classifier pipeline separately within each training fold.
+
+Refit the selected pipeline on all training observations before the validation comparison. Use the estimator's `predict` method to preserve its negative-class tie convention. Evaluate the matching trusted KNN and training-prior baseline on the same validation observations.
+
+Report individual 95% Wilson intervals for appropriate validation success counts, conditional on the fitted classifier and independent-binomial assumptions. The intervals exclude training and selection uncertainty. Patient-level independence is unavailable.
+
+Audit the predeclared age slices 21–39, 40–59, and 60+ years, and raw missing-measurement counts 0, 1, and 2+. Report class support and errors, with caution for small or single-class slices.
 
 ## Limitations
 
@@ -220,6 +230,10 @@ The training, validation, and reserved final-test partitions are verified. Four 
 
 Training-only preprocessing is implemented and verified. All 32 preprocessing tests pass.
 
-Our NumPy KNN classifier is implemented, registered as `knn`, and verified on constructed data. Dataset-based model selection, comparative evaluation, and the notebook remain pending.
+Our NumPy KNN classifier is implemented, registered as `knn`, and verified on constructed data. The predeclared development procedure retained all 16 candidates and 80 training-fold scores, selecting 15 Euclidean neighbors with inverse-distance voting. The selected KNN, training-prior baseline, and matched trusted reference have been audited on the 154 validation observations.
+
+The [model card](DIABETES_MODEL_CARD.md) and [development record](DIABETES_DEVELOPMENT.md) report the results, uncertainty, and failures. KNN improves balanced accuracy and Brier score over the prior baseline, but its log loss is worse. This mixed evidence does not establish clinical usefulness or reliable patient risk probabilities.
+
+All 37 constructed-data development-evaluator and report-writer tests passed before the recorded real-data audit. The retained run identifies its source revision, configuration, data checksum, candidate results, and training-fold preprocessing statistics.
 
 The reserved final-test features have not been transformed or used for scoring. Formal license verification for the exact mirrored CSV remains open.
