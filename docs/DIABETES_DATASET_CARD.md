@@ -8,6 +8,12 @@ This is an educational investigation, not a clinical diagnostic system.
 
 Related records: our [KNN model card](DIABETES_MODEL_CARD.md), [predeclared development protocol and results](DIABETES_DEVELOPMENT.md), and [case-study notebook](../notebooks/supervised/04-diabetes-knn.ipynb).
 
+## Scope and completed final audit
+
+This card preserves the KNN dataset inspection, preprocessing checks, and development design. The case-study notebook still reproduces training-only selection and validation evidence without transforming or scoring final-test features. Final-test reservation statements in the linked development record describe that historical stage.
+
+The later [completed final report](final_evaluation_report.md) records the frozen KNN and CART assessment. Each final pipeline was refitted on the 614 former training-plus-validation observations, with preprocessing learned from that development union, then assessed once on the 154 final-test observations. The [final notebook](../notebooks/11-final-evaluation-and-product.ipynb) verifies saved aggregate evidence without reopening source observations or refitting/rescoring the final set. That examined holdout cannot serve as unseen evidence for new choices.
+
 ## Provenance and access
 
 - **Original data owner:** National Institute of Diabetes and Digestive and Kidney Diseases.
@@ -92,7 +98,7 @@ We use `split_stratified_dataset` from `src/dsm_project/data/stratified_splittin
 |---|---:|---|
 | Training | 460 | Fit preprocessing and models; support training-fold cross-validation |
 | Validation | 154 | Audit the selected model and baselines; analyze errors |
-| Reserved final test | 154 | Evaluate the frozen procedure after development |
+| Reserved final test | 154 | Reserved during development; later assessed in the separate final audit |
 
 The requested proportions are 60% training, 20% validation, and 20% final test. Integer rounding produces the counts above.
 
@@ -104,7 +110,7 @@ These are row-level partitions. Without patient identifiers, we cannot establish
 
 Four diabetes-specific integration tests verify coverage, class balance, reproducibility, positional indexing, unchanged measurements, and independence of partition membership from feature values. Together with the ten existing shared splitter tests, all 14 focused tests pass.
 
-Final-test performance remains unevaluated.
+Final-test performance was unevaluated at this development-partition verification stage. It was later assessed in the completed final audit linked above.
 
 ## Verified preprocessing
 
@@ -149,7 +155,7 @@ An entirely missing validation feature can use its previously learned training m
 
 Thirty-two automated tests use constructed data to verify zero handling, hand-calculated statistics, unchanged inputs, frozen training statistics, cloning, fitted-state checks, invalid inputs, and separate fitting within cross-validation folds.
 
-The reserved final-test features have not been transformed. All learned preprocessing remains inside the complete pipeline used for training-fold selection and development fitting.
+At this recorded development stage, reserved final-test features had not been transformed. The case-study notebook retains that boundary. All learned preprocessing remains inside the complete pipeline used for training-fold selection and development fitting; the later final audit separately refitted preprocessing on the full development union.
 
 ## Verified KNN implementation
 
@@ -188,9 +194,9 @@ Dataset-based model selection and comparative evaluation follow the fixed
 [development record](DIABETES_DEVELOPMENT.md). Constructed-data correctness
 tests are separate from evidence about predictive performance on this dataset.
 
-## Evaluation plan
+## Recorded development evaluation plan
 
-Use the verified training, validation, and reserved final-test partitions. Reserved final-test features remain untransformed and unscored throughout development.
+The following plan governed the recorded development investigation, which is complete. It uses the verified training, validation, and reserved final-test partitions. Reserved final-test features remained untransformed and unscored throughout that stage and remain outside the case-study notebook's reproduction.
 
 Compare our implementation with a training-prior baseline and a trusted KNN implementation using compatible distances, voting, and neighbor settings.
 
@@ -218,7 +224,7 @@ Class imbalance, restricted population coverage, and unavailable patient identif
 
 Our results must not be used to diagnose patients or make treatment decisions.
 
-## Current status
+## Recorded development status and present boundary
 
 The original CSV is downloaded from a pinned revision, checksum-verified, and structurally inspected.
 
@@ -236,4 +242,4 @@ The [model card](DIABETES_MODEL_CARD.md) and [development record](DIABETES_DEVEL
 
 All 37 constructed-data development-evaluator and report-writer tests passed before the recorded real-data audit. The retained run identifies its source revision, configuration, data checksum, candidate results, and training-fold preprocessing statistics.
 
-The reserved final-test features have not been transformed or used for scoring. Formal license verification for the exact mirrored CSV remains open.
+At the recorded development stage, reserved final-test features had not been transformed or used for scoring. The later final audit is complete, while running the case-study notebook still reproduces development evidence only. Formal license verification for the exact mirrored CSV remains open.

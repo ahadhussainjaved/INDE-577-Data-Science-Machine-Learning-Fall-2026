@@ -50,7 +50,7 @@ The original model cards and CV tables are deliberately unchanged **historical d
 
 ## Required algorithm coverage
 
-Every implementation lives under `src/`; notebooks import package code. Public family imports follow the professor's layout. Their internal evaluated implementations retain the original import paths for artifacts and audit recoverability.
+Every implementation lives under `src/`; notebooks use package code. The seven algorithm-family folders provide the public imports shown below. They expose the existing tested classes, preserving the module paths used by saved models and the completed evaluation.
 
 | Requirement | Public package | Applied notebook | Verification |
 |---|---|---|---|
@@ -61,9 +61,9 @@ Every implementation lives under `src/`; notebooks import package code. Public f
 | 5. Classification and regression trees | [trees](src/dsm_project/trees/__init__.py) | [Diabetes tree](notebooks/supervised/05-diabetes-classification-tree.ipynb), [concrete tree](notebooks/supervised/06-concrete-trees-and-forests.ipynb) | [Correctness](tests/test_student_trees.py), [reference](tests/test_tree_reference.py) |
 | 6. Random forests | [ensembles](src/dsm_project/ensembles/__init__.py) | [Concrete forest](notebooks/supervised/06-concrete-trees-and-forests.ipynb) | [Correctness](tests/test_student_random_forest.py), [reference](tests/test_random_forest_reference.py) |
 | 7. Additional ensemble: AdaBoost | [ensembles](src/dsm_project/ensembles/__init__.py) | [Breast-cancer AdaBoost](notebooks/supervised/07-breast-cancer-adaboost.ipynb) | [Weighted updates and reference](tests/test_student_adaboost.py) |
-| 8. PCA | [decomposition](src/dsm_project/decomposition/__init__.py) | [Module 8: Wine PCA](notebooks/unsupervised/08-wine-pca.ipynb) | [Correctness](tests/test_student_pca.py), [reference](tests/test_pca_reference.py) |
-| 9. K-means | [clustering](src/dsm_project/clustering/__init__.py) | [Module 9: Mall K-means](notebooks/unsupervised/09-mall-kmeans-clustering.ipynb) | [Correctness](tests/test_student_clustering.py), [reference](tests/test_clustering_reference.py) |
-| 10. DBSCAN | [clustering](src/dsm_project/clustering/__init__.py) | [Module 10: Mall DBSCAN](notebooks/unsupervised/10-mall-dbscan-clustering.ipynb) | [Correctness](tests/test_student_clustering.py), [reference](tests/test_clustering_reference.py) |
+| 8. PCA | [decomposition](src/dsm_project/decomposition/__init__.py) | [Wine PCA](notebooks/unsupervised/08-wine-pca.ipynb) | [Correctness](tests/test_student_pca.py), [reference](tests/test_pca_reference.py) |
+| 9. K-means | [clustering](src/dsm_project/clustering/__init__.py) | [Mall K-means](notebooks/unsupervised/09-mall-kmeans-clustering.ipynb) | [Correctness](tests/test_student_clustering.py), [reference](tests/test_clustering_reference.py) |
+| 10. DBSCAN | [clustering](src/dsm_project/clustering/__init__.py) | [Mall DBSCAN](notebooks/unsupervised/10-mall-dbscan-clustering.ipynb) | [Correctness](tests/test_student_clustering.py), [reference](tests/test_clustering_reference.py) |
 
 The clustering investigations are separate Modules 9 and 10; there is no duplicate combined notebook. The [final evaluation/product notebook](notebooks/11-final-evaluation-and-product.ipynb) is Module 11 and reads saved evidence rather than reopening final data. SVM is optional scope and does not replace AdaBoost.
 
@@ -87,10 +87,11 @@ project/
 │   ├── algorithms/          # Frozen implementation core and registry
 │   ├── data/                # Validated data and partition contracts
 │   ├── experiments/         # Reusable development/final procedures
+│   ├── evaluation/          # Comparison tables and uncertainty intervals
 │   ├── artifacts/           # Integrity-checked model bundles
 │   ├── service/             # API and browser client
 │   ├── monitoring/          # Structured logs, alerts and activation
-│   └── resources/           # Wheel-safe frozen settings
+│   └── resources/           # Packaged frozen settings
 ├── notebooks/
 │   ├── supervised/
 │   ├── unsupervised/
@@ -125,7 +126,7 @@ Downloaded data stay in ignored `data/local/`. Formal terms for the exact diabet
 
 Select the `.venv` environment or **DSM Project** kernel, restart it, and run a notebook in order. Paths work from the repository root or the notebook folder. All committed notebook outputs are cleared. Keep the named final receipt intact; the final runner refuses an existing run or published receipt. Ordinary CI/notebooks never call it or download official Fashion test files.
 
-Wine and Mall are explicitly complete-table exploratory analyses, not held-out prediction estimates. K-means uses income/spending score; the source DBSCAN study adds age. Their primary silhouettes cannot rank algorithms in different geometries. DBSCAN's highest silhouette discards 57% of records as noise; all settings, including all-noise failure, are retained. DBSCAN has no invented out-of-sample prediction rule.
+Wine and Mall are exploratory analyses of all supplied records: 178 Wine observations and 200 Mall records. Their reconstruction and clustering scores describe those tables rather than prediction performance on held-out observations. K-means uses income and spending score; DBSCAN adds age, so their primary silhouette scores measure different feature spaces and cannot directly rank the algorithms. The highest recorded DBSCAN silhouette is calculated on 86 clustered records; the other 114 records (57%) are labeled as noise and excluded from that score. All parameter settings are retained, including the all-noise result with undefined silhouette. Our DBSCAN provides batch `fit_predict`; new observations require a new density analysis.
 
 ## Package and verification
 
@@ -148,14 +149,14 @@ CI rebuilds the approved development-only artifact, runs tests and clean-kernel 
 
 ## Operations and release
 
-Read [operations and the incident exercise](docs/OPERATIONS.md), [browser verification](docs/browser_verification.json), [release installation/verification](docs/RELEASE.md), and [the professor checklist](PROJECT_CHECKLIST.md).
+Read [operations and the incident exercise](docs/OPERATIONS.md), [browser verification](docs/browser_verification.json), [release installation/verification](docs/RELEASE.md), and [the project checklist](PROJECT_CHECKLIST.md).
 
-The API validates named numerical batches and exposes readiness, model identity and cumulative metrics. Logs exclude input records and exception text. Activation and rollback validate a trusted artifact and pinned manifest before atomically updating the startup pointer; a restart loads the chosen artifact. A controlled exercise verified invalid requests, injected inference failure, corrupt-candidate rejection, pointer preservation, recovery and aggregate input-shift detection. These are local exercise observations, not production uptime claims.
+The API validates the eight named numerical measurements in batches of 1–100 observations. It exposes readiness, loaded-model identity and request metrics accumulated since startup. Structured request logs record status and timing without input records or handled exception messages. Activation and rollback verify a trusted model bundle and its saved manifest before replacing the startup-pointer file in one step. Restarting with `uv run dsm-project serve-product --active-pointer artifacts/active_product.json` loads the selected bundle; `--artifact` continues to select an explicitly named directory. A controlled local exercise checked invalid requests, an injected inference failure, rejection of a corrupted candidate, preservation of the active selection, recovery and an aggregate input-shift signal.
 
-Version 1.0.0 is published only after the source, evidence, wheel, artifact and operations checks pass. The [GitHub release](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/releases/tag/v1.0.0) carries source/wheel, the concrete bundle, aggregate evidence, artifact-bound operations evidence, `RELEASE_MANIFEST.json` and `SHA256SUMS`. Model loading assumes trusted provenance; checksums alone do not authenticate an unknown pickle.
+Version 1.0.0 was published after the source, evidence, wheel, artifact and operations checks passed. The [GitHub release](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/releases/tag/v1.0.0) carries source/wheel, the concrete bundle, aggregate evidence, artifact-bound operations evidence, `RELEASE_MANIFEST.json` and `SHA256SUMS`. Load model bundles from a trusted project release or local build. Checksums verify expected bytes; pickle/joblib loading also requires a trusted source because it can execute Python code.
 
 ## Ownership and contribution
 
 The repository owner is [@ahadhussainjaved](https://github.com/ahadhussainjaved). AI was used for coding assistance, debugging, and improving the writing, clarity, and consistency of the project documentation. [Ownership](docs/TEAM_OWNERSHIP.md) records this assistance and preserves the inherited course scaffold attribution. [The release issue](https://github.com/ahadhussainjaved/Data-Science-Machine-Learning-Fall-2026/issues/37), branches, PRs, recovery checkpoints and CI record the work.
 
-The original Wine reference commands `verify`, `train-example` and `serve` remain labeled reference/compatibility utilities. Canonical product commands are `train-product` and `serve-product`; Docker serves the concrete workbench. Follow [CONTRIBUTING.md](CONTRIBUTING.md), [security guidance](SECURITY.md), the [assignment](ASSIGNMENT.md) and the [release recovery log](docs/RELEASE_PROGRESS.md).
+The original Wine reference commands `verify`, `train-example` and `serve` remain labeled reference/compatibility utilities. Canonical product commands are `train-product` and `serve-product`; Docker serves the concrete workbench. Follow [CONTRIBUTING.md](CONTRIBUTING.md), [security guidance](SECURITY.md), the [supplied course requirements](docs/COURSE_REQUIREMENTS.md), [project guidance](ASSIGNMENT.md) and the [release recovery log](docs/RELEASE_PROGRESS.md).

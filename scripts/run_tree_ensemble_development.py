@@ -184,7 +184,10 @@ def run_suite(output: Path, root: Path = ROOT) -> dict[str, Any]:
         json.dumps(metadata, default=_json_value, indent=2, allow_nan=False) + "\n",
         encoding="utf-8",
     )
-    print("All supervised final-test partitions remain unevaluated.")
+    print(
+        "This development run does not transform or score final-test observations. "
+        "The completed final audit is recorded in docs/final_evaluation_report.md."
+    )
     return metadata
 
 

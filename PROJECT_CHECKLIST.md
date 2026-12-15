@@ -1,6 +1,11 @@
 # Project checklist
 
-## Required replacements
+This audit covers the individual workbench and its chosen concrete service and
+release deliverables. The [course requirements](docs/COURSE_REQUIREMENTS.md)
+separately record the professor's 100-point rubric, permitted self-review and
+repository-link submission. There is no oral defense or required presentation.
+
+## Project scope and ownership
 
 - [x] Use the product identity in the title and description.
 - [x] Identify intended users, supported decisions, and prohibited uses.
@@ -8,9 +13,10 @@
 - [x] Replace the example dataset configuration with project data adapters.
 - [x] Define at least one regression, one classification, and one unsupervised
       or representation-learning task when the domain supports them.
-- [x] Explain every algorithm exclusion or incompatibility.
+- [x] Explain dataset/method incompatibilities while covering every required
+      course algorithm in a suitable notebook.
 - [x] Define leakage-resistant development and final-evaluation boundaries.
-- [x] Record individual and shared team ownership.
+- [x] Record the individual owner's responsibilities, assistance and self-review.
 
 ## Required implementation
 
@@ -20,9 +26,9 @@
       reference implementation, or both; agreement is tested, not assumed.
 - [x] Reusable data, feature, experiment, evaluation, and service code is in
       `src/dsm_project/`.
-- [x] Every applicable course algorithm runs through a documented interface.
+- [x] Every required course algorithm runs through a documented interface.
 - [x] Trusted-library references are visibly distinguished from student code
-      in source, results, notebooks, and the final presentation.
+      in source, results, notebooks, and submission documentation.
 - [x] Training emits a versioned artifact with configuration and provenance.
 - [x] The API validates inputs and reports model identity.
 - [x] The user-facing interface answers a defined user need.
@@ -31,11 +37,11 @@
 ## Required evidence
 
 - [x] Every project notebook tells one coherent, self-contained story about an
-      algorithm or justified mixture of algorithms on the chosen data.
+      algorithm or justified mixture of algorithms on its identified dataset.
 - [x] Every applied notebook supplies domain-specific reasoning, code,
       evidence, and conclusions.
 - [x] Student notebooks under `notebooks/` follow the case-study standard and
-      call reusable project-package code on the configured dataset.
+      call reusable project-package algorithms with documented data loading.
 - [x] Each method report includes purposeful exploration, mathematical
       exposition, a baseline or trusted comparison, diagnostics, and limits.
 - [x] Unit, property, differential, integration, API, and system tests cover

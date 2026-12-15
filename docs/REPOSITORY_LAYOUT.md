@@ -18,6 +18,7 @@ src/dsm_project/
 ├── experiments/            # reusable evaluations and frozen final procedure
 ├── evaluation/             # metrics and uncertainty
 ├── artifacts/              # integrity-checked persistence
+├── resources/              # packaged frozen final-evaluation settings
 ├── service/                # API and browser client
 └── monitoring/             # logging, activation, rollback, and alerts
 

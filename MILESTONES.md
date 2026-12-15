@@ -1,5 +1,9 @@
 # Project milestones and evidence
 
+These milestones track the chosen educational workbench and concrete service.
+The [course requirements](docs/COURSE_REQUIREMENTS.md) distinguish the graded
+rubric from the project's additional operations and release deliverables.
+
 | Milestone | Evidence |
 |---|---|
 | Scope, owner and data | Product contract, six dataset source records, ownership and scope ADR |
@@ -18,6 +22,8 @@ not inferred from a local build. [The release log](docs/RELEASE_PROGRESS.md)
 records checkpoints and recovery instructions. A completed final audit is not
 repeated during CI or notebook execution.
 
-The owner can use [the defense guide](docs/DEFENSE_GUIDE.md) for the course
-presentation. It is preparation material, not a claim that an oral defense or
-external human review has already occurred.
+The professor requires the GitHub repository link and explicitly states that
+there is no oral defense. The owner may use the
+[optional self-review guide](docs/DEFENSE_GUIDE.md) to inspect the repository.
+A presentation is not required; single-author self-review is explicitly
+permitted by the course requirements.

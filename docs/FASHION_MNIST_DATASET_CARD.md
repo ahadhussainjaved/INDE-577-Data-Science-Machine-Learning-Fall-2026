@@ -4,7 +4,13 @@
 
 How well can our multilayer neural network classify small grayscale clothing images into ten product categories?
 
-We will investigate classification performance, class-specific confusion, optimization, and sensitivity to random initialization.
+The original development plan was to investigate classification performance, class-specific confusion, optimization, and sensitivity to random initialization. The recorded experiments do not establish robustness across initialization seeds.
+
+## Scope and completed final audit
+
+This card preserves the training-file inspection and development design. The [teaching notebook](../notebooks/supervised/03-fashion-mnist-neural-network.ipynb) still loads only official training files and reproduces training/validation experiments.
+
+The official test files were later downloaded, checksum-verified, and used in one completed frozen audit. The final pipelines were refitted on all 60,000 official training images and assessed on the 10,000 official test images. The [completed final report](final_evaluation_report.md) records those results and limitations; the [final notebook](../notebooks/11-final-evaluation-and-product.ipynb) verifies saved aggregate evidence without reopening source images or refitting/rescoring the final set. The examined official test set cannot serve as unseen evidence for new choices.
 
 ## Source and access
 
@@ -52,38 +58,38 @@ The prediction task is multiclass classification. The numerical labels identify 
 - Image and label headers have the expected format.
 - Image and label counts agree.
 
-Flattening an image will produce 784 numerical input features. We will preserve the image shape for visualization.
+Flattening an image produces 784 numerical input features. The loader preserves the image shape for visualization.
 
 ## File identity
 
 Our downloader checks compressed files against the upstream published MD5 values.
 
-| File | Published MD5 | Current access |
+| File | Published MD5 | Access record |
 |---|---|---|
 | `train-images-idx3-ubyte.gz` | `8d4fb7e6c68d591d4c3dfef9ec88bf0d` | Downloaded and verified |
 | `train-labels-idx1-ubyte.gz` | `25c81989df183df01b3e8a0aad5dffbe` | Downloaded and verified |
-| `t10k-images-idx3-ubyte.gz` | `bef4ecab320f06d8554ea6380940ec79` | Reserved; not loaded |
-| `t10k-labels-idx1-ubyte.gz` | `bb300cfdad3c16e7a12a480ee83cd310` | Reserved; not loaded |
+| `t10k-images-idx3-ubyte.gz` | `bef4ecab320f06d8554ea6380940ec79` | Reserved during development; later verified and used in the completed final audit |
+| `t10k-labels-idx1-ubyte.gz` | `bb300cfdad3c16e7a12a480ee83cd310` | Reserved during development; later verified and used in the completed final audit |
 
-The official dataset provides 60,000 training and 10,000 test observations. We have inspected only the training files.
+The official dataset provides 60,000 training and 10,000 test observations. Only training files had been inspected at the recorded development stage; the later official-test access belongs to the separate completed audit.
 
-## Preprocessing plan
+## Development preprocessing
 
-We will flatten images into a consistent pixel order and divide pixel values by 255.
+We flatten images into a consistent pixel order and divide pixel values by 255.
 
 Division by 255 is a fixed transformation based on the known encoding range. It does not estimate statistics from validation or test observations.
 
 Any additional learned preprocessing must be fitted on training observations only.
 
-## Evaluation boundaries
+## Recorded development evaluation boundaries
 
-We will create reproducible stratified training and validation partitions from the official training set.
+The development design creates reproducible stratified training and validation partitions from the official training set.
 
-The official test set remains reserved until architecture, training settings, and evaluation procedures are frozen.
+The official test set remained reserved during development until architecture, training settings, and evaluation procedures were frozen. It was later used in the single completed final audit described above.
 
 Any computational subset must be selected reproducibly and documented separately from a full-data experiment.
 
-We will compare our network with a simple baseline and examine accuracy, class-specific metrics, confusion patterns, and uncertainty.
+The development plan called for comparing our network with a simple baseline and examining accuracy, class-specific metrics, confusion patterns, and uncertainty. The recorded development evidence is linked below.
 
 ## Limitations
 
@@ -95,7 +101,7 @@ Different categories can have similar visual appearances. Balanced labels do not
 
 Image counts and labels do not establish independence between product images.
 
-## Current status
+## Implementation and recorded development status
 
 Our training files are downloaded, checksum-verified, and structurally inspected.
 
@@ -114,7 +120,7 @@ Twenty-one tests using constructed files verify decoding, alignment,
 pixel order, scaling, partition selection, and invalid-input handling.
 They do not require the original dataset or open the official test set.
 
-Our development partitions are implemented and tested. Our neural-network implementation is available and tested. Our development evaluation is implemented and tested. Our teaching notebook documents mathematics, validation results, category-specific failures, and uncertainty. Final-test evaluation remains reserved.
+Our development partitions, neural-network implementation, and development evaluation are implemented and tested. Our teaching notebook documents mathematics, validation results, category-specific failures, and uncertainty. It remains a training-file-only reproduction of the development procedure; the separate final audit is complete.
 
 ## Package interfaces
 
@@ -122,6 +128,7 @@ Our development partitions are implemented and tested. Our neural-network implem
 - Loading function: `load_fashion_mnist`.
 - Fixed preprocessing: `flatten_and_scale`.
 - Tests: `tests/test_fashion_mnist_data.py`.
+
 ## Verified development partitions
 
 We split only the official training partition, using stratification,
@@ -135,7 +142,7 @@ validation fraction 0.20, and random seed 438.
 Every official training observation appears exactly once across these
 partitions. No observation positions overlap.
 
-The official test files were not loaded or included in this split.
+The official test files were not loaded or included in this development split, and they are not loaded by the teaching notebook. Their later use in the completed final audit did not change these development partitions.
 
 Our splitter returns image positions without fitting preprocessing or a model.
 It explicitly rejects data marked as the official test partition.
@@ -146,16 +153,11 @@ reproducibility, partition boundaries, and invalid-input handling.
 - Implementation: `src/dsm_project/data/fashion_mnist_splitting.py`.
 - Tests: `tests/test_fashion_mnist_splitting.py`.
 
-Our neural-network implementation is available and tested. Our development evaluation is implemented and tested. Our teaching notebook documents mathematics, validation results, category-specific failures, and uncertainty. Final-test evaluation remains reserved.
-
 ## Development evaluation record
 
 We have evaluated both a reproducible development subset and the complete 48,000/12,000 training-validation partitions.
 
-Settings, results, runtime limitations, and remaining analysis are documented in [our development record](FASHION_MNIST_DEVELOPMENT.md).
-
-Official test files have not been loaded.
-
+Settings, results, runtime limitations, and analysis proposed at that stage are documented in [our development record](FASHION_MNIST_DEVELOPMENT.md). Its final-test reservation statements describe the historical development boundary, not an outstanding final audit.
 
 ## Teaching investigation
 

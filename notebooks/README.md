@@ -16,10 +16,10 @@ Our notebooks are organized into:
 | Diabetes classification tree | [Rule partitions](supervised/05-diabetes-classification-tree.ipynb) |
 | Concrete regression trees and forests | [Nonlinear alternatives](supervised/06-concrete-trees-and-forests.ipynb) |
 | Breast cancer AdaBoost | [Sequential weighted stumps](supervised/07-breast-cancer-adaboost.ipynb) |
-| Module 8: Wine PCA | [Representation and reconstruction](unsupervised/08-wine-pca.ipynb) |
-| Module 9: Mall K-means | [Compact income/score partitions](unsupervised/09-mall-kmeans-clustering.ipynb) |
-| Module 10: Mall DBSCAN | [Density groups, noise, and coverage](unsupervised/10-mall-dbscan-clustering.ipynb) |
-| Module 11: Frozen final evaluation and product | [Saved aggregate evidence](11-final-evaluation-and-product.ipynb) |
+| Wine PCA | [Representation and reconstruction](unsupervised/08-wine-pca.ipynb) |
+| Mall K-means | [Compact income/score partitions](unsupervised/09-mall-kmeans-clustering.ipynb) |
+| Mall DBSCAN | [Density groups, noise, and coverage](unsupervised/10-mall-dbscan-clustering.ipynb) |
+| Frozen final evaluation and product | [Saved aggregate evidence](11-final-evaluation-and-product.ipynb) |
 
 The supervised case studies retain the development boundaries under which their
 results were produced. Diabetes KNN follows its [predeclared protocol](../docs/DIABETES_DEVELOPMENT.md);

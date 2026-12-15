@@ -6,6 +6,12 @@ How well can logistic regression distinguish malignant from benign recorded samp
 
 This is an educational classification investigation, not a clinical diagnostic tool.
 
+## Scope and completed final audit
+
+This card records the dataset inspection and logistic-regression development design. The [teaching notebook](../notebooks/supervised/02-breast-cancer-logistic-regression.ipynb) still reproduces training and validation evidence without scoring the final-test partition.
+
+The later [completed final report](final_evaluation_report.md) records the frozen logistic-regression and AdaBoost assessment. Each final pipeline was refitted on the 455 former training-plus-validation observations and assessed once on the 114 final-test observations. The [final notebook](../notebooks/11-final-evaluation-and-product.ipynb) verifies saved aggregate evidence without reopening source observations or refitting/rescoring the final set. That examined holdout cannot serve as unseen evidence for new choices.
+
 ## Source and access
 
 - **Original repository:** UCI Machine Learning Repository.
@@ -68,13 +74,13 @@ Neither target representation nor the generated observation identifier is includ
 
 The adapter preserves unscaled measurements. It does not fit preprocessing or create partitions.
 
-## Evaluation plan
+## Recorded development evaluation plan
 
-Fit preprocessing on training observations only. Use validation evidence for development and reserve final-test scoring until the procedure is frozen.
+The development plan was to fit preprocessing on training observations only, use validation evidence for development, and reserve final-test scoring until the procedure was frozen.
 
 Assess class-specific errors and predicted probabilities alongside aggregate performance. In particular, report malignant recall and false negatives explicitly.
 
-We have implemented and tested partitioning and development evaluation. Our teaching notebook includes validation results, uncertainty, and failure analysis. Final-test evaluation remains reserved.
+At this stage, partitioning and development evaluation were implemented and tested. The teaching notebook includes validation results, uncertainty, and failure analysis. Final-test evaluation was reserved at that stage; the completed final audit is linked above and is not rerun by the teaching notebook.
 
 ## Implemented stratified partitions
 
@@ -84,7 +90,7 @@ The split uses random seed 438 and stratifies by `is_malignant`.
 |---|---:|---|
 | Training | 341 | Fit preprocessing and model parameters |
 | Validation | 114 | Develop and compare models |
-| Final test | 114 | Evaluate the frozen procedure later |
+| Final test | 114 | Reserved during development; later assessed in the separate final audit |
 
 Every observation appears in exactly one partition. No row positions overlap, and class proportions are approximately preserved.
 
@@ -124,3 +130,4 @@ Paths relative to the repository root:
 - [Teaching notebook](../notebooks/supervised/02-breast-cancer-logistic-regression.ipynb)
 - [Model card](BREAST_CANCER_MODEL_CARD.md)
 - [Evaluation tests](../tests/test_breast_cancer_experiments.py)
+- [Completed final report](final_evaluation_report.md)

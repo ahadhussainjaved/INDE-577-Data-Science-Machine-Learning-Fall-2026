@@ -9,6 +9,12 @@ on:
       - "compose.yaml"
       - "uv.lock"
       - "pyproject.toml"
+      - "scripts/product_smoke_test.py"
+      - "scripts/download_concrete.py"
+      - "docs/final_evaluation_receipt.json"
+      - "docs/final_metrics.json"
+      - "docs/final_metrics.csv"
+      - "docs/final_diagnostics.json"
       - ".github/workflows/system-test.yml"
   workflow_dispatch:
 

@@ -1,5 +1,11 @@
 # Dataset card
 
+## Scope and completed final audit
+
+This card preserves the initial inspection and grouped development design for the [linear-regression investigation](../notebooks/supervised/01-concrete-linear-regression.ipynb). Initial plans below describe that recorded stage.
+
+The later [completed final report](final_evaluation_report.md) records the frozen assessment of linear regression, CART, and random forest. Each final pipeline was refitted on the 850 former training-plus-validation observations and assessed once on the 180 final-test observations. The development notebook still reproduces training and validation evidence; the [final notebook](../notebooks/11-final-evaluation-and-product.ipynb) verifies saved aggregate evidence without reopening source observations or refitting/rescoring the final set. That examined holdout cannot serve as unseen evidence for new choices.
+
 ## Identity and provenance
 
 - **Dataset name:** Concrete Compressive Strength
@@ -22,9 +28,9 @@ One row represents a concrete mixture tested at a recorded curing age.
 
 The dataset contains 1,030 observations, eight input features, and one target: concrete compressive strength in MPa.
 
-Some observations may represent similar mixtures tested at different ages. We will check for repeated mixtures before choosing how to split the data.
+Some observations may represent similar mixtures tested at different ages. The initial plan called for checking repeated mixtures before choosing how to split the data; the recorded grouped design appears below.
 
-The sampling process and population coverage will be reviewed using the dataset documentation.
+Reviewing the sampling process and population coverage using the dataset documentation was part of the initial plan.
 
 ## Schema and measurement
 
@@ -42,9 +48,9 @@ The dataset has eight input features and one target.
 | Age | Input | Days |
 | Concrete compressive strength | Target | MPa |
 
-The model will estimate strength from mixture composition and a specified curing age. Measured compressive strength must never be included among the inputs.
+The initial model was designed to estimate strength from mixture composition and a specified curing age. Measured compressive strength must never be included among the inputs.
 
-We will verify column names, missing values, and measurement ranges when loading the file.
+The initial loading plan called for verifying column names, missing values, and measurement ranges.
 
 ## Data access and privacy
 
@@ -63,9 +69,9 @@ Constructed records in tests/test_concrete_data.py and related pipeline tests ve
 
 The dataset may not represent all concrete mixtures, materials, curing conditions, or testing procedures.
 
-Concrete strength can depend nonlinearly on composition and age. Linear regression will serve as an interpretable baseline.
+Concrete strength can depend nonlinearly on composition and age. Linear regression served as the initial interpretable baseline.
 
-We will check for duplicate records and repeated mixtures before splitting the data to reduce the risk of overly optimistic evaluation.
+The initial plan called for checking duplicate records and repeated mixtures before splitting the data to reduce the risk of overly optimistic evaluation. The findings and grouped partitions are recorded below.
 
 Predictions outside the observed feature ranges may be unreliable.
 
@@ -78,7 +84,7 @@ This project is an educational investigation. Its predictions must not be used t
 - Missing values: None detected
 - Exact duplicate rows: 25
 
-Duplicate rows have not been removed. We will investigate repeated records and mixture compositions before splitting the data to prevent overlap between training and evaluation sets.
+At initial inspection, duplicate rows had not been removed. Investigating repeated records and mixture compositions before splitting was the next planned step. The grouped design below retains all 1,030 observations while preventing overlap of exact recorded mixture compositions.
 
 ## Repeated mixtures and evaluation boundary
 
@@ -86,9 +92,9 @@ The seven ingredient columns identify 428 distinct recorded mixture compositions
 
 Our question is how well linear regression predicts strength for previously unseen mixture compositions at specified curing ages.
 
-We will group observations by their seven ingredient values. All rows with the same recorded composition must remain in the same partition.
+The development design groups observations by their seven ingredient values. All rows with the same recorded composition remain in the same partition.
 
-We will reserve separate training, validation, and final-test groups. Preprocessing will be fitted on training data only. Validation data will guide model choices; final-test data will remain unused until those choices are frozen.
+The development design reserved separate training, validation, and final-test groups. Preprocessing was to be fitted on training data only, validation was to guide model choices, and final-test data were to remain unused until those choices were frozen. The later completed final audit follows the separate refit boundary described above.
 
 Exact ingredient matching cannot identify related batches or near-identical mixtures, so some dependence may remain.
 
@@ -107,4 +113,4 @@ No recorded mixture composition is shared between partitions.
 
 The configured fractions apply to mixture groups, not individual rows. Row proportions differ because mixture groups have different numbers of observations.
 
-Only partition sizes and group separation have been checked. Final-test target values and model performance have not been examined.
+At this partition-verification stage, only partition sizes and group separation had been checked; final-test target values and model performance had not been examined. Final scoring was later completed once and is recorded in the [final report](final_evaluation_report.md).
