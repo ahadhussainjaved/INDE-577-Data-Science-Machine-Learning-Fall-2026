@@ -1,5 +1,7 @@
 # Fashion-MNIST development experiments
 
+> **Historical scope:** This file preserves development experiments. Statements about reserving the official test files describe that historical stage. The later completed audit of the frozen final procedure is documented in the [final evaluation report](final_evaluation_report.md).
+
 ## Purpose
 
 We compare our NumPy neural network with a training-prior baseline and a scikit-learn neural network.
