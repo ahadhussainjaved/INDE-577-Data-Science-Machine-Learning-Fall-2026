@@ -1,12 +1,17 @@
-# Defense and review guide
+# Optional project self-review guide
+
+The professor explicitly states that there is no oral defense; a presentation
+is not required. This guide retains its filename for existing links and offers
+optional questions for the individual owner's self-review. The
+[course requirements](COURSE_REQUIREMENTS.md) record the rubric, permitted
+single-author self-review and GitHub repository-link submission.
 
 ## What did we build?
 
 An educational investigation workbench connects our NumPy algorithms, applied
 case studies, reproducible evidence and a traceable concrete-strength service.
 The root matrix maps every professor requirement to package/notebook/tests.
-We retain course scaffold attribution. AI was used for coding assistance, debugging, and improving the writing, clarity, and
-consistency of the project documentation.
+We retain course scaffold attribution. AI was used for coding assistance, debugging, and improving the writing, clarity, and consistency of the project documentation.
 
 ## Why these data and partitions?
 

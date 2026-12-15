@@ -84,6 +84,7 @@ EVIDENCE_FILES = (
     "docs/TEAM_OWNERSHIP.md",
     "docs/REPOSITORY_LAYOUT.md",
     "docs/ALGORITHM_API.md",
+    "docs/COURSE_REQUIREMENTS.md",
     "docs/BREAST_CANCER_MODEL_CARD.md",
     "docs/BREAST_CANCER_DATASET_CARD.md",
     "docs/DIABETES_MODEL_CARD.md",

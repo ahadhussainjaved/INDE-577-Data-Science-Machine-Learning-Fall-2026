@@ -7,6 +7,11 @@ professional analysis. The student supplies the decisions and intellectual
 work; this standard supplies a sequence of questions that prevents important
 professional steps from disappearing.
 
+This standard expands the notebook criteria in the
+[course requirements](COURSE_REQUIREMENTS.md). The workbench may use different
+datasets across notebooks; coherence is required within each investigation and
+every required algorithm must remain mapped to at least one notebook.
+
 A notebook uses data analysis and machine learning to answer a real-world or
 scientific question. It may use one algorithm or a justified mixture of
 algorithms. The unit of organization is the investigation, not the syllabus:
@@ -16,7 +21,7 @@ governing question.
 ## Reader contract
 
 Assume the reader knows basic Python and course mathematics but has not heard
-the lecture, seen the data, or watched the team work. Define notation before
+the lecture, seen the data, or followed the project work. Define notation before
 using it. Introduce code by explaining what question it answers. Interpret the
 output immediately afterward. Make transitions explicit so the report reads as
 an argument rather than a sequence of cells.
@@ -30,9 +35,12 @@ Every substantial notebook should let a reader answer these questions in order:
 
 1. **What is the question?** Name the user, decision or scientific question,
    observation unit, target or structure of interest, and why the result matters.
-2. **Where did the data come from?** Link the source, state the license and
-   retrieval date, and load it through `dsm_project.data` rather than an
-   unexplained notebook path.
+2. **Where did the data come from?** Link the source, state the license or any
+   unresolved licensing limits and the retrieval date, and document the loading
+   path. Use `dsm_project.data` for project adapters. A documented library-bundled
+   loader, such as `sklearn.datasets.load_wine`, is also valid when the loader,
+   library version and dataset identity or numerical fingerprint are recorded.
+   Avoid unexplained notebook paths.
 3. **Can the data support the question?** Audit shape, types, units, missingness,
    duplicates, dependence, sampling, class balance, and information available
    at use time.
@@ -52,7 +60,8 @@ Every substantial notebook should let a reader answer these questions in order:
    outliers, subgroups or conditions, computational limits, and plausible data
    or concept drift.
 9. **What follows?** Give a bounded conclusion, limitations, responsible-use
-   statement, next experiment, and production consequence.
+   statement, next experiment, and consequence for the investigation or service
+   where applicable.
 
 The notebook must also identify the student-authored package symbols and tests
 that support the analysis. A result without an inspectable implementation and
@@ -93,13 +102,14 @@ hidden state, a private absolute path, a manual download that is undocumented,
 or a live secret embedded in a cell. Clear outputs before a pull request unless
 the course submission policy explicitly asks for rendered outputs.
 
-## Review questions
+## Review and self-review questions
 
-Reviewers should ask:
+The individual owner may self-review, as explicitly permitted by the
+[course requirements](COURSE_REQUIREMENTS.md). A reviewer should ask:
 
 - Does the narrative match the package behavior?
 - Are notation, units, labels, and data boundaries defined before use?
 - Could any transformation see validation or test information too early?
 - Are reference-library and student-authored results visibly distinguished?
 - Do the diagnostics test the model's likely failure modes?
-- Would a new teammate know what to reproduce, challenge, or build next?
+- Would a new reader know what to reproduce, challenge, or build next?

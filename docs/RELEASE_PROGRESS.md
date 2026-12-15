@@ -13,8 +13,8 @@ exploratory study. No claim of clinical or structural-safety suitability.
 
 - Branch: `project/final-evaluation-release`.
 - Base: `0061c820d4fdb8778ce83470fe28fd79b58b2922` (merged PR #36).
-- Worktree: `C:/Users/ahadh/.codex/worktrees/final-evaluation-release/Data-Science-Machine-Learning-Fall-2026`.
-- Original VS Code project: `D:/Projects/Data-Science-Machine-Learning-Fall-2026`.
+- Worktree: a separate checkout for `project/final-evaluation-release`.
+- Original VS Code project: the owner's primary repository checkout.
 - Proposed product: Machine Learning Investigation Workbench.
 - Proposed final version: `1.0.0`; no existing Git tags were found.
 

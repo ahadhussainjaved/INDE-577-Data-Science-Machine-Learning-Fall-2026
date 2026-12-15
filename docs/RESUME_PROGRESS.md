@@ -17,9 +17,8 @@ partition remains reserved. Existing investigations must keep working.
 
 - Branch: `project/remaining-algorithms`.
 - Base: `44e3da6c3ccd2d3c637359d5845460d9bc3fcd9e`.
-- Working folder:
-  `C:/Users/ahadh/.codex/worktrees/remaining-algorithms/Data-Science-Machine-Learning-Fall-2026`.
-- Original VS Code folder: `D:/Projects/Data-Science-Machine-Learning-Fall-2026`.
+- Working folder: a separate worktree for `project/remaining-algorithms`.
+- Original VS Code folder: the owner's primary repository checkout.
 - Do not restart finished work if an account usage limit interrupts execution.
   Read this file, inspect Git status and the latest commits, then resume the
   first unfinished item. Never claim unfinished or untested code is complete.
