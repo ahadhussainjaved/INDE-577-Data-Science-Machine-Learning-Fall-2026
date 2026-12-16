@@ -1,0 +1,14 @@
+{
+  "observations": [
+    {
+      "cement": 350,
+      "blast_furnace_slag": 0,
+      "fly_ash": 0,
+      "water": 175,
+      "superplasticizer": 5,
+      "coarse_aggregate": 1050,
+      "fine_aggregate": 800,
+      "age": 28
+    }
+  ]
+}

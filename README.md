@@ -4,6 +4,14 @@ We connect machine-learning mathematics, our NumPy implementations, reproducible
 
 The final audit was run once after the settings and source were frozen. The concrete model passed its predeclared promotion gate. Medical and customer analyses remain educational reports; the service does not certify structural safety, diagnose patients or recommend customer targeting.
 
+## Review results in your browser
+
+The [notebook catalogue](notebooks/README.md) links all eleven investigations with their saved tables and plots. The [final results table](docs/final_metrics.csv) and [final report](docs/final_evaluation_report.md) preserve the completed evaluation.
+
+The recorded workbench example below displays a concrete-strength prediction of **43.49 MPa**. Open the [application demonstration](docs/APP_DEMONSTRATION.md) for its inputs, units and saved API responses. This screenshot is a static record; run the workbench locally to use the form.
+
+![Concrete workbench displaying a 43.49 MPa prediction](docs/images/workbench-prediction.jpg)
+
 ## Run the educational workbench
 
 Use Python 3.12.14 and [uv](https://docs.astral.sh/uv/). From the repository root:
@@ -124,7 +132,9 @@ Dataset choices follow Kashif Liaqat's portfolio. AdaBoost uses the approved bre
 
 Downloaded data stay in ignored `data/local/`. Formal terms for the exact diabetes and Mall mirrors remain limited; their raw data are excluded from named release assets. See [NOTICE.md](NOTICE.md) for attribution and distribution boundaries. Public availability is not a claim of unrestricted rights or representative sampling.
 
-Select the `.venv` environment or **DSM Project** kernel, restart it, and run a notebook in order. Paths work from the repository root or the notebook folder. All committed notebook outputs are cleared. Keep the named final receipt intact; the final runner refuses an existing run or published receipt. Ordinary CI/notebooks never call it or download official Fashion test files.
+Select the `.venv` environment or **DSM Project** kernel, restart it, and run a notebook in order. Paths work from the repository root or the notebook folder. All eleven submitted notebooks retain checked outputs from a complete execution so their tables and plots can be reviewed directly on GitHub. Saved outputs and execution counts complement reproducibility; they do not replace restarting and running the notebook. Runtime measurements may vary by machine.
+
+Earlier cleared-output notes in the frozen final report and release log describe their publication snapshots. Release archives still clear notebook outputs during packaging. Keep the named final receipt intact; the final runner refuses an existing run or published receipt. Ordinary CI/notebooks never call it or download official Fashion test files.
 
 Wine and Mall are exploratory analyses of all supplied records: 178 Wine observations and 200 Mall records. Their reconstruction and clustering scores describe those tables rather than prediction performance on held-out observations. K-means uses income and spending score; DBSCAN adds age, so their primary silhouette scores measure different feature spaces and cannot directly rank the algorithms. The highest recorded DBSCAN silhouette is calculated on 86 clustered records; the other 114 records (57%) are labeled as noise and excluded from that score. All parameter settings are retained, including the all-noise result with undefined silhouette. Our DBSCAN provides batch `fit_predict`; new observations require a new density analysis.
 

@@ -1,0 +1,9 @@
+{
+  "request_id": "414ac72f-3437-47c9-b108-105970a0d510",
+  "artifact_id": "sha256:2522eee4ff383d1caef6039e86a25e5bab63cea278ece6e921a2f41ee922e50a",
+  "source_version": "1.0.0",
+  "unit": "MPa",
+  "predictions": [
+    43.48536867291183
+  ]
+}

@@ -98,8 +98,10 @@ uv run pytest tests/test_student_clustering.py tests/test_clustering_reference.p
 
 Select the DSM Project kernel, restart it, and run each notebook from top to
 bottom. Working-directory discovery supports the root and the nested notebook
-folder. Notebook sources keep outputs cleared; the runner writes fresh evidence
-to ignored `artifacts/structure-development/`.
+folder. The submitted notebooks retain reviewed tables and plots for GitHub
+readers; saved outputs do not replace rerunning the analysis. The runner writes
+fresh evidence to ignored `artifacts/structure-development/`. Release archives
+continue to clear notebook outputs during packaging.
 
 The [analytic/interface tests](../tests/test_student_clustering.py),
 [trusted-reference tests](../tests/test_clustering_reference.py),

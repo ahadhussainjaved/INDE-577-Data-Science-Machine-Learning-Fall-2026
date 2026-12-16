@@ -1,0 +1,16 @@
+{
+  "captured_at_utc": "2026-12-16T04:30:01.369684+00:00",
+  "source_commit": "f6ff0d443327baaf3f9ea20f49b3be1ac54dd7a0",
+  "artifact_id": "sha256:2522eee4ff383d1caef6039e86a25e5bab63cea278ece6e921a2f41ee922e50a",
+  "source_version": "1.0.0",
+  "screenshot": "../images/workbench-prediction.jpg",
+  "screenshot_sha256": "ba9dcb12f0dec542739ecb0fbb92ce29a2395106951ea6ad77fdfb4895ed34f9",
+  "http_statuses": {
+    "GET /health": 200,
+    "GET /model": 200,
+    "POST /predict valid": 200,
+    "POST /predict invalid": 422,
+    "GET /metrics": 200
+  },
+  "notes": "Actual local HTTP responses and screenshot; separate requests have separate request IDs. Existing verified development artifact reused; no model training or final-test evaluation performed for this demonstration."
+}

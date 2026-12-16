@@ -99,8 +99,13 @@ or the API needs the behavior, move it under `src/dsm_project/` and test it.
 A reviewer must be able to restart the kernel and run all cells from top to
 bottom using the named project environment. The notebook must not depend on
 hidden state, a private absolute path, a manual download that is undocumented,
-or a live secret embedded in a cell. Clear outputs before a pull request unless
-the course submission policy explicitly asks for rendered outputs.
+or a live secret embedded in a cell. The submitted notebooks retain reviewed
+outputs from a complete execution so their tables and plots are visible on
+GitHub. Restart, run all cells in order, inspect the results, and save before
+committing. Saved outputs and execution counts complement reproducibility;
+they do not replace clean-kernel execution checks. Runtime measurements may
+vary across machines. Release archives continue to clear notebook outputs
+during packaging.
 
 ## Review and self-review questions
 

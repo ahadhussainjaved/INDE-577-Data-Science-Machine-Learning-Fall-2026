@@ -1,0 +1,18 @@
+{
+  "status": "ok",
+  "ready": true,
+  "preview_mode": false,
+  "artifact_id": "sha256:2522eee4ff383d1caef6039e86a25e5bab63cea278ece6e921a2f41ee922e50a",
+  "product_name": "Machine Learning Investigation Workbench",
+  "source_version": "1.0.0",
+  "quality_gate": {
+    "artifact_tests_passed": true,
+    "eligible_method": "concrete_random_forest",
+    "finite_predictions": true,
+    "mae_beats_baseline": true,
+    "passed": true,
+    "rmse_beats_baseline": true,
+    "serialized_contract_valid": true,
+    "status": "passed"
+  }
+}
