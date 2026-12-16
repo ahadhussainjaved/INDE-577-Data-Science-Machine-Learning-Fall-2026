@@ -1,0 +1,38 @@
+{
+  "artifact_id": "sha256:2522eee4ff383d1caef6039e86a25e5bab63cea278ece6e921a2f41ee922e50a",
+  "metrics": {
+    "artifact_id": "sha256:2522eee4ff383d1caef6039e86a25e5bab63cea278ece6e921a2f41ee922e50a",
+    "errors_total": 3,
+    "latency_ms": {
+      "buckets": {
+        "+Inf": 13,
+        "100": 13,
+        "2000": 13,
+        "25": 11,
+        "5": 9,
+        "500": 13
+      },
+      "count": 13,
+      "sum": 146.58660005079582
+    },
+    "observations_total": 3,
+    "predictions_total": 3,
+    "requests_total": 13,
+    "status_counts": {
+      "200": 10,
+      "404": 1,
+      "422": 2
+    }
+  },
+  "passed": true,
+  "quality_gate": {
+    "artifact_tests_passed": true,
+    "eligible_method": "concrete_random_forest",
+    "finite_predictions": true,
+    "mae_beats_baseline": true,
+    "passed": true,
+    "rmse_beats_baseline": true,
+    "serialized_contract_valid": true,
+    "status": "passed"
+  }
+}

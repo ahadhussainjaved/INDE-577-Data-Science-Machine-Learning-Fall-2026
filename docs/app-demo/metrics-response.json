@@ -1,0 +1,24 @@
+{
+  "artifact_id": "sha256:2522eee4ff383d1caef6039e86a25e5bab63cea278ece6e921a2f41ee922e50a",
+  "requests_total": 8,
+  "predictions_total": 2,
+  "observations_total": 2,
+  "errors_total": 2,
+  "status_counts": {
+    "200": 6,
+    "404": 1,
+    "422": 1
+  },
+  "latency_ms": {
+    "count": 8,
+    "sum": 134.40619999892078,
+    "buckets": {
+      "5": 5,
+      "25": 6,
+      "100": 8,
+      "500": 8,
+      "2000": 8,
+      "+Inf": 8
+    }
+  }
+}

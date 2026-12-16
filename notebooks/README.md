@@ -77,7 +77,9 @@ Configuration and data-path discovery must support execution from either the rep
 
 Select the project environment, restart the kernel, and run all cells in order.
 
-Save and close a notebook before using a terminal utility that rewrites its file. Clear outputs before committing unless submission instructions require rendered outputs.
+Save and close a notebook before using a terminal utility that rewrites its file. The eleven submitted notebooks retain reviewed outputs from a complete, top-to-bottom execution so GitHub readers can inspect the tables and plots. Save the notebook after running all cells, inspect the outputs, and commit them with the notebook. Saved outputs and execution counts do not replace the clean-kernel reproduction checks; timings may vary by machine.
+
+Release archives continue to strip notebook outputs during packaging. Earlier cleared-output statements in the frozen final report and release log describe their original publication snapshots.
 
 ## Data preparation
 

@@ -1,0 +1,15 @@
+{
+  "detail": [
+    {
+      "location": [
+        "body",
+        "observations",
+        0,
+        "cement"
+      ],
+      "message": "Input should be greater than 0",
+      "type": "greater_than"
+    }
+  ],
+  "request_id": "bb29f708-5e9b-46bb-9919-ec6d474edd31"
+}
